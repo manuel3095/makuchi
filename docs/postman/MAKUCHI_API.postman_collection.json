@@ -1,6 +1,6 @@
 {
   "info": {
-    "_postman_id": "7a3a8f2c-8011-476d-b00f-250cb35eab04",
+    "_postman_id": "d5e92862-9d14-426f-8178-4a71aadab613",
     "name": "MAKUCHI API",
     "description": "Pruebas de los servicios web de MAKUCHI (Guía 7, AA5-EV01 a AA5-EV04). Ejecute las carpetas en orden: el login guarda los tokens en variables de la colección.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
@@ -397,6 +397,55 @@
             "body": {
               "mode": "raw",
               "raw": "{\n  \"nombre\": \"Colaborador Prueba\",\n  \"usuario\": \"{{usuarioNuevo}}\",\n  \"contrasena\": \"ClavePrueba2025\",\n  \"rol\": \"VENDEDOR\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Registrar usuario con datos cortos",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Código 400\", () => pm.response.to.have.status(400));",
+                  "const e = pm.response.json().errores;",
+                  "pm.test(\"Rechaza usuario de menos de 4 y contraseña de menos de 8 caracteres\", () => { pm.expect(e).to.have.property(\"usuario\"); pm.expect(e).to.have.property(\"contrasena\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenAdmin}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/registro",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "registro"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Prueba Corta\",\n  \"usuario\": \"abc\",\n  \"contrasena\": \"1234567\",\n  \"rol\": \"VENDEDOR\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1142,6 +1191,53 @@
             "body": {
               "mode": "raw",
               "raw": "{\n  \"items\": [\n    {\n      \"idProducto\": 5,\n      \"cantidad\": 9999\n    }\n  ],\n  \"pagos\": [\n    {\n      \"medioPago\": \"EFECTIVO\",\n      \"valor\": 24997500\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Cantidad decimal de un producto por unidad",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Código 409\", () => pm.response.to.have.status(409));",
+                  "pm.test(\"Exige unidades enteras\", () => pm.expect(pm.response.json().mensaje).to.include(\"unidades enteras\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenVendedor}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/ventas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "ventas"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"items\": [\n    {\n      \"idProducto\": 1,\n      \"cantidad\": 1.5\n    }\n  ],\n  \"pagos\": [\n    {\n      \"medioPago\": \"EFECTIVO\",\n      \"valor\": 4800\n    }\n  ]\n}",
               "options": {
                 "raw": {
                   "language": "json"
