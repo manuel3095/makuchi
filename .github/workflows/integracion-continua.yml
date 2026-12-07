@@ -131,13 +131,6 @@ jobs:
           } | tee ../diagnostico-e2e.txt
           node e2e/recorrido.mjs
 
-      - name: Convertir el video de las pruebas a MP4
-        if: always()
-        run: |
-          W=$(ls e2e-video/*.webm 2>/dev/null | head -1)
-          [ -n "$W" ] && ffmpeg -loglevel error -y -i "$W" -c:v libx264 -preset veryfast -crf 26 -pix_fmt yuv420p e2e-video/recorrido-pruebas-makuchi.mp4 || true
-          ls -la e2e-video || true
-
       - name: Prueba de carga de la API con Apache JMeter
         env:
           JMETER_VERSION: "5.6.3"
@@ -189,7 +182,7 @@ jobs:
           cp "$GITHUB_WORKSPACE"/resumen.md "$GITHUB_WORKSPACE"/salida-jdbc.txt "$GITHUB_WORKSPACE"/newman-* "$GITHUB_WORKSPACE"/api.log "$GITHUB_WORKSPACE"/api-maven.txt "$GITHUB_WORKSPACE"/vite.log "$GITHUB_WORKSPACE"/diagnostico-e2e.txt . 2>/dev/null || true
           cp -r "$GITHUB_WORKSPACE"/e2e-capturas "$GITHUB_WORKSPACE"/reporte-jmeter . 2>/dev/null || true
           cp "$GITHUB_WORKSPACE"/jmeter-* . 2>/dev/null || true
-          mkdir -p video && cp "$GITHUB_WORKSPACE"/e2e-video/*.mp4 video/ 2>/dev/null || true
+          mkdir -p video && cp "$GITHUB_WORKSPACE"/e2e-video/*.webm video/recorrido-pruebas-makuchi.webm 2>/dev/null || true
           mkdir -p compilados
           cp $(ls "$GITHUB_WORKSPACE"/makuchi-api/target/makuchi-api-*.jar | grep -v original) compilados/ 2>/dev/null || true
           cp "$GITHUB_WORKSPACE"/modulo-web-servlets/target/*.war "$GITHUB_WORKSPACE"/modulo-jdbc/target/modulo-jdbc-*.jar compilados/ 2>/dev/null || true
