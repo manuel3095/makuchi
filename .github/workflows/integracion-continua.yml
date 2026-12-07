@@ -12,9 +12,9 @@ on:
 permissions:
   contents: write
 
-# Evita que dos ejecuciones publiquen los reportes al mismo tiempo
+# Una cola por rama: las ejecuciones de una misma rama van en serie y las fusiones a develop y main no se cancelan entre sí
 concurrency:
-  group: integracion-continua
+  group: integracion-continua-${{ github.ref }}
   cancel-in-progress: false
 
 env:
