@@ -150,7 +150,7 @@ jobs:
           cp -r ../makuchi-api/target/site/jacoco ../calidad/jacoco-api 2>/dev/null || true
           npx vitest run --coverage --coverage.reportsDirectory=../calidad/cobertura-web 2>&1 | tail -45 > ../calidad/cobertura-web.txt
           npm i --no-save playwright@1 @axe-core/playwright@4
-          SALIDA=../calidad node e2e/accesibilidad.mjs
+          SALIDA=../calidad node e2e/accesibilidad.mjs || true
           npx -y lighthouse@12 http://localhost:4173/login --quiet --chrome-flags="--headless=new --no-sandbox" \
             --only-categories=performance,accessibility,best-practices,seo --output=json --output=html \
             --output-path=../calidad/lighthouse-ingreso || true

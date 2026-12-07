@@ -8,7 +8,8 @@ const BASE = process.env.BASE || 'http://localhost:4173';
 const SALIDA = process.env.SALIDA || 'accesibilidad';
 mkdirSync(SALIDA, { recursive: true });
 const navegador = await chromium.launch();
-const pagina = await navegador.newPage({ viewport: { width: 1280, height: 800 }, locale: 'es-CO' });
+const contexto = await navegador.newContext({ viewport: { width: 1280, height: 800 }, locale: 'es-CO' });
+const pagina = await contexto.newPage();
 const resultados = [];
 async function evaluar(nombre, ruta) {
   await pagina.goto(BASE + ruta);
