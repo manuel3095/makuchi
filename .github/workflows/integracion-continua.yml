@@ -12,9 +12,9 @@ on:
 permissions:
   contents: write
 
-# Evita que dos ejecuciones publiquen los reportes al mismo tiempo
+# Una cola por rama: las ejecuciones de una misma rama van en serie y las fusiones a develop y main no se cancelan entre sí
 concurrency:
-  group: integracion-continua
+  group: integracion-continua-${{ github.ref }}
   cancel-in-progress: false
 
 env:
@@ -140,6 +140,24 @@ jobs:
           CAPTURAS=../manual-capturas node e2e/capturas-manual.mjs
           VIDEO=../tutorial-video node e2e/tutorial.mjs
 
+      - name: Calidad (cobertura, accesibilidad, Lighthouse y dependencias)
+        working-directory: makuchi-web
+        continue-on-error: true
+        env:
+          CLAVE_ADMIN: ${{ env.MAKUCHI_DEMO_CLAVE_ADMIN }}
+        run: |
+          mkdir -p ../calidad
+          cp -r ../makuchi-api/target/site/jacoco ../calidad/jacoco-api 2>/dev/null || true
+          npx vitest run --coverage --coverage.reportsDirectory=../calidad/cobertura-web 2>&1 | tail -45 > ../calidad/cobertura-web.txt
+          npm i --no-save playwright@1 @axe-core/playwright@4
+          SALIDA=../calidad node e2e/accesibilidad.mjs || true
+          npx -y lighthouse@12 http://localhost:4173/login --quiet --preset=desktop --chrome-flags="--headless=new --no-sandbox" \
+            --only-categories=performance,accessibility,best-practices,seo --output=json --output=html \
+            --output-path=../calidad/lighthouse-ingreso || true
+          python3 -c "import json;d=json.load(open('../calidad/lighthouse-ingreso.report.json'));print('\n'.join(f\"{v['title']}: {round(v['score']*100)}\" for v in d['categories'].values()))" | tee ../calidad/lighthouse-resumen.txt || true
+          npm audit --json > ../calidad/npm-audit.json || true
+          npm audit --omit=dev > ../calidad/npm-audit.txt 2>&1 || true
+
       - name: Prueba de carga de la API con Apache JMeter
         env:
           JMETER_VERSION: "5.6.3"
@@ -193,6 +211,7 @@ jobs:
           cp "$GITHUB_WORKSPACE"/jmeter-* . 2>/dev/null || true
           mkdir -p video && cp "$GITHUB_WORKSPACE"/e2e-video/*.webm video/recorrido-pruebas-makuchi.webm 2>/dev/null || true
           cp -r "$GITHUB_WORKSPACE"/manual-capturas . 2>/dev/null || true
+          cp -r "$GITHUB_WORKSPACE"/calidad . 2>/dev/null || true
           cp "$GITHUB_WORKSPACE"/tutorial-video/*.webm video/tutorial-vendedor.webm 2>/dev/null || true
           mkdir -p compilados
           cp $(ls "$GITHUB_WORKSPACE"/makuchi-api/target/makuchi-api-*.jar | grep -v original) compilados/ 2>/dev/null || true
@@ -231,7 +250,10 @@ jobs:
           cache: npm
           cache-dependency-path: makuchi-web/package-lock.json
       - run: npm ci
-      - run: npm test
+      - name: Pruebas unitarias con umbral de cobertura
+        run: npx vitest run --coverage
+      - name: Auditoría de dependencias (falla con vulnerabilidades altas o críticas)
+        run: npm audit --omit=dev --audit-level=high
       - run: npm run build
 
   imagen-docker:
