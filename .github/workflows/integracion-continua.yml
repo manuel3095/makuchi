@@ -95,7 +95,7 @@ jobs:
           done
           npx -y newman@6 run docs/postman/MAKUCHI_API.postman_collection.json \
             --env-var "claveAdmin=$MAKUCHI_DEMO_CLAVE_ADMIN" --env-var "claveVendedor=$MAKUCHI_DEMO_CLAVE_VENDEDOR" \
-            --reporters cli,junit --reporter-junit-export newman-resultados.xml --no-color 2>&1 | tee newman-resultados.txt
+            --reporters cli,junit --reporter-junit-export newman-resultados.xml --color off 2>&1 | tee newman-resultados.txt
           exit ${PIPESTATUS[0]}
 
       - name: Resumen de resultados
