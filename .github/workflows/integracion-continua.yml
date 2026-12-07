@@ -149,13 +149,17 @@ jobs:
           cat resumen.md >> "$GITHUB_STEP_SUMMARY"
 
       - name: Publicar los reportes en la rama reportes-ci
-        if: always() && github.event_name == 'push'
+        if: always() && github.event_name != 'pull_request'
         continue-on-error: true
         run: |
           mkdir -p /tmp/reportes && cd /tmp/reportes
           git init -q && git checkout -q -b reportes-ci
           cp "$GITHUB_WORKSPACE"/resumen.md "$GITHUB_WORKSPACE"/salida-jdbc.txt "$GITHUB_WORKSPACE"/newman-* "$GITHUB_WORKSPACE"/api.log "$GITHUB_WORKSPACE"/api-maven.txt "$GITHUB_WORKSPACE"/vite.log "$GITHUB_WORKSPACE"/diagnostico-e2e.txt . 2>/dev/null || true
           cp -r "$GITHUB_WORKSPACE"/e2e-capturas . 2>/dev/null || true
+          mkdir -p compilados
+          cp $(ls "$GITHUB_WORKSPACE"/makuchi-api/target/makuchi-api-*.jar | grep -v original) compilados/ 2>/dev/null || true
+          cp "$GITHUB_WORKSPACE"/modulo-web-servlets/target/*.war "$GITHUB_WORKSPACE"/modulo-jdbc/target/modulo-jdbc-*.jar compilados/ 2>/dev/null || true
+          (cd "$GITHUB_WORKSPACE"/makuchi-web && [ -d dist ] && zip -qr /tmp/reportes/compilados/makuchi-web-dist.zip dist) || true
           mkdir -p surefire && cp "$GITHUB_WORKSPACE"/makuchi-api/target/surefire-reports/*.txt "$GITHUB_WORKSPACE"/modulo-jdbc/target/surefire-reports/*.txt surefire/ 2>/dev/null || true
           echo "Rama ${GITHUB_REF_NAME}, commit ${GITHUB_SHA}, ejecución ${GITHUB_RUN_ID}" > LEEME.txt
           git add -A
@@ -277,7 +281,7 @@ jobs:
             adb pull /sdcard/Download/capturas-primeraapp capturas-primeraapp || true
 
       - name: Publicar APK, capturas y resultados en la rama reportes-movil
-        if: always() && github.event_name == 'push'
+        if: always() && github.event_name != 'pull_request'
         continue-on-error: true
         run: |
           mkdir -p /tmp/rm && cd /tmp/rm
