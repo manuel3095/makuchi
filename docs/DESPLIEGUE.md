@@ -5,7 +5,6 @@
 | Base de datos MySQL | TiDB Cloud Starter (compatible con MySQL) | Gratuito |
 | API Spring Boot (`makuchi-api`) | Render, servicio web con Docker | Gratuito (se suspende tras 15 minutos sin uso y tarda cerca de un minuto en despertar) |
 | Front-end React (`makuchi-web`) | Render, sitio estático | Gratuito |
-| App Android (`makuchi-movil`) | APK que se instala en el celular y consume la API | — |
 
 ## 1. Base de datos en TiDB Cloud
 
@@ -33,8 +32,3 @@
 
 4. Pulse **Apply**. Cada `push` a `main` vuelve a desplegar.
 5. Verifique la API en `https://<makuchi-api>.onrender.com/api/estado` (responde `{"estado":"ok"}`).
-
-## 3. App Android
-
-En la pantalla de ingreso toque **Cambiar servidor** y escriba la URL de la API en Render. También se puede compilar con la URL por defecto:
-`./gradlew assembleDebug -PmakuchiApiUrl=https://<makuchi-api>.onrender.com`
