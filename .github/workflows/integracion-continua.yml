@@ -293,6 +293,14 @@ jobs:
           cat implantacion-resultados/ubuntu-verificacion.txt
           cd makuchi-web && BASE=http://localhost CLAVE_ADMIN="$MAKUCHI_DEMO_CLAVE_ADMIN" PREFIJO=ubuntu CAPTURAS=../implantacion-resultados node e2e/captura-sitio.mjs
 
+      - name: Pruebas del sitio en Chromium, Firefox y WebKit
+        working-directory: makuchi-web
+        run: |
+          npx playwright install --with-deps firefox webkit
+          for N in chromium firefox webkit; do
+            NAVEGADOR=$N BASE=http://localhost CLAVE_ADMIN="$MAKUCHI_DEMO_CLAVE_ADMIN" PREFIJO=navegador_$N CAPTURAS=../implantacion-resultados/navegadores node e2e/captura-sitio.mjs
+          done | tee ../implantacion-resultados/navegadores.txt
+
       - name: Respaldo y restauración de la base de datos
         run: |
           if command -v mysqld >/dev/null && mysql -uroot -proot -e "select 1" >/dev/null 2>&1; then ADMIN="mysql -uroot -proot"; else ADMIN="sudo mysql"; fi
