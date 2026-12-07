@@ -111,6 +111,10 @@ jobs:
           npm i --no-save playwright@1
           npx playwright install --with-deps chromium
           for i in $(seq 1 30); do curl -s -o /dev/null http://localhost:4173 && break; sleep 1; done
+          {
+            echo "API directa: $(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/api/productos)"
+            echo "API por el proxy de Vite: $(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:4173/api/productos)"
+          } | tee ../diagnostico-e2e.txt
           node e2e/recorrido.mjs
 
       - name: Resumen de resultados
@@ -136,7 +140,7 @@ jobs:
         run: |
           mkdir -p /tmp/reportes && cd /tmp/reportes
           git init -q && git checkout -q -b reportes-ci
-          cp "$GITHUB_WORKSPACE"/resumen.md "$GITHUB_WORKSPACE"/salida-jdbc.txt "$GITHUB_WORKSPACE"/newman-resultados.* "$GITHUB_WORKSPACE"/api.log "$GITHUB_WORKSPACE"/api-maven.txt . 2>/dev/null || true
+          cp "$GITHUB_WORKSPACE"/resumen.md "$GITHUB_WORKSPACE"/salida-jdbc.txt "$GITHUB_WORKSPACE"/newman-resultados.* "$GITHUB_WORKSPACE"/api.log "$GITHUB_WORKSPACE"/api-maven.txt "$GITHUB_WORKSPACE"/vite.log "$GITHUB_WORKSPACE"/diagnostico-e2e.txt . 2>/dev/null || true
           cp -r "$GITHUB_WORKSPACE"/e2e-capturas . 2>/dev/null || true
           mkdir -p surefire && cp "$GITHUB_WORKSPACE"/makuchi-api/target/surefire-reports/*.txt "$GITHUB_WORKSPACE"/modulo-jdbc/target/surefire-reports/*.txt surefire/ 2>/dev/null || true
           echo "Rama ${GITHUB_REF_NAME}, commit ${GITHUB_SHA}, ejecución ${GITHUB_RUN_ID}" > LEEME.txt
