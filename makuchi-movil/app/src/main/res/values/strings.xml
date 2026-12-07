@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MAKUCHI</string>
+    <string name="tienda">Tienda La Gran Parada</string>
+    <string name="usuario">Usuario</string>
+    <string name="contrasena">Contraseña</string>
+    <string name="servidor">Dirección del servidor</string>
+    <string name="ingresar">Ingresar</string>
+    <string name="cambiar_servidor">Cambiar servidor</string>
+    <string name="nueva_venta">Nueva venta</string>
+    <string name="clientes">Clientes y fiados</string>
+    <string name="productos">Productos</string>
+    <string name="panel">Panel del día</string>
+    <string name="salir">Salir</string>
+    <string name="buscar_producto">Buscar producto (nombre o código)</string>
+    <string name="buscar_cliente">Buscar cliente (nombre o apodo)</string>
+    <string name="efectivo">Efectivo</string>
+    <string name="recibido">Efectivo recibido</string>
+    <string name="nequi">Nequi</string>
+    <string name="daviplata">Daviplata</string>
+    <string name="comprobante">N.° de comprobante (Nequi o Daviplata)</string>
+    <string name="confirmar_venta">Confirmar venta</string>
+    <string name="registrar_fiado">Registrar fiado</string>
+    <string name="registrar_abono">Registrar abono</string>
+    <string name="sin_resultados">No se encontraron resultados.</string>
+</resources>

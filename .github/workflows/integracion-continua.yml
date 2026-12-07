@@ -191,3 +191,124 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
+
+  imagen-docker:
+    name: Imagen Docker de la API (despliegue en Render)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Construir la imagen
+        run: docker build -t makuchi-api:ci makuchi-api
+      - name: Comprobar que la imagen arranca
+        run: |
+          docker run -d --name api -p 8080:8080 -e MAKUCHI_DB_URL="jdbc:mysql://127.0.0.1:1/ninguna" makuchi-api:ci
+          sleep 25
+          docker logs api 2>&1 | tail -20
+          docker logs api 2>&1 | grep -q "Starting MakuchiApiApplication"
+
+  movil:
+    name: App Android (APK, pruebas unitarias y recorrido en emulador)
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: ci_root_2025
+        ports: ["3306:3306"]
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -pci_root_2025"
+          --health-interval=10s --health-timeout=5s --health-retries=10
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.11.1"
+
+      - name: Crear la base de datos
+        run: bash base-datos/cargar_ci.sh "mysql -h 127.0.0.1 -uroot -p$BD_ROOT --default-character-set=utf8mb4"
+
+      - name: Iniciar la API
+        env:
+          MAKUCHI_DEMO: "true"
+          MAKUCHI_DB_URL: jdbc:mysql://127.0.0.1:3306/makuchi?serverTimezone=America/Bogota&allowPublicKeyRetrieval=true&useSSL=false
+          MAKUCHI_DB_USUARIO: makuchi_app
+          MAKUCHI_DB_CLAVE: ci_app_2025
+          MAKUCHI_JWT_CLAVE: clave-de-integracion-continua-solo-pruebas-2025
+        run: |
+          (cd makuchi-api && mvn -B -q package -DskipTests)
+          nohup java -jar $(ls makuchi-api/target/makuchi-api-*.jar | grep -v original | head -1) > api-movil.log 2>&1 &
+          for i in $(seq 1 60); do curl -s http://localhost:8080/api/estado | grep -q ok && break; sleep 2; done
+
+      - name: Pruebas unitarias y compilación de los APK
+        run: |
+          gradle -p makuchi-movil --no-daemon testDebugUnitTest assembleDebug assembleDebugAndroidTest
+          gradle -p taller-android/PrimeraApp --no-daemon testDebugUnitTest assembleDebug assembleDebugAndroidTest
+          (cd makuchi-movil && gradle --no-daemon wrapper --gradle-version 8.11.1)
+          (cd taller-android/PrimeraApp && gradle --no-daemon wrapper --gradle-version 8.11.1)
+
+      - name: Habilitar la aceleración del emulador
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Recorrido de las apps en el emulador Android con capturas
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          arch: x86_64
+          profile: pixel_4
+          disable-animations: true
+          script: |
+            adb install -r makuchi-movil/app/build/outputs/apk/debug/app-debug.apk
+            adb install -r makuchi-movil/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+            adb shell am instrument -w -e claveAdmin '${{ env.MAKUCHI_DEMO_CLAVE_ADMIN }}' -e claveVendedor '${{ env.MAKUCHI_DEMO_CLAVE_VENDEDOR }}' co.makuchi.movil.test/androidx.test.runner.AndroidJUnitRunner > movil-instrumentacion.txt 2>&1 || true
+            adb pull /sdcard/Download/capturas-movil capturas-movil || true
+            adb install -r taller-android/PrimeraApp/app/build/outputs/apk/debug/app-debug.apk
+            adb install -r taller-android/PrimeraApp/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+            adb shell am instrument -w co.makuchi.primeraapp.test/androidx.test.runner.AndroidJUnitRunner > primeraapp-instrumentacion.txt 2>&1 || true
+            adb pull /sdcard/Download/capturas-primeraapp capturas-primeraapp || true
+
+      - name: Publicar APK, capturas y resultados en la rama reportes-movil
+        if: always() && github.event_name == 'push'
+        continue-on-error: true
+        run: |
+          mkdir -p /tmp/rm && cd /tmp/rm
+          git init -q && git checkout -q -b reportes-movil
+          W="$GITHUB_WORKSPACE"
+          mkdir -p apk pruebas-unitarias wrapper/makuchi-movil wrapper/PrimeraApp
+          cp "$W"/makuchi-movil/app/build/outputs/apk/debug/app-debug.apk apk/MAKUCHI-movil.apk 2>/dev/null || true
+          cp "$W"/taller-android/PrimeraApp/app/build/outputs/apk/debug/app-debug.apk apk/PrimeraApp-MAKUCHI.apk 2>/dev/null || true
+          cp -r "$W"/capturas-movil "$W"/capturas-primeraapp . 2>/dev/null || true
+          cp "$W"/movil-instrumentacion.txt "$W"/primeraapp-instrumentacion.txt "$W"/api-movil.log . 2>/dev/null || true
+          cp "$W"/makuchi-movil/app/build/test-results/testDebugUnitTest/*.xml pruebas-unitarias/ 2>/dev/null || true
+          cp "$W"/taller-android/PrimeraApp/app/build/test-results/testDebugUnitTest/*.xml pruebas-unitarias/ 2>/dev/null || true
+          cp -r "$W"/makuchi-movil/gradlew "$W"/makuchi-movil/gradlew.bat "$W"/makuchi-movil/gradle wrapper/makuchi-movil/ 2>/dev/null || true
+          cp -r "$W"/taller-android/PrimeraApp/gradlew "$W"/taller-android/PrimeraApp/gradlew.bat "$W"/taller-android/PrimeraApp/gradle wrapper/PrimeraApp/ 2>/dev/null || true
+          echo "Rama ${GITHUB_REF_NAME}, commit ${GITHUB_SHA}, ejecución ${GITHUB_RUN_ID}" > LEEME.txt
+          git add -A
+          git -c user.name="github-actions" -c user.email="github-actions@users.noreply.github.com" commit -q -m "Resultados de la app Android, ejecución ${GITHUB_RUN_ID}"
+          git push -f -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" reportes-movil
+
+      - name: Verificar el recorrido de las apps
+        run: |
+          cat movil-instrumentacion.txt
+          cat primeraapp-instrumentacion.txt
+          grep -q "OK (1 test)" movil-instrumentacion.txt
+          grep -q "OK (1 test)" primeraapp-instrumentacion.txt
+
+      - name: Guardar los APK
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: apk-makuchi
+          path: |
+            makuchi-movil/app/build/outputs/apk/debug/app-debug.apk
+            taller-android/PrimeraApp/app/build/outputs/apk/debug/app-debug.apk
