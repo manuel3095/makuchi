@@ -117,6 +117,7 @@ jobs:
           CLAVE_ADMIN: ${{ env.MAKUCHI_DEMO_CLAVE_ADMIN }}
           CLAVE_VENDEDOR: ${{ env.MAKUCHI_DEMO_CLAVE_VENDEDOR }}
           CAPTURAS: ../e2e-capturas
+          VIDEO: ../e2e-video
         run: |
           npm ci
           npm run build
@@ -129,6 +130,35 @@ jobs:
             echo "API por el proxy de Vite: $(curl -s -o /dev/null -w '%{http_code}' http://localhost:4173/api/productos)"
           } | tee ../diagnostico-e2e.txt
           node e2e/recorrido.mjs
+
+      - name: Convertir el video de las pruebas a MP4
+        if: always()
+        run: |
+          W=$(ls e2e-video/*.webm 2>/dev/null | head -1)
+          [ -n "$W" ] && ffmpeg -loglevel error -y -i "$W" -c:v libx264 -preset veryfast -crf 26 -pix_fmt yuv420p e2e-video/recorrido-pruebas-makuchi.mp4 || true
+          ls -la e2e-video || true
+
+      - name: Prueba de carga de la API con Apache JMeter
+        env:
+          JMETER_VERSION: "5.6.3"
+        run: |
+          curl -sSfL -o /tmp/jmeter.tgz "https://archive.apache.org/dist/jmeter/binaries/apache-jmeter-${JMETER_VERSION}.tgz"
+          tar -xzf /tmp/jmeter.tgz -C /tmp
+          J=/tmp/apache-jmeter-${JMETER_VERSION}/bin/jmeter
+          $J --version | tail -3 > jmeter-version.txt || true
+          rm -rf reporte-jmeter jmeter-resultados.jtl
+          $J -n -t pruebas/jmeter/makuchi-carga.jmx -l jmeter-resultados.jtl -e -o reporte-jmeter \
+            -JclaveAdmin="$MAKUCHI_DEMO_CLAVE_ADMIN" -JclaveVendedor="$MAKUCHI_DEMO_CLAVE_VENDEDOR" | tee jmeter-salida.txt
+          python3 - <<'PY' | tee jmeter-resumen.txt
+          import csv, collections, statistics
+          f = list(csv.DictReader(open('jmeter-resultados.jtl', encoding='utf-8')))
+          g = collections.defaultdict(list)
+          for r in f: g[r['label']].append(r)
+          print('Muestra | Peticiones | Errores | Promedio ms | Mediana ms | P90 ms | Máximo ms')
+          for k, v in list(g.items()) + [('TOTAL', f)]:
+              t = sorted(int(r['elapsed']) for r in v); e = sum(r['success'] != 'true' for r in v)
+              print(f"{k} | {len(v)} | {e} | {statistics.mean(t):.0f} | {statistics.median(t):.0f} | {t[int(len(t)*0.9)-1]} | {t[-1]}")
+          PY
 
       - name: Resumen de resultados
         if: always()
@@ -145,6 +175,8 @@ jobs:
             echo '```'; cat newman-resultados.txt 2>/dev/null; echo '```'
             echo "### Recorrido del front-end (Playwright)"
             echo '```'; cat e2e-capturas/resultados.txt 2>/dev/null; echo '```'
+            echo "### Prueba de carga (JMeter)"
+            echo '```'; cat jmeter-resumen.txt 2>/dev/null; echo '```'
           } > resumen.md
           cat resumen.md >> "$GITHUB_STEP_SUMMARY"
 
@@ -155,7 +187,9 @@ jobs:
           mkdir -p /tmp/reportes && cd /tmp/reportes
           git init -q && git checkout -q -b reportes-ci
           cp "$GITHUB_WORKSPACE"/resumen.md "$GITHUB_WORKSPACE"/salida-jdbc.txt "$GITHUB_WORKSPACE"/newman-* "$GITHUB_WORKSPACE"/api.log "$GITHUB_WORKSPACE"/api-maven.txt "$GITHUB_WORKSPACE"/vite.log "$GITHUB_WORKSPACE"/diagnostico-e2e.txt . 2>/dev/null || true
-          cp -r "$GITHUB_WORKSPACE"/e2e-capturas . 2>/dev/null || true
+          cp -r "$GITHUB_WORKSPACE"/e2e-capturas "$GITHUB_WORKSPACE"/reporte-jmeter . 2>/dev/null || true
+          cp "$GITHUB_WORKSPACE"/jmeter-* . 2>/dev/null || true
+          mkdir -p video && cp "$GITHUB_WORKSPACE"/e2e-video/*.mp4 video/ 2>/dev/null || true
           mkdir -p compilados
           cp $(ls "$GITHUB_WORKSPACE"/makuchi-api/target/makuchi-api-*.jar | grep -v original) compilados/ 2>/dev/null || true
           cp "$GITHUB_WORKSPACE"/modulo-web-servlets/target/*.war "$GITHUB_WORKSPACE"/modulo-jdbc/target/modulo-jdbc-*.jar compilados/ 2>/dev/null || true
