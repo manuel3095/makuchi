@@ -8,13 +8,10 @@ import static androidx.test.espresso.assertion.ViewAssertions.matches;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
 import static androidx.test.espresso.matcher.ViewMatchers.withText;
 
-import android.graphics.Bitmap;
 import android.os.SystemClock;
 import androidx.test.core.app.ActivityScenario;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.platform.app.InstrumentationRegistry;
-import java.io.File;
-import java.io.FileOutputStream;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 
@@ -33,13 +30,21 @@ public class CapturasTest {
         }
     }
 
+    /** Toma la captura con screencap (usuario shell) en /sdcard/Download para poder copiarla con adb pull. */
     private void captura(String nombre) throws Exception {
-        SystemClock.sleep(600);
-        Bitmap imagen = InstrumentationRegistry.getInstrumentation().getUiAutomation().takeScreenshot();
-        File carpeta = new File(InstrumentationRegistry.getInstrumentation().getTargetContext().getExternalFilesDir(null), "capturas");
-        carpeta.mkdirs();
-        try (FileOutputStream salida = new FileOutputStream(new File(carpeta, nombre + ".png"))) {
-            imagen.compress(Bitmap.CompressFormat.PNG, 100, salida);
+        SystemClock.sleep(700);
+        InstrumentationRegistry.getInstrumentation().waitForIdleSync();
+        shell("mkdir -p /sdcard/Download/capturas-primeraapp");
+        shell("screencap -p /sdcard/Download/capturas-primeraapp/" + nombre + ".png");
+    }
+
+    private static void shell(String comando) throws Exception {
+        android.os.ParcelFileDescriptor salida = InstrumentationRegistry.getInstrumentation().getUiAutomation().executeShellCommand(comando);
+        try (java.io.InputStream entrada = new android.os.ParcelFileDescriptor.AutoCloseInputStream(salida)) {
+            byte[] bloque = new byte[1024];
+            while (entrada.read(bloque) != -1) {
+                // Se lee hasta el final para esperar a que el comando termine
+            }
         }
     }
 }

@@ -14,7 +14,6 @@ import static androidx.test.espresso.matcher.ViewMatchers.withSubstring;
 import static androidx.test.espresso.matcher.ViewMatchers.withText;
 
 import android.content.Context;
-import android.graphics.Bitmap;
 import android.os.Bundle;
 import android.os.SystemClock;
 import androidx.test.core.app.ActivityScenario;
@@ -22,8 +21,6 @@ import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.platform.app.InstrumentationRegistry;
 import co.makuchi.movil.datos.Sesion;
 import co.makuchi.movil.ui.LoginActivity;
-import java.io.File;
-import java.io.FileOutputStream;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 
@@ -89,7 +86,7 @@ public class RecorridoCapturasTest {
             captura("09_clientes");
             onView(withSubstring("Rosa Pérez")).perform(click());
             esperarTexto("Movimientos");
-            esperarSubtexto("Saldo $ 8.500");
+            esperar(() -> onView(withId(R.id.textoCupo)).check(matches(withSubstring("Saldo $ 8.500"))));
             captura("10_estado_cuenta");
 
             // HU-05: abono mayor que el saldo y abono válido
@@ -165,14 +162,21 @@ public class RecorridoCapturasTest {
         }
     }
 
+    /** Toma la captura con screencap (usuario shell) en /sdcard/Download para poder copiarla con adb pull. */
     private void captura(String nombre) throws Exception {
         SystemClock.sleep(700);
         InstrumentationRegistry.getInstrumentation().waitForIdleSync();
-        Bitmap imagen = InstrumentationRegistry.getInstrumentation().getUiAutomation().takeScreenshot();
-        File carpeta = new File(contexto.getExternalFilesDir(null), "capturas");
-        carpeta.mkdirs();
-        try (FileOutputStream salida = new FileOutputStream(new File(carpeta, nombre + ".png"))) {
-            imagen.compress(Bitmap.CompressFormat.PNG, 100, salida);
+        shell("mkdir -p /sdcard/Download/capturas-movil");
+        shell("screencap -p /sdcard/Download/capturas-movil/" + nombre + ".png");
+    }
+
+    private static void shell(String comando) throws Exception {
+        android.os.ParcelFileDescriptor salida = InstrumentationRegistry.getInstrumentation().getUiAutomation().executeShellCommand(comando);
+        try (java.io.InputStream entrada = new android.os.ParcelFileDescriptor.AutoCloseInputStream(salida)) {
+            byte[] bloque = new byte[1024];
+            while (entrada.read(bloque) != -1) {
+                // Se lee hasta el final para esperar a que el comando termine
+            }
         }
     }
 }

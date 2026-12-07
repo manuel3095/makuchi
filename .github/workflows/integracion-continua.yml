@@ -270,11 +270,11 @@ jobs:
             adb install -r makuchi-movil/app/build/outputs/apk/debug/app-debug.apk
             adb install -r makuchi-movil/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
             adb shell am instrument -w -e claveAdmin '${{ env.MAKUCHI_DEMO_CLAVE_ADMIN }}' -e claveVendedor '${{ env.MAKUCHI_DEMO_CLAVE_VENDEDOR }}' co.makuchi.movil.test/androidx.test.runner.AndroidJUnitRunner > movil-instrumentacion.txt 2>&1 || true
-            adb pull /sdcard/Android/data/co.makuchi.movil/files/capturas capturas-movil || true
+            adb pull /sdcard/Download/capturas-movil capturas-movil || true
             adb install -r taller-android/PrimeraApp/app/build/outputs/apk/debug/app-debug.apk
             adb install -r taller-android/PrimeraApp/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
             adb shell am instrument -w co.makuchi.primeraapp.test/androidx.test.runner.AndroidJUnitRunner > primeraapp-instrumentacion.txt 2>&1 || true
-            adb pull /sdcard/Android/data/co.makuchi.primeraapp/files/capturas capturas-primeraapp || true
+            adb pull /sdcard/Download/capturas-primeraapp capturas-primeraapp || true
 
       - name: Publicar APK, capturas y resultados en la rama reportes-movil
         if: always() && github.event_name == 'push'
