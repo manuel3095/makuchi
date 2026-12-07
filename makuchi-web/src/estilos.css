@@ -1,0 +1,29 @@
+/* Estilos propios de MAKUCHI. Paleta: primario #00324D, neutro #F4F6F8, alerta #B42318 */
+:root { --mk-primario: #00324D; --mk-neutro: #F4F6F8; --mk-alerta: #B42318; --mk-texto: #1F2933; --mk-borde: #D0D5DD; }
+body { background: var(--mk-neutro); color: var(--mk-texto); font-family: Arial, Helvetica, sans-serif; font-size: 16px; }
+.mk-sidebar { width: 240px; min-height: 100vh; background: var(--mk-primario); flex-shrink: 0; }
+.mk-sidebar .nav-link { color: #fff; opacity: .85; border-radius: 6px; padding: .6rem .8rem; }
+.mk-sidebar .nav-link.active, .mk-sidebar .nav-link:hover { opacity: 1; background: rgba(255, 255, 255, .14); }
+.mk-marca { font-weight: 800; letter-spacing: 3px; color: #fff; font-size: 1.4rem; }
+.mk-barra { background: #fff; border-bottom: 1px solid var(--mk-borde); }
+.mk-contenido { min-width: 0; }
+.btn-mk { background: var(--mk-primario); color: #fff; border: none; }
+.btn-mk:hover, .btn-mk:focus { background: #00263b; color: #fff; }
+.btn-mk:disabled { background: var(--mk-primario); color: #fff; opacity: .55; }
+.btn-outline-mk { border: 1px solid var(--mk-primario); color: var(--mk-primario); }
+.btn-outline-mk:hover { background: var(--mk-primario); color: #fff; }
+.btn-outline-alerta { border: 1px solid var(--mk-alerta); color: var(--mk-alerta); }
+.btn-outline-alerta:hover { background: var(--mk-alerta); color: #fff; }
+.text-mk { color: var(--mk-primario); }
+.text-alerta { color: var(--mk-alerta); }
+.card { border: 1px solid var(--mk-borde); border-radius: 10px; }
+.mk-indicador .valor { font-size: 1.6rem; font-weight: 700; color: var(--mk-primario); }
+.alert-mk { background: #FDECEA; border: 1px solid var(--mk-alerta); color: var(--mk-alerta); }
+.alert-ok { background: #E6EEF3; border: 1px solid var(--mk-primario); color: var(--mk-primario); }
+.badge-alerta { background: var(--mk-alerta); }
+.form-label { font-weight: 600; }
+:root { --bs-form-invalid-color: #B42318; --bs-form-invalid-border-color: #B42318; }
+a:focus-visible, .btn:focus-visible, .form-control:focus, .form-select:focus { outline: 3px solid #7FB3D5; outline-offset: 2px; box-shadow: none; }
+@media (max-width: 991.98px) { .mk-sidebar.fija { display: none; } }
+.mk-menu-movil { position: fixed; inset: 0 auto 0 0; z-index: 1050; width: 260px; overflow-y: auto; }
+.mk-fondo { position: fixed; inset: 0; z-index: 1040; background: rgba(0, 0, 0, .4); }

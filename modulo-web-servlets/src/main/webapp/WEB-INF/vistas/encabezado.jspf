@@ -1,0 +1,12 @@
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" import="co.makuchi.web.servlet.Html" %>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MAKUCHI · Clientes</title>
+  <link rel="stylesheet" href="<%= request.getContextPath() %>/css/estilos.css">
+</head>
+<body>
+<header class="barra"><a class="marca" href="<%= request.getContextPath() %>/clientes">MAKUCHI</a><span>Clientes · La Gran Parada</span></header>
+<main class="contenido">
