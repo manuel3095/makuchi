@@ -149,7 +149,7 @@ jobs:
           cat resumen.md >> "$GITHUB_STEP_SUMMARY"
 
       - name: Publicar los reportes en la rama reportes-ci
-        if: always() && github.event_name == 'push'
+        if: always() && github.event_name != 'pull_request'
         continue-on-error: true
         run: |
           mkdir -p /tmp/reportes && cd /tmp/reportes
@@ -281,7 +281,7 @@ jobs:
             adb pull /sdcard/Download/capturas-primeraapp capturas-primeraapp || true
 
       - name: Publicar APK, capturas y resultados en la rama reportes-movil
-        if: always() && github.event_name == 'push'
+        if: always() && github.event_name != 'pull_request'
         continue-on-error: true
         run: |
           mkdir -p /tmp/rm && cd /tmp/rm
