@@ -108,7 +108,7 @@ try {
   await pagina.waitForSelector('text=pendiente de autorización');
   await decir('Si el valor supera el cupo, el fiado no se registra de una vez: queda pendiente para que el administrador lo autorice.', 6000);
   await escribir('#valor', '12000');
-  await pagina.click('text=Registrar fiado');
+  await pagina.getByRole('button', { name: 'Registrar fiado' }).click();
   await pagina.waitForURL('**/estado-cuenta**');
   await decir('Con un valor dentro del cupo, el fiado queda registrado en la cuenta del cliente.', 5000);
 
