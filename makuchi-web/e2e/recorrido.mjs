@@ -29,28 +29,28 @@ async function ingresar(usuario, clave) {
 }
 
 try {
-  // HU01 Iniciar sesión
+  // HU-01 Iniciar sesión
   await pagina.goto(BASE + '/login');
   await captura('01_login');
   await ingresar('admin', 'clave-equivocada');
   await pagina.waitForSelector('[role=alert]');
-  verificar('HU01', 'Con contraseña incorrecta muestra el mensaje de error en la autenticación', (await texto('[role=alert]')).includes('Error en la autenticación'));
+  verificar('HU-01', 'Con contraseña incorrecta muestra el mensaje de error en la autenticación', (await texto('[role=alert]')).includes('Error en la autenticación'));
   await captura('02_login_incorrecto');
 
   await ingresar('admin', process.env.CLAVE_ADMIN);
   await pagina.waitForURL('**/panel');
   await pagina.waitForSelector('text=Cartera total');
-  verificar('HU01', 'El administrador entra al panel', pagina.url().endsWith('/panel'));
+  verificar('HU-01 y HU-21', 'El administrador entra al panel principal', pagina.url().endsWith('/panel'));
   await captura('03_panel_administrador');
 
-  // HU04 Registrar cliente con validaciones
+  // HU-03 Registrar cliente con validaciones
   await pagina.goto(BASE + '/clientes/nuevo');
   await pagina.fill('#nombre', 'Ana 123');
   await pagina.fill('#telefono', '12345');
   await pagina.fill('#cupo', '-1');
   await pagina.click('button[type=submit]');
   await pagina.waitForSelector('.invalid-feedback');
-  verificar('HU04', 'Muestra errores de validación en nombre, celular y cupo', (await pagina.locator('.is-invalid').count()) >= 3);
+  verificar('HU-03', 'Muestra errores de validación en nombre, celular y cupo', (await pagina.locator('.is-invalid').count()) >= 3);
   await captura('04_cliente_validaciones');
 
   await pagina.fill('#nombre', 'Marta Ruiz');
@@ -62,10 +62,10 @@ try {
   await pagina.click('button[type=submit]');
   await pagina.waitForURL('**/clientes');
   await pagina.waitForSelector('text=Marta Ruiz');
-  verificar('HU04', 'El cliente registrado aparece en la lista', true);
+  verificar('HU-03', 'El cliente registrado aparece en la lista', true);
   await captura('05_cliente_registrado');
 
-  // HU06 Fiado que supera el cupo
+  // HU-04 Fiado que supera el cupo
   await pagina.locator('tr', { hasText: 'Marta Ruiz' }).getByRole('link', { name: 'Fiar' }).click();
   await pagina.fill('#valor', '60000');
   await pagina.waitForSelector('text=pendiente de autorización');
@@ -73,19 +73,19 @@ try {
   await pagina.click('text=Enviar a autorización');
   await pagina.waitForURL('**/estado-cuenta**');
   await pagina.waitForSelector('text=pendientes de autorización');
-  verificar('HU06', 'El fiado que supera el cupo queda pendiente', true);
+  verificar('HU-04', 'El fiado que supera el cupo queda pendiente', true);
   await captura('07_estado_cuenta_pendiente');
 
-  // HU07 Autorizar fiado
+  // HU-04 Autorizar fiado
   await pagina.goto(BASE + '/fiados/autorizaciones');
   await pagina.waitForSelector('text=Marta Ruiz');
   await captura('08_autorizaciones');
   await pagina.locator('tr', { hasText: 'Marta Ruiz' }).getByRole('button', { name: 'Autorizar' }).click();
   await pagina.waitForTimeout(800);
-  verificar('HU07', 'El fiado autorizado sale de la lista de pendientes', (await pagina.locator('tr', { hasText: 'Marta Ruiz' }).count()) === 0);
+  verificar('HU-04', 'El fiado autorizado sale de la lista de pendientes', (await pagina.locator('tr', { hasText: 'Marta Ruiz' }).count()) === 0);
   await captura('09_fiado_autorizado');
 
-  // HU08 Registrar abono
+  // HU-05 Registrar abono
   await pagina.goto(BASE + '/clientes');
   await pagina.waitForSelector('text=Marta Ruiz');
   const fila = pagina.locator('tr', { hasText: 'Marta Ruiz' });
@@ -97,21 +97,21 @@ try {
   await pagina.click('button[type=submit]');
   await pagina.waitForSelector('[role=alert], .invalid-feedback:visible');
   await captura('10_abono_mayor_que_saldo');
-  verificar('HU08', 'Rechaza un abono mayor que el saldo', /mayor que el saldo/i.test(await pagina.locator('body').innerText()));
+  verificar('HU-05', 'Rechaza un abono mayor que el saldo', /mayor que el saldo/i.test(await pagina.locator('body').innerText()));
   await pagina.fill('#valor', '20000');
   await pagina.selectOption('#medio', 'NEQUI');
   await pagina.fill('#comprobante', 'M450001');
   await pagina.click('button[type=submit]');
   await pagina.waitForURL('**/estado-cuenta**');
   await pagina.waitForSelector('text=Abono');
-  verificar('HU08', 'El abono aparece en el estado de cuenta', /Abono/.test(await pagina.locator('table').innerText()));
+  verificar('HU-05 y HU-06', 'El abono aparece en el estado de cuenta', /Abono/.test(await pagina.locator('table').innerText()));
   await captura('11_estado_cuenta_con_abono');
 
-  // HU02 Vendedor: venta con pago combinado
+  // HU-09 Vendedor: venta con pago combinado
   await pagina.click('text=Salir');
   await ingresar('vendedor1', process.env.CLAVE_VENDEDOR);
   await pagina.waitForURL('**/ventas/nueva');
-  verificar('HU01', 'El vendedor entra directamente a Ventas', pagina.url().endsWith('/ventas/nueva'));
+  verificar('HU-01', 'El vendedor entra directamente a Ventas', pagina.url().endsWith('/ventas/nueva'));
   await pagina.fill('#buscar', 'arroz');
   await pagina.click('button:has-text("Arroz Diana 500 g")');
   await pagina.fill('#buscar', 'gaseosa');
@@ -122,23 +122,23 @@ try {
   await pagina.fill('#nequi', '5000');
   await pagina.fill('#comprobante', 'M450002');
   await pagina.waitForSelector('text=Pago completo.');
-  verificar('HU02', 'Calcula total $ 11.500 y vuelto $ 3.500', (await texto('[data-testid=total]')).includes('11.500') && (await texto('[data-testid=vuelto]')).includes('3.500'));
+  verificar('HU-09', 'Calcula total $ 11.500 y vuelto $ 3.500', (await texto('[data-testid=total]')).includes('11.500') && (await texto('[data-testid=vuelto]')).includes('3.500'));
   await captura('12_nueva_venta_pago_combinado');
   await pagina.click('text=Confirmar venta');
   await pagina.waitForURL(/\/ventas\/\d+$/);
   await pagina.waitForSelector('text=registrada');
-  verificar('HU02', 'La venta queda registrada con su número', true);
+  verificar('HU-09', 'La venta queda registrada con su número', true);
   await captura('13_venta_registrada');
 
   await pagina.goto(BASE + '/ventas/hoy');
   await pagina.waitForSelector('table');
-  verificar('HU03', 'La venta aparece en las ventas del día', /Efectivo \+ Nequi/.test(await pagina.locator('table').innerText()));
+  verificar('HU-10', 'La venta aparece en las ventas del día', /Efectivo \+ Nequi/.test(await pagina.locator('table').innerText()));
   await captura('14_ventas_del_dia');
 
-  // HU09 Control de acceso por rol
+  // HU-02 Control de acceso por rol
   await pagina.goto(BASE + '/panel');
   await pagina.waitForURL('**/acceso-denegado');
-  verificar('HU09', 'El vendedor no puede abrir el panel del administrador', pagina.url().endsWith('/acceso-denegado'));
+  verificar('HU-02', 'El vendedor no puede abrir el panel del administrador', pagina.url().endsWith('/acceso-denegado'));
   await captura('15_acceso_denegado_vendedor');
 
   // Diseño responsivo
