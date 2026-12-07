@@ -43,7 +43,9 @@ public class SeguridadConfig {
             throw new IllegalStateException("La clave de los tokens debe tener al menos 32 caracteres.");
         }
         this.clave = new SecretKeySpec(clave.getBytes(StandardCharsets.UTF_8), "HmacSHA256");
-        this.origenes = origenes;
+        // Render entrega solo el nombre del host; se completa con https:// si falta el protocolo
+        this.origenes = origenes.stream().map(String::trim).filter(o -> !o.isEmpty())
+                .map(o -> o.startsWith("http") ? o : "https://" + o).toList();
     }
 
     @Bean
@@ -53,6 +55,7 @@ public class SeguridadConfig {
                 .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(a -> a
                         .requestMatchers(HttpMethod.POST, "/api/auth/login").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/estado").permitAll()
                         .requestMatchers("/api/**").authenticated()
                         .anyRequest().permitAll())
                 .oauth2ResourceServer(o -> o.jwt(j -> j.jwtAuthenticationConverter(convertidorRoles())))

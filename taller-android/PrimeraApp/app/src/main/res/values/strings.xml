@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PrimeraApp MAKUCHI</string>
+    <string name="bienvenida">¡Hola! Bienvenido a MAKUCHI</string>
+    <string name="descripcion">Primera aplicación Android del proyecto para la tienda La Gran Parada.</string>
+    <string name="nombre">Escriba su nombre</string>
+    <string name="saludar">Saludar</string>
+</resources>
