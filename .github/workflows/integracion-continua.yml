@@ -95,7 +95,7 @@ jobs:
           done
           npx -y newman@6 run docs/postman/MAKUCHI_API.postman_collection.json \
             --env-var "claveAdmin=$MAKUCHI_DEMO_CLAVE_ADMIN" --env-var "claveVendedor=$MAKUCHI_DEMO_CLAVE_VENDEDOR" \
-            --reporters cli,junit --reporter-junit-export newman-resultados.xml --no-color | tee newman-resultados.txt
+            --reporters cli,junit --reporter-junit-export newman-resultados.xml --no-color 2>&1 | tee newman-resultados.txt
           exit ${PIPESTATUS[0]}
 
       - name: Resumen de resultados
@@ -111,15 +111,15 @@ jobs:
             echo '```'
             echo "### Colección de Postman (Newman)"
             echo '```'; cat newman-resultados.txt 2>/dev/null; echo '```'
-          } >> "$GITHUB_STEP_SUMMARY"
+          } > resumen.md
+          cat resumen.md >> "$GITHUB_STEP_SUMMARY"
 
       - name: Publicar los reportes en la rama reportes-ci
         if: always() && github.event_name == 'push'
         run: |
           mkdir -p /tmp/reportes && cd /tmp/reportes
           git init -q && git checkout -q -b reportes-ci
-          cp "$GITHUB_STEP_SUMMARY" resumen.md 2>/dev/null || true
-          cp "$GITHUB_WORKSPACE"/salida-jdbc.txt "$GITHUB_WORKSPACE"/newman-resultados.* "$GITHUB_WORKSPACE"/api.log "$GITHUB_WORKSPACE"/api-maven.txt . 2>/dev/null || true
+          cp "$GITHUB_WORKSPACE"/resumen.md "$GITHUB_WORKSPACE"/salida-jdbc.txt "$GITHUB_WORKSPACE"/newman-resultados.* "$GITHUB_WORKSPACE"/api.log "$GITHUB_WORKSPACE"/api-maven.txt . 2>/dev/null || true
           mkdir -p surefire && cp "$GITHUB_WORKSPACE"/makuchi-api/target/surefire-reports/*.txt "$GITHUB_WORKSPACE"/modulo-jdbc/target/surefire-reports/*.txt surefire/ 2>/dev/null || true
           echo "Rama ${GITHUB_REF_NAME}, commit ${GITHUB_SHA}, ejecución ${GITHUB_RUN_ID}" > LEEME.txt
           git add -A
