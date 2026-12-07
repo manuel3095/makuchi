@@ -26,4 +26,3 @@ Thumbs.db
 logs/
 
 # El Gradle Wrapper sí se versiona
-!gradle-wrapper.jar
