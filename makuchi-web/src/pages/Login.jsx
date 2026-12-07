@@ -27,6 +27,7 @@ export default function Login() {
     } catch (e) {
       setError(e.message);
       setContrasena('');
+      setEnviado(false);
     } finally {
       setEnviando(false);
     }
