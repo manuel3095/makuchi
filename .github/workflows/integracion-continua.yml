@@ -9,6 +9,9 @@ on:
     branches: [main, develop]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 env:
   BD_ROOT: ci_root_2025
   BD_APP: ci_app_2025
@@ -31,9 +34,9 @@ jobs:
           --health-interval=10s --health-timeout=5s --health-retries=10
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "21"
@@ -68,7 +71,7 @@ jobs:
           MAKUCHI_DB_USUARIO: makuchi_app
           MAKUCHI_DB_CLAVE: ci_app_2025
           MAKUCHI_JWT_CLAVE: clave-de-integracion-continua-solo-pruebas-2025
-        run: mvn -B verify
+        run: mvn -B verify | tee ../api-maven.txt
 
       - name: Volver a cargar los datos de prueba
         run: |
@@ -110,6 +113,19 @@ jobs:
             echo '```'; cat newman-resultados.txt 2>/dev/null; echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
 
+      - name: Publicar los reportes en la rama reportes-ci
+        if: always() && github.event_name == 'push'
+        run: |
+          mkdir -p /tmp/reportes && cd /tmp/reportes
+          git init -q && git checkout -q -b reportes-ci
+          cp "$GITHUB_STEP_SUMMARY" resumen.md 2>/dev/null || true
+          cp "$GITHUB_WORKSPACE"/salida-jdbc.txt "$GITHUB_WORKSPACE"/newman-resultados.* "$GITHUB_WORKSPACE"/api.log "$GITHUB_WORKSPACE"/api-maven.txt . 2>/dev/null || true
+          mkdir -p surefire && cp "$GITHUB_WORKSPACE"/makuchi-api/target/surefire-reports/*.txt "$GITHUB_WORKSPACE"/modulo-jdbc/target/surefire-reports/*.txt surefire/ 2>/dev/null || true
+          echo "Rama ${GITHUB_REF_NAME}, commit ${GITHUB_SHA}, ejecución ${GITHUB_RUN_ID}" > LEEME.txt
+          git add -A
+          git -c user.name="github-actions" -c user.email="github-actions@users.noreply.github.com" commit -q -m "Reportes de la ejecución ${GITHUB_RUN_ID}"
+          git push -f -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" reportes-ci
+
       - name: Guardar reportes
         if: always()
         uses: actions/upload-artifact@v4
@@ -130,8 +146,8 @@ jobs:
       run:
         working-directory: makuchi-web
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: "22"
           cache: npm
