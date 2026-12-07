@@ -12,6 +12,11 @@ on:
 permissions:
   contents: write
 
+# Evita que dos ejecuciones publiquen los reportes al mismo tiempo
+concurrency:
+  group: integracion-continua
+  cancel-in-progress: false
+
 env:
   BD_ROOT: ci_root_2025
   BD_APP: ci_app_2025
@@ -145,6 +150,7 @@ jobs:
 
       - name: Publicar los reportes en la rama reportes-ci
         if: always() && github.event_name == 'push'
+        continue-on-error: true
         run: |
           mkdir -p /tmp/reportes && cd /tmp/reportes
           git init -q && git checkout -q -b reportes-ci
