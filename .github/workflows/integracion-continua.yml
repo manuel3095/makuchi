@@ -93,9 +93,17 @@ jobs:
             [ "$codigo" = "401" ] && break
             sleep 2
           done
-          npx -y newman@6 run docs/postman/MAKUCHI_API.postman_collection.json \
+          npm i -g newman@6 newman-reporter-htmlextra@1
+          # Servicio de autenticación (caso AA5-EV01/EV02)
+          newman run docs/postman/MAKUCHI_API.postman_collection.json --folder "1. Autenticación" \
             --env-var "claveAdmin=$MAKUCHI_DEMO_CLAVE_ADMIN" --env-var "claveVendedor=$MAKUCHI_DEMO_CLAVE_VENDEDOR" \
-            --reporters cli,junit --reporter-junit-export newman-resultados.xml --color off 2>&1 | tee newman-resultados.txt
+            --reporters cli,htmlextra --reporter-htmlextra-export newman-autenticacion.html \
+            --reporter-htmlextra-title "MAKUCHI - servicio de autenticación" --color off 2>&1 | tee newman-autenticacion.txt
+          # API completa del proyecto (AA5-EV03/EV04)
+          newman run docs/postman/MAKUCHI_API.postman_collection.json \
+            --env-var "claveAdmin=$MAKUCHI_DEMO_CLAVE_ADMIN" --env-var "claveVendedor=$MAKUCHI_DEMO_CLAVE_VENDEDOR" \
+            --reporters cli,junit,htmlextra --reporter-junit-export newman-resultados.xml \
+            --reporter-htmlextra-export newman-reporte.html --reporter-htmlextra-title "MAKUCHI API - pruebas con Postman" --reporter-htmlextra-showEnvironmentData false --color off 2>&1 | tee newman-resultados.txt
           exit ${PIPESTATUS[0]}
 
       - name: Prueba de recorrido del front-end React con la API (Playwright)
@@ -140,7 +148,7 @@ jobs:
         run: |
           mkdir -p /tmp/reportes && cd /tmp/reportes
           git init -q && git checkout -q -b reportes-ci
-          cp "$GITHUB_WORKSPACE"/resumen.md "$GITHUB_WORKSPACE"/salida-jdbc.txt "$GITHUB_WORKSPACE"/newman-resultados.* "$GITHUB_WORKSPACE"/api.log "$GITHUB_WORKSPACE"/api-maven.txt "$GITHUB_WORKSPACE"/vite.log "$GITHUB_WORKSPACE"/diagnostico-e2e.txt . 2>/dev/null || true
+          cp "$GITHUB_WORKSPACE"/resumen.md "$GITHUB_WORKSPACE"/salida-jdbc.txt "$GITHUB_WORKSPACE"/newman-* "$GITHUB_WORKSPACE"/api.log "$GITHUB_WORKSPACE"/api-maven.txt "$GITHUB_WORKSPACE"/vite.log "$GITHUB_WORKSPACE"/diagnostico-e2e.txt . 2>/dev/null || true
           cp -r "$GITHUB_WORKSPACE"/e2e-capturas . 2>/dev/null || true
           mkdir -p surefire && cp "$GITHUB_WORKSPACE"/makuchi-api/target/surefire-reports/*.txt "$GITHUB_WORKSPACE"/modulo-jdbc/target/surefire-reports/*.txt surefire/ 2>/dev/null || true
           echo "Rama ${GITHUB_REF_NAME}, commit ${GITHUB_SHA}, ejecución ${GITHUB_RUN_ID}" > LEEME.txt
@@ -155,7 +163,7 @@ jobs:
           name: reportes-back-end
           path: |
             salida-jdbc.txt
-            newman-resultados.*
+            newman-*
             api.log
             makuchi-api/target/surefire-reports/
             modulo-jdbc/target/surefire-reports/
