@@ -28,13 +28,14 @@ async function pintarRotulo() {
 pagina.on('load', () => { pintarRotulo(); });
 async function decir(texto, ms = 4200) { rotulo = texto; await pintarRotulo(); await pagina.waitForTimeout(ms); }
 async function escribir(selector, texto) { await pagina.locator(selector).fill(''); await pagina.locator(selector).pressSequentially(texto, { delay: 90 }); }
-async function portada(titulo, subtitulo, ms = 4500) {
+async function portada(titulo, subtitulo, ms = 4500, volverA = null) {
   rotulo = '';
   await pagina.setContent(`<body style="margin:0;height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;font-family:Arial,sans-serif;background:#fff;color:#0f2034">
     <div style="font-size:56px;font-weight:700;letter-spacing:6px">MAKUCHI</div>
     <div style="font-size:32px;font-weight:700;margin-top:24px">${titulo}</div>
     <div style="font-size:22px;margin-top:16px;color:#333;max-width:900px;text-align:center">${subtitulo}</div></body>`);
   await pagina.waitForTimeout(ms);
+  if (volverA) await pagina.goto(volverA);
 }
 
 try {
@@ -83,7 +84,9 @@ try {
   await pagina.waitForURL('**/estado-cuenta');
   await decir('El estado de cuenta muestra cada fiado y cada abono con la fecha y el saldo que va quedando.', 5500);
 
-  await portada('4. Registrar un abono', 'Cuando el cliente paga parte o toda su deuda');
+  const cuentaRosa = pagina.url();
+  await portada('4. Registrar un abono', 'Cuando el cliente paga parte o toda su deuda', 4500, cuentaRosa);
+  await pagina.waitForSelector('[data-testid=saldo]');
   await pagina.click('text=Registrar abono');
   await decir('Escriba el valor del abono. No puede ser mayor que lo que debe el cliente.');
   await escribir('#valor', '5000');
