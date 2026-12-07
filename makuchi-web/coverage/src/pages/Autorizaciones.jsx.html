@@ -34,30 +34,30 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">0% </span>
+                <span class="strong">84.21% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>0/19</span>
+                <span class='fraction'>16/19</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">0% </span>
+                <span class="strong">66.66% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>0/6</span>
+                <span class='fraction'>4/6</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">0% </span>
+                <span class="strong">75% </span>
                 <span class="quiet">Functions</span>
-                <span class='fraction'>0/8</span>
+                <span class='fraction'>6/8</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">0% </span>
+                <span class="strong">86.66% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>0/15</span>
+                <span class='fraction'>13/15</span>
             </div>
         
             
@@ -72,7 +72,7 @@
             </div>
         </template>
     </div>
-    <div class='status-line low'></div>
+    <div class='status-line high'></div>
     <pre><table class="coverage">
 <tr><td class="line-count quiet"><a name='L1'></a><a href='#L1'>1</a>
 <a name='L2'></a><a href='#L2'>2</a>
@@ -122,31 +122,31 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -160,32 +160,32 @@ import { fiadosApi } from '../services/api.js';
 import { fechaHora, pesos } from '../services/formato.js';
 &nbsp;
 /** Autorización o rechazo de fiados que superan el cupo. Solo administrador. */
-export default function <span class="fstat-no" title="function not covered" >Autorizaciones() {</span>
-  const [fiados, setFiados] = <span class="cstat-no" title="statement not covered" >useState(null);</span>
-  const [error, setError] = <span class="cstat-no" title="statement not covered" >useState('');</span>
-  const [mensaje, setMensaje] = <span class="cstat-no" title="statement not covered" >useState('');</span>
+export default function Autorizaciones() {
+  const [fiados, setFiados] = useState(null);
+  const [error, setError] = useState('');
+  const [mensaje, setMensaje] = useState('');
 &nbsp;
-  const <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >cargar = () =&gt; <span class="cstat-no" title="statement not covered" >f</span>iadosApi.pendientes().then(setFiados).<span class="fstat-no" title="function not covered" >catch((e</span>) =&gt; <span class="cstat-no" title="statement not covered" >setError(e.message))</span>;</span></span>
-<span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >  useEffect(() =&gt; {</span> <span class="cstat-no" title="statement not covered" >cargar(); }</span>, []);</span>
+  const cargar = () =&gt; fiadosApi.pendientes().then(setFiados).<span class="fstat-no" title="function not covered" >catch((e</span>) =&gt; <span class="cstat-no" title="statement not covered" >setError(e.message))</span>;
+  useEffect(() =&gt; { cargar(); }, []);
 &nbsp;
-  async function <span class="fstat-no" title="function not covered" >resolver(f</span>iado, aprobar) {
-<span class="cstat-no" title="statement not covered" >    try {</span>
-<span class="cstat-no" title="statement not covered" >      await fiadosApi.resolver(fiado.idFiado, aprobar);</span>
-<span class="cstat-no" title="statement not covered" >      setMensaje(`Fiado de ${fiado.cliente.nombre} ${aprobar ? 'autorizado' : 'rechazado'}.`);</span>
-<span class="cstat-no" title="statement not covered" >      cargar();</span>
+  async function resolver(fiado, aprobar) {
+    try {
+      await fiadosApi.resolver(fiado.idFiado, aprobar);
+      setMensaje(`Fiado de ${fiado.cliente.nombre} ${aprobar ? 'autorizado' : <span class="branch-1 cbranch-no" title="branch not covered" >'rechazado'}.</span>`);
+      cargar();
     } catch (e) { <span class="cstat-no" title="statement not covered" >setError(e.message); }</span>
   }
 &nbsp;
-<span class="cstat-no" title="statement not covered" >  if (!fiados) <span class="cstat-no" title="statement not covered" >return error ? &lt;Alerta&gt;{error}&lt;/Alerta&gt; : &lt;Cargando /&gt;;</span></span>
-<span class="cstat-no" title="statement not covered" >  return (</span>
+  if (!fiados) return error ? <span class="branch-0 cbranch-no" title="branch not covered" >&lt;Alerta&gt;{error}&lt;/Alerta&gt; : &lt;C</span>argando /&gt;;
+  return (
     &lt;&gt;
       &lt;h1 className="h3 text-mk mb-3"&gt;Autorizaciones de fiado&lt;/h1&gt;
       &lt;Alerta&gt;{error}&lt;/Alerta&gt;
       &lt;Alerta tipo="ok"&gt;{mensaje}&lt;/Alerta&gt;
       &lt;TablaDatos columnas={['Fecha', 'Cliente', 'Valor', 'Cupo', 'Saldo', '']} vacio="No hay fiados pendientes de autorización."
-        filas={fiados.<span class="fstat-no" title="function not covered" >map((f</span>) =&gt; <span class="cstat-no" title="statement not covered" >[fechaHora(f.fecha), f.cliente.nombre, pesos(f.valor), pesos(f.cliente.cupo), pesos(f.cliente.saldo),</span>
+        filas={fiados.map((f) =&gt; [fechaHora(f.fecha), f.cliente.nombre, pesos(f.valor), pesos(f.cliente.cupo), pesos(f.cliente.saldo),
           &lt;div className="d-flex gap-1"&gt;
-            &lt;button className="btn btn-sm btn-mk" type="button" <span class="fstat-no" title="function not covered" >onClick={() =&gt; <span class="cstat-no" title="statement not covered" >r</span>esolver(f, true)}&gt;A</span>utorizar&lt;/button&gt;
+            &lt;button className="btn btn-sm btn-mk" type="button" onClick={() =&gt; resolver(f, true)}&gt;Autorizar&lt;/button&gt;
             &lt;button className="btn btn-sm btn-outline-alerta" type="button" <span class="fstat-no" title="function not covered" >onClick={() =&gt; <span class="cstat-no" title="statement not covered" >r</span>esolver(f, false)}&gt;R</span>echazar&lt;/button&gt;
           &lt;/div&gt;])} /&gt;
     &lt;/&gt;
@@ -198,7 +198,7 @@ export default function <span class="fstat-no" title="function not covered" >Aut
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">Vitest</a>
-                at 2026-12-07T22:30:54.788Z
+                at 2026-12-07T22:47:30.931Z
             </div>
         <script src="../../prettify.js"></script>
         <script>

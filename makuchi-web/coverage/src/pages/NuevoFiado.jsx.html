@@ -34,30 +34,30 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">0% </span>
+                <span class="strong">85% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>0/20</span>
+                <span class='fraction'>17/20</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">0% </span>
+                <span class="strong">87.5% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>0/16</span>
+                <span class='fraction'>14/16</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">0% </span>
+                <span class="strong">80% </span>
                 <span class="quiet">Functions</span>
-                <span class='fraction'>0/5</span>
+                <span class='fraction'>4/5</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">0% </span>
+                <span class="strong">93.75% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>0/16</span>
+                <span class='fraction'>15/16</span>
             </div>
         
             
@@ -72,7 +72,7 @@
             </div>
         </template>
     </div>
-    <div class='status-line low'></div>
+    <div class='status-line high'></div>
     <pre><table class="coverage">
 <tr><td class="line-count quiet"><a name='L1'></a><a href='#L1'>1</a>
 <a name='L2'></a><a href='#L2'>2</a>
@@ -137,29 +137,27 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-yes">15x</span>
+<span class="cline-any cline-yes">15x</span>
+<span class="cline-any cline-yes">15x</span>
+<span class="cline-any cline-yes">15x</span>
+<span class="cline-any cline-yes">15x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-yes">15x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-yes">15x</span>
+<span class="cline-any cline-yes">15x</span>
+<span class="cline-any cline-yes">13x</span>
+<span class="cline-any cline-yes">15x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">15x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -167,7 +165,9 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">11x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -190,28 +190,28 @@ import { clientesApi, fiadosApi } from '../services/api.js';
 import { pesos } from '../services/formato.js';
 &nbsp;
 /** Registro de un fiado con validación del cupo (RF02.5, RF02.6). */
-export default function <span class="fstat-no" title="function not covered" >NuevoFiado() {</span>
-  const { id } = <span class="cstat-no" title="statement not covered" >useParams()</span>;
-  const navegar = <span class="cstat-no" title="statement not covered" >useNavigate()</span>;
-  const [cliente, setCliente] = <span class="cstat-no" title="statement not covered" >useState(null);</span>
-  const [valor, setValor] = <span class="cstat-no" title="statement not covered" >useState('');</span>
-  const [error, setError] = <span class="cstat-no" title="statement not covered" >useState('');</span>
+export default function NuevoFiado() {
+  const { id } = useParams();
+  const navegar = useNavigate();
+  const [cliente, setCliente] = useState(null);
+  const [valor, setValor] = useState('');
+  const [error, setError] = useState('');
 &nbsp;
-<span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >  useEffect(() =&gt; {</span> <span class="cstat-no" title="statement not covered" >clientesApi.obtener(id).then(setCliente).<span class="fstat-no" title="function not covered" >catch((e</span>) =&gt; <span class="cstat-no" title="statement not covered" >setError(e.message))</span>; }</span>, [id]);</span>
+  useEffect(() =&gt; { clientesApi.obtener(id).then(setCliente).<span class="fstat-no" title="function not covered" >catch((e</span>) =&gt; <span class="cstat-no" title="statement not covered" >setError(e.message))</span>; }, [id]);
 &nbsp;
-<span class="cstat-no" title="statement not covered" >  if (error &amp;&amp; !cliente) <span class="cstat-no" title="statement not covered" >return &lt;Alerta&gt;{error}&lt;/Alerta&gt;;</span></span>
-<span class="cstat-no" title="statement not covered" >  if (!cliente) <span class="cstat-no" title="statement not covered" >return &lt;Cargando /&gt;;</span></span>
-  const numero = <span class="cstat-no" title="statement not covered" >Number(valor) || 0;</span>
-  const superaCupo = <span class="cstat-no" title="statement not covered" >numero &gt; cliente.disponible;</span>
+  <span class="missing-if-branch" title="if path not taken" >I</span>if (error &amp;&amp; <span class="branch-1 cbranch-no" title="branch not covered" >!cliente) <span class="cstat-no" title="statement not covered" >r</span>eturn &lt;Alerta&gt;{error}&lt;/Alerta&gt;;</span>
+  if (!cliente) return &lt;Cargando /&gt;;
+  const numero = Number(valor) || 0;
+  const superaCupo = numero &gt; cliente.disponible;
 &nbsp;
-  async function <span class="fstat-no" title="function not covered" >registrar() {</span>
-<span class="cstat-no" title="statement not covered" >    try {</span>
-      const fiado = <span class="cstat-no" title="statement not covered" >await fiadosApi.registrar({ idCliente: cliente.idCliente, valor: numero });</span>
-<span class="cstat-no" title="statement not covered" >      navegar(`/clientes/${cliente.idCliente}/estado-cuenta?fiado=${fiado.estado}`);</span>
+  async function registrar() {
+    try {
+      const fiado = await fiadosApi.registrar({ idCliente: cliente.idCliente, valor: numero });
+      navegar(`/clientes/${cliente.idCliente}/estado-cuenta?fiado=${fiado.estado}`);
     } catch (e) { <span class="cstat-no" title="statement not covered" >setError(e.message); }</span>
   }
 &nbsp;
-<span class="cstat-no" title="statement not covered" >  return (</span>
+  return (
     &lt;&gt;
       &lt;h1 className="h3 text-mk mb-3"&gt;Registrar fiado&lt;/h1&gt;
       &lt;div className="card p-3" style={{ maxWidth: 600 }}&gt;
@@ -221,7 +221,7 @@ export default function <span class="fstat-no" title="function not covered" >Nue
         &lt;label htmlFor="valor" className="form-label"&gt;Valor del fiado *&lt;/label&gt;
         &lt;div className="input-group"&gt;
           &lt;span className="input-group-text"&gt;$&lt;/span&gt;
-          &lt;input id="valor" type="number" min="1" className="form-control" value={valor} <span class="fstat-no" title="function not covered" >onChange={(e</span>) =&gt; <span class="cstat-no" title="statement not covered" >setValor(e.target.value)} /&gt;</span>
+          &lt;input id="valor" type="number" min="1" className="form-control" value={valor} onChange={(e) =&gt; setValor(e.target.value)} /&gt;
         &lt;/div&gt;
         &lt;div className="mt-2"&gt;
           {numero &gt; 0 &amp;&amp; (superaCupo
@@ -243,7 +243,7 @@ export default function <span class="fstat-no" title="function not covered" >Nue
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">Vitest</a>
-                at 2026-12-07T22:30:54.788Z
+                at 2026-12-07T22:47:30.931Z
             </div>
         <script src="../../prettify.js"></script>
         <script>

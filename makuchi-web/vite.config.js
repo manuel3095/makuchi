@@ -19,7 +19,9 @@ export default defineConfig({
       provider: 'v8',
       include: ['src/**/*.{js,jsx}'],
       exclude: ['src/__tests__/**', 'src/main.jsx', 'src/setupTests.js'],
-      reporter: ['text', 'json-summary', 'html']
+      reporter: ['text', 'json-summary', 'html'],
+      // Umbral mínimo de calidad: si la cobertura baja de estos valores, la integración continua falla
+      thresholds: { lines: 60, statements: 55, branches: 50, functions: 45 }
     }
   }
 });

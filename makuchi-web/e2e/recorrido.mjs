@@ -181,12 +181,29 @@ try {
   verificar('HU-10', 'La venta aparece en las ventas del día', /Efectivo \+ Nequi/.test(await pagina.locator('table').innerText()));
   await captura('14_ventas_del_dia');
 
+  // HU-13 Alerta de existencia mínima: la leche queda en el mínimo después de una venta de 5 unidades
+  await pagina.goto(BASE + '/ventas/nueva');
+  await prueba('Prueba 13 · HU-13 Venta de 5 litros de leche y alerta de existencia mínima');
+  await pagina.fill('#buscar', 'leche');
+  await pagina.click('button:has-text("Leche 1 L")');
+  await pagina.fill('[aria-label="Cantidad de Leche 1 L"]', '5');
+  await pagina.fill('#efectivo', '23000');
+  await pagina.fill('#recibido', '23000');
+  await pagina.waitForSelector('text=Pago completo.');
+  await pagina.click('text=Confirmar venta');
+  await pagina.waitForURL(/\/ventas\/\d+$/);
+  await pagina.goto(BASE + '/productos');
+  await pagina.waitForSelector('table');
+  const filaLeche = await pagina.locator('tr', { hasText: 'Leche 1 L' }).innerText();
+  verificar('HU-13', 'La leche aparece «En el mínimo» después de la venta', /En el mínimo/.test(filaLeche));
+  await captura('15_alerta_existencia_minima');
+
   // HU-02 Control de acceso por rol
   await pagina.goto(BASE + '/panel');
   await pagina.waitForURL('**/acceso-denegado');
-  await prueba('Prueba 13 · HU-02 El vendedor no puede abrir el panel del administrador');
+  await prueba('Prueba 14 · HU-02 El vendedor no puede abrir el panel del administrador');
   verificar('HU-02', 'El vendedor no puede abrir el panel del administrador', pagina.url().endsWith('/acceso-denegado'));
-  await captura('15_acceso_denegado_vendedor');
+  await captura('16_acceso_denegado_vendedor');
 
 } catch (e) {
   fallos++;

@@ -34,30 +34,30 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">0% </span>
+                <span class="strong">59.09% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>0/22</span>
+                <span class='fraction'>13/22</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">0% </span>
+                <span class="strong">56.25% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>0/16</span>
+                <span class='fraction'>9/16</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">0% </span>
+                <span class="strong">37.5% </span>
                 <span class="quiet">Functions</span>
-                <span class='fraction'>0/8</span>
+                <span class='fraction'>3/8</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">0% </span>
+                <span class="strong">68.75% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>0/16</span>
+                <span class='fraction'>11/16</span>
             </div>
         
             
@@ -72,7 +72,7 @@
             </div>
         </template>
     </div>
-    <div class='status-line low'></div>
+    <div class='status-line medium'></div>
     <pre><table class="coverage">
 <tr><td class="line-count quiet"><a name='L1'></a><a href='#L1'>1</a>
 <a name='L2'></a><a href='#L2'>2</a>
@@ -135,25 +135,25 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -169,7 +169,7 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -185,13 +185,13 @@ import { clientesApi } from '../services/api.js';
 import { fechaHora, pesos } from '../services/formato.js';
 &nbsp;
 /** Estado de cuenta del cliente con saldo acumulado (RF02.9, RF02.11). */
-export default function <span class="fstat-no" title="function not covered" >EstadoCuenta() {</span>
-  const { id } = <span class="cstat-no" title="statement not covered" >useParams()</span>;
-  const [parametros] = <span class="cstat-no" title="statement not covered" >useSearchParams()</span>;
-  const [cuenta, setCuenta] = <span class="cstat-no" title="statement not covered" >useState(null);</span>
-  const [error, setError] = <span class="cstat-no" title="statement not covered" >useState('');</span>
+export default function EstadoCuenta() {
+  const { id } = useParams();
+  const [parametros] = useSearchParams();
+  const [cuenta, setCuenta] = useState(null);
+  const [error, setError] = useState('');
 &nbsp;
-<span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >  useEffect(() =&gt; {</span> <span class="cstat-no" title="statement not covered" >clientesApi.estadoCuenta(id).then(setCuenta).<span class="fstat-no" title="function not covered" >catch((e</span>) =&gt; <span class="cstat-no" title="statement not covered" >setError(e.message))</span>; }</span>, [id]);</span>
+  useEffect(() =&gt; { clientesApi.estadoCuenta(id).then(setCuenta).<span class="fstat-no" title="function not covered" >catch((e</span>) =&gt; <span class="cstat-no" title="statement not covered" >setError(e.message))</span>; }, [id]);
 &nbsp;
   function <span class="fstat-no" title="function not covered" >compartir() {</span>
     const c = <span class="cstat-no" title="statement not covered" >cuenta.cliente;</span>
@@ -200,16 +200,16 @@ export default function <span class="fstat-no" title="function not covered" >Est
     else <span class="cstat-no" title="statement not covered" >navigator.clipboard?.writeText(texto).<span class="fstat-no" title="function not covered" >then(() =&gt; <span class="cstat-no" title="statement not covered" >w</span>indow.alert('Texto copiado para compartir.'))</span>;</span>
   }
 &nbsp;
-<span class="cstat-no" title="statement not covered" >  if (error) <span class="cstat-no" title="statement not covered" >return &lt;Alerta&gt;{error}&lt;/Alerta&gt;;</span></span>
-<span class="cstat-no" title="statement not covered" >  if (!cuenta) <span class="cstat-no" title="statement not covered" >return &lt;Cargando /&gt;;</span></span>
-  const c = <span class="cstat-no" title="statement not covered" >cuenta.cliente;</span>
-  const fiado = <span class="cstat-no" title="statement not covered" >parametros.get('fiado');</span>
-<span class="cstat-no" title="statement not covered" >  return (</span>
+  <span class="missing-if-branch" title="if path not taken" >I</span>if (error) <span class="cstat-no" title="statement not covered" >return &lt;Alerta&gt;{error}&lt;/Alerta&gt;;</span>
+  if (!cuenta) return &lt;Cargando /&gt;;
+  const c = cuenta.cliente;
+  const fiado = parametros.get('fiado');
+  return (
     &lt;&gt;
       &lt;h1 className="h3 text-mk mb-3"&gt;Estado de cuenta&lt;/h1&gt;
-      {fiado === 'PENDIENTE' &amp;&amp; &lt;Alerta&gt;El fiado supera el cupo y quedó pendiente de autorización del administrador.&lt;/Alerta&gt;}
-      {fiado === 'VIGENTE' &amp;&amp; &lt;Alerta tipo="ok"&gt;Fiado registrado.&lt;/Alerta&gt;}
-      {parametros.get('abono') &amp;&amp; &lt;Alerta tipo="ok"&gt;Abono registrado.&lt;/Alerta&gt;}
+      {fiado === 'PENDIENTE' &amp;&amp; <span class="branch-1 cbranch-no" title="branch not covered" >&lt;Alerta&gt;El fiado supera el cupo y quedó pendiente de autorización del administrador.&lt;/Alerta&gt;}</span>
+      {fiado === 'VIGENTE' &amp;&amp; <span class="branch-1 cbranch-no" title="branch not covered" >&lt;Alerta tipo="ok"&gt;Fiado registrado.&lt;/Alerta&gt;}</span>
+      {parametros.get('abono') &amp;&amp; <span class="branch-1 cbranch-no" title="branch not covered" >&lt;Alerta tipo="ok"&gt;Abono registrado.&lt;/Alerta&gt;}</span>
       &lt;div className="card p-3 mb-3"&gt;
         &lt;p className="mb-1"&gt;&lt;strong&gt;{c.nombre}&lt;/strong&gt;{c.apodo &amp;&amp; ` (${c.apodo})`} · {c.telefono}&lt;/p&gt;
         &lt;p className="mb-0"&gt;Saldo: &lt;span className="fs-3 fw-bold text-mk" data-testid="saldo"&gt;{pesos(c.saldo)}&lt;/span&gt; · Disponible: {pesos(c.disponible)}&lt;/p&gt;
@@ -220,9 +220,9 @@ export default function <span class="fstat-no" title="function not covered" >Est
         &lt;Link className="btn btn-outline-mk" to="/clientes"&gt;Volver a clientes&lt;/Link&gt;
       &lt;/div&gt;
       &lt;TablaDatos columnas={['Fecha', 'Movimiento', 'Valor', 'Saldo']} vacio="El cliente no tiene movimientos."
-        filas={cuenta.movimientos.<span class="fstat-no" title="function not covered" >map((m</span>) =&gt; <span class="cstat-no" title="statement not covered" >[fechaHora(m.fecha), m.tipo, pesos(m.valor), pesos(m.saldo)])</span>} /&gt;
+        filas={cuenta.movimientos.map((m) =&gt; [fechaHora(m.fecha), m.tipo, pesos(m.valor), pesos(m.saldo)])} /&gt;
       {cuenta.pendientes.length &gt; 0 &amp;&amp; (
-        &lt;p className="small text-alerta"&gt;Fiados pendientes de autorización: {cuenta.pendientes.<span class="fstat-no" title="function not covered" >map((p</span>) =&gt; <span class="cstat-no" title="statement not covered" >pesos(p.valor))</span>.join(', ')}&lt;/p&gt;
+<span class="branch-1 cbranch-no" title="branch not covered" >        &lt;p className="small text-alerta"&gt;Fiados pendientes de autorización: {cuenta.pendientes.<span class="fstat-no" title="function not covered" >map((p</span>) =&gt; <span class="cstat-no" title="statement not covered" >pesos(p.valor))</span>.join(', ')}&lt;/p&gt;</span>
       )}
     &lt;/&gt;
   );
@@ -234,7 +234,7 @@ export default function <span class="fstat-no" title="function not covered" >Est
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">Vitest</a>
-                at 2026-12-07T22:30:54.788Z
+                at 2026-12-07T22:47:30.931Z
             </div>
         <script src="../../prettify.js"></script>
         <script>

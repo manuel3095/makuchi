@@ -34,30 +34,30 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">0% </span>
+                <span class="strong">52.38% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>0/21</span>
+                <span class='fraction'>11/21</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">0% </span>
+                <span class="strong">80% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>0/10</span>
+                <span class='fraction'>8/10</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">0% </span>
+                <span class="strong">50% </span>
                 <span class="quiet">Functions</span>
-                <span class='fraction'>0/8</span>
+                <span class='fraction'>4/8</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">0% </span>
+                <span class="strong">52.94% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>0/17</span>
+                <span class='fraction'>9/17</span>
             </div>
         
             
@@ -72,7 +72,7 @@
             </div>
         </template>
     </div>
-    <div class='status-line low'></div>
+    <div class='status-line medium'></div>
     <pre><table class="coverage">
 <tr><td class="line-count quiet"><a name='L1'></a><a href='#L1'>1</a>
 <a name='L2'></a><a href='#L2'>2</a>
@@ -138,25 +138,25 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">4x</span>
+<span class="cline-any cline-yes">4x</span>
+<span class="cline-any cline-yes">4x</span>
+<span class="cline-any cline-yes">4x</span>
+<span class="cline-any cline-yes">4x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">4x</span>
+<span class="cline-any cline-yes">4x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-yes">4x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -169,7 +169,7 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -191,15 +191,15 @@ import { clientesApi } from '../services/api.js';
 import { pesos } from '../services/formato.js';
 &nbsp;
 /** Lista y búsqueda de clientes con cupo, saldo y disponible (RF02.2). */
-export default function <span class="fstat-no" title="function not covered" >Clientes() {</span>
-  const { esAdministrador } = <span class="cstat-no" title="statement not covered" >useSesion()</span>;
-  const [busqueda, setBusqueda] = <span class="cstat-no" title="statement not covered" >useState('');</span>
-  const [clientes, setClientes] = <span class="cstat-no" title="statement not covered" >useState([]);</span>
-  const [error, setError] = <span class="cstat-no" title="statement not covered" >useState('');</span>
-  const [mensaje, setMensaje] = <span class="cstat-no" title="statement not covered" >useState('');</span>
+export default function Clientes() {
+  const { esAdministrador } = useSesion();
+  const [busqueda, setBusqueda] = useState('');
+  const [clientes, setClientes] = useState([]);
+  const [error, setError] = useState('');
+  const [mensaje, setMensaje] = useState('');
 &nbsp;
-  const <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >cargar = (q</span>) =&gt; <span class="cstat-no" title="statement not covered" >clientesApi.listar(q).then(setClientes).<span class="fstat-no" title="function not covered" >catch((e</span>) =&gt; <span class="cstat-no" title="statement not covered" >setError(e.message))</span>;</span></span>
-<span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >  useEffect(() =&gt; {</span> <span class="cstat-no" title="statement not covered" >cargar(busqueda); }</span>, [busqueda]);</span>
+  const cargar = (q) =&gt; clientesApi.listar(q).then(setClientes).<span class="fstat-no" title="function not covered" >catch((e</span>) =&gt; <span class="cstat-no" title="statement not covered" >setError(e.message))</span>;
+  useEffect(() =&gt; { cargar(busqueda); }, [busqueda]);
 &nbsp;
   async function <span class="fstat-no" title="function not covered" >desactivar(c</span>liente) {
 <span class="cstat-no" title="statement not covered" >    if (!window.confirm(`¿Desactivar a ${cliente.nombre}? Ya no aparecerá en la lista.`)) <span class="cstat-no" title="statement not covered" >return;</span></span>
@@ -210,7 +210,7 @@ export default function <span class="fstat-no" title="function not covered" >Cli
     } catch (e) { <span class="cstat-no" title="statement not covered" >setError(e.message); }</span>
   }
 &nbsp;
-<span class="cstat-no" title="statement not covered" >  return (</span>
+  return (
     &lt;&gt;
       &lt;h1 className="h3 text-mk mb-3"&gt;Clientes&lt;/h1&gt;
       &lt;Alerta&gt;{error}&lt;/Alerta&gt;
@@ -223,7 +223,7 @@ export default function <span class="fstat-no" title="function not covered" >Cli
         {esAdministrador &amp;&amp; &lt;Link className="btn btn-mk" to="/clientes/nuevo"&gt;&lt;i className="bi bi-plus-lg" aria-hidden="true"&gt;&lt;/i&gt; Nuevo cliente&lt;/Link&gt;}
       &lt;/div&gt;
       &lt;TablaDatos columnas={['Cliente', 'Teléfono', 'Cupo', 'Saldo', 'Disponible', '']} vacio="No se encontraron clientes."
-        filas={clientes.<span class="fstat-no" title="function not covered" >map((c</span>) =&gt; <span class="cstat-no" title="statement not covered" >[</span>
+        filas={clientes.map((c) =&gt; [
           &lt;&gt;{c.nombre} {c.apodo &amp;&amp; &lt;small className="text-secondary"&gt;({c.apodo})&lt;/small&gt;}&lt;/&gt;,
           c.telefono, pesos(c.cupo), pesos(c.saldo), &lt;strong&gt;{pesos(c.disponible)}&lt;/strong&gt;,
           &lt;div className="d-flex flex-wrap gap-1"&gt;
@@ -243,7 +243,7 @@ export default function <span class="fstat-no" title="function not covered" >Cli
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">Vitest</a>
-                at 2026-12-07T22:30:54.788Z
+                at 2026-12-07T22:47:30.931Z
             </div>
         <script src="../../prettify.js"></script>
         <script>
