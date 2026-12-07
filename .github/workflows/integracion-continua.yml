@@ -98,6 +98,21 @@ jobs:
             --reporters cli,junit --reporter-junit-export newman-resultados.xml --color off 2>&1 | tee newman-resultados.txt
           exit ${PIPESTATUS[0]}
 
+      - name: Prueba de recorrido del front-end React con la API (Playwright)
+        working-directory: makuchi-web
+        env:
+          CLAVE_ADMIN: ${{ env.MAKUCHI_DEMO_CLAVE_ADMIN }}
+          CLAVE_VENDEDOR: ${{ env.MAKUCHI_DEMO_CLAVE_VENDEDOR }}
+          CAPTURAS: ../e2e-capturas
+        run: |
+          npm ci
+          npm run build
+          nohup npx vite preview --port 4173 > ../vite.log 2>&1 &
+          npm i --no-save playwright@1
+          npx playwright install --with-deps chromium
+          for i in $(seq 1 30); do curl -s -o /dev/null http://localhost:4173 && break; sleep 1; done
+          node e2e/recorrido.mjs
+
       - name: Resumen de resultados
         if: always()
         run: |
@@ -111,6 +126,8 @@ jobs:
             echo '```'
             echo "### Colección de Postman (Newman)"
             echo '```'; cat newman-resultados.txt 2>/dev/null; echo '```'
+            echo "### Recorrido del front-end (Playwright)"
+            echo '```'; cat e2e-capturas/resultados.txt 2>/dev/null; echo '```'
           } > resumen.md
           cat resumen.md >> "$GITHUB_STEP_SUMMARY"
 
@@ -120,6 +137,7 @@ jobs:
           mkdir -p /tmp/reportes && cd /tmp/reportes
           git init -q && git checkout -q -b reportes-ci
           cp "$GITHUB_WORKSPACE"/resumen.md "$GITHUB_WORKSPACE"/salida-jdbc.txt "$GITHUB_WORKSPACE"/newman-resultados.* "$GITHUB_WORKSPACE"/api.log "$GITHUB_WORKSPACE"/api-maven.txt . 2>/dev/null || true
+          cp -r "$GITHUB_WORKSPACE"/e2e-capturas . 2>/dev/null || true
           mkdir -p surefire && cp "$GITHUB_WORKSPACE"/makuchi-api/target/surefire-reports/*.txt "$GITHUB_WORKSPACE"/modulo-jdbc/target/surefire-reports/*.txt surefire/ 2>/dev/null || true
           echo "Rama ${GITHUB_REF_NAME}, commit ${GITHUB_SHA}, ejecución ${GITHUB_RUN_ID}" > LEEME.txt
           git add -A
