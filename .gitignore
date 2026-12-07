@@ -1,0 +1,26 @@
+# Compilación
+target/
+dist/
+*.class
+*.war
+*.jar
+
+# Dependencias
+node_modules/
+
+# Configuración local y secretos (nunca subir contraseñas)
+.env
+.env.*
+!.env.example
+*.local
+
+# Editores y sistema
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Registros
+*.log
+logs/
