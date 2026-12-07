@@ -131,6 +131,15 @@ jobs:
           } | tee ../diagnostico-e2e.txt
           node e2e/recorrido.mjs
 
+      - name: Capturas para el manual de usuario y video tutorial
+        working-directory: makuchi-web
+        env:
+          CLAVE_ADMIN: ${{ env.MAKUCHI_DEMO_CLAVE_ADMIN }}
+          CLAVE_VENDEDOR: ${{ env.MAKUCHI_DEMO_CLAVE_VENDEDOR }}
+        run: |
+          CAPTURAS=../manual-capturas node e2e/capturas-manual.mjs
+          VIDEO=../tutorial-video node e2e/tutorial.mjs
+
       - name: Prueba de carga de la API con Apache JMeter
         env:
           JMETER_VERSION: "5.6.3"
@@ -183,6 +192,8 @@ jobs:
           cp -r "$GITHUB_WORKSPACE"/e2e-capturas "$GITHUB_WORKSPACE"/reporte-jmeter . 2>/dev/null || true
           cp "$GITHUB_WORKSPACE"/jmeter-* . 2>/dev/null || true
           mkdir -p video && cp "$GITHUB_WORKSPACE"/e2e-video/*.webm video/recorrido-pruebas-makuchi.webm 2>/dev/null || true
+          cp -r "$GITHUB_WORKSPACE"/manual-capturas . 2>/dev/null || true
+          cp "$GITHUB_WORKSPACE"/tutorial-video/*.webm video/tutorial-vendedor.webm 2>/dev/null || true
           mkdir -p compilados
           cp $(ls "$GITHUB_WORKSPACE"/makuchi-api/target/makuchi-api-*.jar | grep -v original) compilados/ 2>/dev/null || true
           cp "$GITHUB_WORKSPACE"/modulo-web-servlets/target/*.war "$GITHUB_WORKSPACE"/modulo-jdbc/target/modulo-jdbc-*.jar compilados/ 2>/dev/null || true
@@ -236,3 +247,92 @@ jobs:
           sleep 25
           docker logs api 2>&1 | tail -20
           docker logs api 2>&1 | grep -q "Starting MakuchiApiApplication"
+
+  implantacion:
+    name: Implantación (servidor Ubuntu, contenedores y respaldo)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+
+      - name: Compilar la API y el front-end
+        run: |
+          (cd makuchi-api && mvn -B -q package -DskipTests)
+          (cd makuchi-web && npm ci && npm run build)
+          mkdir -p implantacion-resultados
+          cd makuchi-web && npm i --no-save playwright@1 && npx playwright install --with-deps chromium
+
+      - name: Instalar MAKUCHI en el servidor Ubuntu (Apache, MySQL y Java)
+        run: |
+          if command -v mysqld >/dev/null; then ADMIN="mysql -uroot -proot"; else ADMIN="mysql"; fi
+          {
+            echo "### Sistema operativo"; lsb_release -a 2>/dev/null; uname -r
+            echo "### Virtualización detectada"; systemd-detect-virt || true
+          } > implantacion-resultados/ubuntu-sistema.txt
+          sudo env MYSQL_ADMIN="$ADMIN" MAKUCHI_DB_CLAVE=ci_app_2025 MAKUCHI_BACKUP_CLAVE=ci_backup_2025 \
+            MAKUCHI_JWT_CLAVE=clave-de-integracion-continua-solo-pruebas-2025 MAKUCHI_DEMO=true \
+            MAKUCHI_DEMO_CLAVE_ADMIN="$MAKUCHI_DEMO_CLAVE_ADMIN" MAKUCHI_DEMO_CLAVE_VENDEDOR="$MAKUCHI_DEMO_CLAVE_VENDEDOR" \
+            JAR="$(ls makuchi-api/target/makuchi-api-*.jar | grep -v original | head -1)" DIST=makuchi-web/dist \
+            bash implantacion/ubuntu/instalar-servidor.sh 2>&1 | tee implantacion-resultados/ubuntu-instalacion.txt
+          {
+            echo "### Servicios"; systemctl status mysql apache2 makuchi-api --no-pager -n 3 || true
+            echo "### Versiones"; apache2 -v; mysql --version; java -version 2>&1
+            echo "### Sitio publicado por Apache"; curl -sI http://localhost/ | head -5
+            echo "### API a través de Apache"; curl -s http://localhost/api/estado; echo
+            echo "### Puertos en escucha"; sudo ss -ltnp | grep -E ':80 |:3306 |:8080 ' || true
+          } > implantacion-resultados/ubuntu-verificacion.txt
+          cat implantacion-resultados/ubuntu-verificacion.txt
+          cd makuchi-web && BASE=http://localhost CLAVE_ADMIN="$MAKUCHI_DEMO_CLAVE_ADMIN" PREFIJO=ubuntu CAPTURAS=../implantacion-resultados node e2e/captura-sitio.mjs
+
+      - name: Respaldo y restauración de la base de datos
+        run: |
+          if command -v mysqld >/dev/null && mysql -uroot -proot -e "select 1" >/dev/null 2>&1; then ADMIN="mysql -uroot -proot"; else ADMIN="sudo mysql"; fi
+          MAKUCHI_BACKUP_CLAVE=ci_backup_2025 bash base-datos/respaldo/respaldar.sh /tmp/respaldos | tee implantacion-resultados/respaldo.txt
+          ls -la /tmp/respaldos | tee -a implantacion-resultados/respaldo.txt
+          MYSQL_ADMIN="$ADMIN" bash base-datos/respaldo/restaurar.sh "$(ls /tmp/respaldos/*.sql.gz | head -1)" 2>&1 | tee implantacion-resultados/restauracion.txt
+          exit ${PIPESTATUS[0]}
+
+      - name: Detener el servidor Ubuntu para liberar el puerto 80
+        run: sudo systemctl stop apache2 makuchi-api
+
+      - name: MAKUCHI en contenedores (MySQL, API y Apache sobre Ubuntu)
+        working-directory: implantacion/contenedores
+        run: |
+          cp .env.example .env
+          sed -i -e "s/^BD_ROOT_CLAVE=.*/BD_ROOT_CLAVE=ci_root_2025/" -e "s/^MAKUCHI_DB_CLAVE=.*/MAKUCHI_DB_CLAVE=ci_app_2025/" \
+            -e "s/^MAKUCHI_JWT_CLAVE=.*/MAKUCHI_JWT_CLAVE=clave-de-integracion-continua-solo-pruebas-2025/" \
+            -e "s/^MAKUCHI_DEMO=.*/MAKUCHI_DEMO=true/" -e "s/^MAKUCHI_DEMO_CLAVE_ADMIN=.*/MAKUCHI_DEMO_CLAVE_ADMIN=$MAKUCHI_DEMO_CLAVE_ADMIN/" \
+            -e "s/^MAKUCHI_DEMO_CLAVE_VENDEDOR=.*/MAKUCHI_DEMO_CLAVE_VENDEDOR=$MAKUCHI_DEMO_CLAVE_VENDEDOR/" -e "s/^PUERTO_WEB=.*/PUERTO_WEB=8081/" .env
+          docker compose up -d --build 2>&1 | tail -20
+          for i in $(seq 1 90); do [ "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8081/api/estado)" = "200" ] && break; sleep 2; done
+          R=../../implantacion-resultados/contenedores-verificacion.txt
+          {
+            echo "### Contenedores"; docker compose ps
+            echo "### Imágenes"; docker compose images
+            echo "### Sistema del contenedor web"; docker compose exec -T web cat /etc/os-release | head -2; docker compose exec -T web apache2 -v
+            echo "### Base de datos"; docker compose exec -T bd mysql --version
+            docker compose exec -T bd sh -c 'mysql -uroot -p"$MYSQL_ROOT_PASSWORD" -N -e "SELECT COUNT(*) AS productos FROM makuchi.producto"' 2>/dev/null
+            echo "### Sitio publicado por Apache"; curl -sI http://localhost:8081/ | head -5
+            echo "### API a través de Apache"; curl -s http://localhost:8081/api/estado; echo
+          } > $R
+          cat $R
+          cd ../../makuchi-web && BASE=http://localhost:8081 CLAVE_ADMIN="$MAKUCHI_DEMO_CLAVE_ADMIN" PREFIJO=contenedores CAPTURAS=../implantacion-resultados node e2e/captura-sitio.mjs
+
+      - name: Publicar los resultados en la rama reportes-implantacion
+        if: always() && github.event_name != 'pull_request'
+        continue-on-error: true
+        run: |
+          mkdir -p /tmp/ri && cp -r implantacion-resultados/. /tmp/ri/ && cd /tmp/ri
+          echo "Rama ${GITHUB_REF_NAME}, commit ${GITHUB_SHA}, ejecución ${GITHUB_RUN_ID}" > LEEME.txt
+          git init -q && git checkout -q -b reportes-implantacion && git add -A
+          git -c user.name="github-actions" -c user.email="github-actions@users.noreply.github.com" commit -q -m "Resultados de implantación ${GITHUB_RUN_ID}"
+          git push -f -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" reportes-implantacion

@@ -1,0 +1,49 @@
+# MAKUCHI en contenedores: base de datos MySQL, API Spring Boot y servidor web Apache sobre Ubuntu.
+# Uso: copie .env.example a .env, escriba las contraseñas y ejecute: docker compose up -d --build
+name: makuchi
+services:
+  bd:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: ${BD_ROOT_CLAVE}
+      MAKUCHI_DB_CLAVE: ${MAKUCHI_DB_CLAVE}
+      TZ: America/Bogota
+    volumes:
+      - datos-mysql:/var/lib/mysql
+      - ../../base-datos:/scripts:ro
+      - ./init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+    restart: unless-stopped
+
+  api:
+    build: ../../makuchi-api
+    environment:
+      MAKUCHI_DB_URL: jdbc:mysql://bd:3306/makuchi?serverTimezone=America/Bogota&allowPublicKeyRetrieval=true&useSSL=false
+      MAKUCHI_DB_USUARIO: makuchi_app
+      MAKUCHI_DB_CLAVE: ${MAKUCHI_DB_CLAVE}
+      MAKUCHI_JWT_CLAVE: ${MAKUCHI_JWT_CLAVE}
+      MAKUCHI_CORS: http://localhost
+      MAKUCHI_DEMO: ${MAKUCHI_DEMO:-false}
+      MAKUCHI_DEMO_CLAVE_ADMIN: ${MAKUCHI_DEMO_CLAVE_ADMIN:-}
+      MAKUCHI_DEMO_CLAVE_VENDEDOR: ${MAKUCHI_DEMO_CLAVE_VENDEDOR:-}
+    depends_on:
+      bd:
+        condition: service_healthy
+    restart: unless-stopped
+
+  web:
+    build:
+      context: ../..
+      dockerfile: implantacion/contenedores/Dockerfile.apache
+    ports:
+      - "${PUERTO_WEB:-80}:80"
+    depends_on:
+      - api
+    restart: unless-stopped
+
+volumes:
+  datos-mysql:
