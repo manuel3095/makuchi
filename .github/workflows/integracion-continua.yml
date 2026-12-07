@@ -250,7 +250,10 @@ jobs:
           cache: npm
           cache-dependency-path: makuchi-web/package-lock.json
       - run: npm ci
-      - run: npm test
+      - name: Pruebas unitarias con umbral de cobertura
+        run: npx vitest run --coverage
+      - name: Auditoría de dependencias (falla con vulnerabilidades altas o críticas)
+        run: npm audit --omit=dev --audit-level=high
       - run: npm run build
 
   imagen-docker:
