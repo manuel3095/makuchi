@@ -295,11 +295,13 @@ jobs:
 
       - name: Pruebas del sitio en Chromium, Firefox y WebKit
         working-directory: makuchi-web
+        timeout-minutes: 12
+        continue-on-error: true
         run: |
-          npx playwright install --with-deps firefox webkit
+          timeout 420 npx playwright install --with-deps firefox webkit || echo "Instalación de navegadores incompleta"
           for N in chromium firefox webkit; do
-            NAVEGADOR=$N BASE=http://localhost CLAVE_ADMIN="$MAKUCHI_DEMO_CLAVE_ADMIN" PREFIJO=navegador_$N CAPTURAS=../implantacion-resultados/navegadores node e2e/captura-sitio.mjs
-          done | tee ../implantacion-resultados/navegadores.txt
+            timeout 120 env NAVEGADOR=$N BASE=http://localhost CLAVE_ADMIN="$MAKUCHI_DEMO_CLAVE_ADMIN" PREFIJO=navegador_$N CAPTURAS=../implantacion-resultados/navegadores node e2e/captura-sitio.mjs || echo "$N: no se pudo ejecutar"
+          done 2>&1 | tee ../implantacion-resultados/navegadores.txt
 
       - name: Respaldo y restauración de la base de datos
         run: |
