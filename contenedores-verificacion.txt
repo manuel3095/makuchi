@@ -1,0 +1,26 @@
+### Contenedores
+NAME            IMAGE         COMMAND                  SERVICE   CREATED          STATUS                            PORTS
+makuchi-api-1   makuchi-api   "sh -c 'java $JAVA_O…"   api       17 seconds ago   Up 6 seconds                      8080/tcp
+makuchi-bd-1    mysql:8.0     "docker-entrypoint.s…"   bd        18 seconds ago   Up 17 seconds (healthy)           3306/tcp, 33060/tcp
+makuchi-web-1   makuchi-web   "apache2ctl -D FOREG…"   web       17 seconds ago   Up 6 seconds (health: starting)   0.0.0.0:8081->80/tcp, [::]:8081->80/tcp
+### Imágenes
+CONTAINER           REPOSITORY          TAG                 PLATFORM            IMAGE ID            SIZE                CREATED
+makuchi-api-1       makuchi-api         latest              linux/amd64         e6bac01bfc64        170MB               19 seconds ago
+makuchi-bd-1        mysql               8.0                 linux/amd64         7dcddc01f13b        234MB               7 months ago
+makuchi-web-1       makuchi-web         latest              linux/amd64         2e5b71a7c634        64.3MB              About a minute ago
+### Sistema del contenedor web
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+NAME="Ubuntu"
+Server version: Apache/2.4.58 (Ubuntu)
+Server built:   2026-11-25T23:33:44
+### Base de datos
+mysql  Ver 8.0.46 for Linux on x86_64 (MySQL Community Server - GPL)
+5
+### Sitio publicado por Apache
+HTTP/1.1 200 OK
+Date: Mon, 07 Dec 2026 23:57:50 GMT
+Server: Apache/2.4.58 (Ubuntu)
+X-Content-Type-Options: nosniff
+X-Frame-Options: SAMEORIGIN
+### API a través de Apache
+{"estado":"ok","servicio":"makuchi-api"}

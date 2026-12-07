@@ -1,0 +1,8 @@
+### Sistema operativo
+Distributor ID:	Ubuntu
+Description:	Ubuntu 26.04.1 LTS
+Release:	26.04
+Codename:	resolute
+7.0.0-1020-azure
+### Virtualización detectada
+microsoft

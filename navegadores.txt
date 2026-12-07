@@ -1,0 +1,3 @@
+chromium 159.0.8154.6: capturas de http://localhost guardadas en ../implantacion-resultados/navegadores
+firefox 159.0: capturas de http://localhost guardadas en ../implantacion-resultados/navegadores
+webkit 27.2: capturas de http://localhost guardadas en ../implantacion-resultados/navegadores

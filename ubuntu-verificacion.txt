@@ -1,0 +1,67 @@
+### Servicios
+● mysql.service - MySQL Community Server
+     Loaded: loaded (/usr/lib/systemd/system/mysql.service; enabled; preset: enabled)
+     Active: active (running) since Mon 2026-12-07 23:55:17 UTC; 9s ago
+ Invocation: 4cf7a8c24cae42caa8a23263529e459b
+   Main PID: 4023 (mysqld)
+     Status: "Server is operational"
+      Tasks: 45 (limit: 17436)
+     Memory: 477.5M (peak: 477.6M)
+        CPU: 641ms
+     CGroup: /system.slice/mysql.service
+             └─4023 /usr/sbin/mysqld
+
+Dec 07 23:55:16 runnervm5g69j systemd[1]: Starting mysql.service - MySQL Community Server...
+Dec 07 23:55:17 runnervm5g69j systemd[1]: Started mysql.service - MySQL Community Server.
+
+● apache2.service - The Apache HTTP Server
+     Loaded: loaded (/usr/lib/systemd/system/apache2.service; enabled; preset: enabled)
+     Active: active (running) since Mon 2026-12-07 23:55:18 UTC; 8s ago
+ Invocation: cab1acf4e18845129fa3a193df850377
+       Docs: https://httpd.apache.org/docs/2.4/
+   Main PID: 4372 (apache2)
+     Status: "Processing requests..."
+      Tasks: 55 (limit: 17436)
+     Memory: 7M (peak: 7M)
+        CPU: 68ms
+     CGroup: /system.slice/apache2.service
+             ├─4372 /usr/sbin/apache2 -k start -DFOREGROUND
+             ├─4375 /usr/sbin/apache2 -k start -DFOREGROUND
+             └─4376 /usr/sbin/apache2 -k start -DFOREGROUND
+
+Dec 07 23:55:18 runnervm5g69j systemd[1]: Starting apache2.service - The Apache HTTP Server...
+Dec 07 23:55:18 runnervm5g69j systemd[1]: Started apache2.service - The Apache HTTP Server.
+
+● makuchi-api.service - API REST de MAKUCHI
+     Loaded: loaded (/etc/systemd/system/makuchi-api.service; enabled; preset: enabled)
+     Active: active (running) since Mon 2026-12-07 23:55:18 UTC; 8s ago
+ Invocation: 861f114e81574f58b7c03d185c670713
+   Main PID: 4297 (java)
+      Tasks: 41 (limit: 17436)
+     Memory: 402.8M (peak: 402.8M)
+        CPU: 16.504s
+     CGroup: /system.slice/makuchi-api.service
+             └─4297 /usr/bin/java -XX:MaxRAMPercentage=60 -jar /opt/makuchi/makuchi-api.jar
+
+Dec 07 23:55:26 runnervm5g69j java[4297]: 2026-12-07T23:55:26.534Z  INFO 4297 --- [makuchi-api] [nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+Dec 07 23:55:26 runnervm5g69j java[4297]: 2026-12-07T23:55:26.535Z  INFO 4297 --- [makuchi-api] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+Dec 07 23:55:26 runnervm5g69j java[4297]: 2026-12-07T23:55:26.535Z  INFO 4297 --- [makuchi-api] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
+### Versiones
+Server version: Apache/2.4.66 (Ubuntu)
+Server built:   2026-11-25T23:19:13
+mysql  Ver 8.4.13-0ubuntu0.26.04.1 for Linux on x86_64 ((Ubuntu))
+openjdk version "21.0.13.1" 2026-11-17 LTS
+OpenJDK Runtime Environment Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS)
+OpenJDK 64-Bit Server VM Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS, mixed mode, sharing)
+### Sitio publicado por Apache
+HTTP/1.1 200 OK
+Date: Mon, 07 Dec 2026 23:55:26 GMT
+Server: Apache/2.4.66 (Ubuntu)
+X-Content-Type-Options: nosniff
+X-Frame-Options: SAMEORIGIN
+### API a través de Apache
+{"servicio":"makuchi-api","estado":"ok"}
+### Puertos en escucha
+LISTEN 0      151        127.0.0.1:3306       0.0.0.0:*    users:(("mysqld",pid=4023,fd=23))                                                    
+LISTEN 0      100                *:8080             *:*    users:(("java",pid=4297,fd=19))                                                      
+LISTEN 0      511                *:80               *:*    users:(("apache2",pid=4376,fd=4),("apache2",pid=4375,fd=4),("apache2",pid=4372,fd=4))

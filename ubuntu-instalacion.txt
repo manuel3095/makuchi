@@ -1,0 +1,235 @@
+== 1. Paquetes: Apache, MySQL y Java 21
+Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+Hit:2 http://azure.archive.ubuntu.com/ubuntu resolute InRelease
+Hit:3 http://azure.archive.ubuntu.com/ubuntu resolute-updates InRelease
+Hit:4 http://azure.archive.ubuntu.com/ubuntu resolute-backports InRelease
+Hit:5 http://azure.archive.ubuntu.com/ubuntu resolute-security InRelease
+Hit:6 https://packages.microsoft.com/ubuntu/26.04/prod resolute InRelease
+Reading package lists...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+apache2 is already the newest version (2.4.66-2ubuntu2.9).
+curl is already the newest version (8.18.0-1ubuntu2.8).
+Solving dependencies...
+The following additional packages will be installed:
+  ca-certificates-java libmysqlclient-dev libmysqlclient24 libpcsclite1
+  mysql-client mysql-client-core mysql-server-core
+Suggested packages:
+  pcscd libnss-mdns fonts-ipafont-mincho fonts-indic
+The following NEW packages will be installed:
+  ca-certificates-java libpcsclite1 openjdk-21-jre-headless
+The following packages will be upgraded:
+  libmysqlclient-dev libmysqlclient24 mysql-client mysql-client-core
+  mysql-server mysql-server-core
+6 upgraded, 3 newly installed, 0 to remove and 73 not upgraded.
+Need to get 73.1 MB of archives.
+After this operation, 205 MB of additional disk space will be used.
+Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+Get:2 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 mysql-client-core amd64 8.4.13.1-0ubuntu0.26.04.1 [2016 kB]
+Get:3 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 mysql-client amd64 8.4.13.1-0ubuntu0.26.04.1 [9144 B]
+Get:4 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 mysql-server amd64 8.4.13.1-0ubuntu0.26.04.1 [1597 kB]
+Get:5 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 mysql-server-core amd64 8.4.13.1-0ubuntu0.26.04.1 [19.6 MB]
+Get:6 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 ca-certificates-java all 20260311ubuntu0.26.04.2 [12.1 kB]
+Get:7 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libmysqlclient-dev amd64 8.4.13.1-0ubuntu0.26.04.1 [1661 kB]
+Get:8 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libmysqlclient24 amd64 8.4.13.1-0ubuntu0.26.04.1 [1261 kB]
+Get:9 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 libpcsclite1 amd64 2.4.1-1 [24.6 kB]
+Get:10 http://azure.archive.ubuntu.com/ubuntu resolute-updates/universe amd64v3 openjdk-21-jre-headless amd64 21.0.13.1+2-1~26.04.1 [46.9 MB]
+Preconfiguring packages ...
+Fetched 73.1 MB in 5s (16.2 MB/s)
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 214667 files and directories currently installed.)
+Preparing to unpack .../0-mysql-client-core_8.4.13.1-0ubuntu0.26.04.1_amd64v3.deb ...
+Unpacking mysql-client-core (8.4.13.1-0ubuntu0.26.04.1) over (8.4.13-0ubuntu0.26.04.2) ...
+Preparing to unpack .../1-mysql-client_8.4.13.1-0ubuntu0.26.04.1_amd64v3.deb ...
+Unpacking mysql-client (8.4.13.1-0ubuntu0.26.04.1) over (8.4.13-0ubuntu0.26.04.2) ...
+Preparing to unpack .../2-mysql-server_8.4.13.1-0ubuntu0.26.04.1_amd64v3.deb ...
+Unpacking mysql-server (8.4.13.1-0ubuntu0.26.04.1) over (8.4.13-0ubuntu0.26.04.2) ...
+Preparing to unpack .../3-mysql-server-core_8.4.13.1-0ubuntu0.26.04.1_amd64v3.deb ...
+Unpacking mysql-server-core (8.4.13.1-0ubuntu0.26.04.1) over (8.4.13-0ubuntu0.26.04.2) ...
+Selecting previously unselected package ca-certificates-java.
+Preparing to unpack .../4-ca-certificates-java_20260311ubuntu0.26.04.2_all.deb ...
+Unpacking ca-certificates-java (20260311ubuntu0.26.04.2) ...
+Preparing to unpack .../5-libmysqlclient-dev_8.4.13.1-0ubuntu0.26.04.1_amd64v3.deb ...
+Unpacking libmysqlclient-dev (8.4.13.1-0ubuntu0.26.04.1) over (8.4.13-0ubuntu0.26.04.2) ...
+Preparing to unpack .../6-libmysqlclient24_8.4.13.1-0ubuntu0.26.04.1_amd64v3.deb ...
+Unpacking libmysqlclient24:amd64 (8.4.13.1-0ubuntu0.26.04.1) over (8.4.13-0ubuntu0.26.04.2) ...
+Selecting previously unselected package libpcsclite1:amd64.
+Preparing to unpack .../7-libpcsclite1_2.4.1-1_amd64v3.deb ...
+Unpacking libpcsclite1:amd64 (2.4.1-1) ...
+Selecting previously unselected package openjdk-21-jre-headless:amd64.
+Preparing to unpack .../8-openjdk-21-jre-headless_21.0.13.1+2-1~26.04.1_amd64v3.deb ...
+Unpacking openjdk-21-jre-headless:amd64 (21.0.13.1+2-1~26.04.1) ...
+Setting up libmysqlclient24:amd64 (8.4.13.1-0ubuntu0.26.04.1) ...
+Setting up mysql-server-core (8.4.13.1-0ubuntu0.26.04.1) ...
+Setting up libpcsclite1:amd64 (2.4.1-1) ...
+Setting up mysql-client-core (8.4.13.1-0ubuntu0.26.04.1) ...
+Setting up ca-certificates-java (20260311ubuntu0.26.04.2) ...
+Adding debian:ACCVRAIZ1.pem
+Adding debian:AC_RAIZ_FNMT-RCM.pem
+Adding debian:AC_RAIZ_FNMT-RCM_SERVIDORES_SEGUROS.pem
+Adding debian:ANF_Secure_Server_Root_CA.pem
+Adding debian:Actalis_Authentication_Root_CA.pem
+Adding debian:Amazon_Root_CA_1.pem
+Adding debian:Amazon_Root_CA_2.pem
+Adding debian:Amazon_Root_CA_3.pem
+Adding debian:Amazon_Root_CA_4.pem
+Adding debian:Atos_TrustedRoot_Root_CA_ECC_TLS_2021.pem
+Adding debian:Atos_TrustedRoot_Root_CA_RSA_TLS_2021.pem
+Adding debian:Autoridad_de_Certificacion_Firmaprofesional_CIF_A62634068.pem
+Adding debian:BJCA_Global_Root_CA1.pem
+Adding debian:BJCA_Global_Root_CA2.pem
+Adding debian:Buypass_Class_2_Root_CA.pem
+Adding debian:Buypass_Class_3_Root_CA.pem
+Adding debian:CA_Disig_Root_R2.pem
+Adding debian:CFCA_EV_ROOT.pem
+Adding debian:COMODO_ECC_Certification_Authority.pem
+Adding debian:COMODO_RSA_Certification_Authority.pem
+Adding debian:Certainly_Root_E1.pem
+Adding debian:Certainly_Root_R1.pem
+Adding debian:Certigna_Root_CA.pem
+Adding debian:Certum_EC-384_CA.pem
+Adding debian:Certum_Trusted_Network_CA.pem
+Adding debian:Certum_Trusted_Network_CA_2.pem
+Adding debian:Certum_Trusted_Root_CA.pem
+Adding debian:D-TRUST_BR_Root_CA_1_2020.pem
+Adding debian:D-TRUST_BR_Root_CA_2_2023.pem
+Adding debian:D-TRUST_EV_Root_CA_1_2020.pem
+Adding debian:D-TRUST_EV_Root_CA_2_2023.pem
+Adding debian:D-TRUST_Root_Class_3_CA_2_2009.pem
+Adding debian:D-TRUST_Root_Class_3_CA_2_EV_2009.pem
+Adding debian:DigiCert_Assured_ID_Root_G2.pem
+Adding debian:DigiCert_Assured_ID_Root_G3.pem
+Adding debian:DigiCert_Global_Root_G2.pem
+Adding debian:DigiCert_Global_Root_G3.pem
+Adding debian:DigiCert_TLS_ECC_P384_Root_G5.pem
+Adding debian:DigiCert_TLS_RSA4096_Root_G5.pem
+Adding debian:DigiCert_Trusted_Root_G4.pem
+Adding debian:GDCA_TrustAUTH_R5_ROOT.pem
+Adding debian:GTS_Root_R1.pem
+Adding debian:GTS_Root_R3.pem
+Adding debian:GTS_Root_R4.pem
+Adding debian:GlobalSign_ECC_Root_CA_-_R4.pem
+Adding debian:GlobalSign_ECC_Root_CA_-_R5.pem
+Adding debian:GlobalSign_Root_CA_-_R3.pem
+Adding debian:GlobalSign_Root_CA_-_R6.pem
+Adding debian:GlobalSign_Root_E46.pem
+Adding debian:GlobalSign_Root_R46.pem
+Adding debian:Go_Daddy_Root_Certificate_Authority_-_G2.pem
+Adding debian:HARICA_TLS_ECC_Root_CA_2021.pem
+Adding debian:HARICA_TLS_RSA_Root_CA_2021.pem
+Adding debian:Hellenic_Academic_and_Research_Institutions_ECC_RootCA_2015.pem
+Adding debian:Hellenic_Academic_and_Research_Institutions_RootCA_2015.pem
+Adding debian:HiPKI_Root_CA_-_G1.pem
+Adding debian:Hongkong_Post_Root_CA_3.pem
+Adding debian:ISRG_Root_X1.pem
+Adding debian:ISRG_Root_X2.pem
+Adding debian:IdenTrust_Commercial_Root_CA_1.pem
+Adding debian:IdenTrust_Public_Sector_Root_CA_1.pem
+Adding debian:Izenpe.com.pem
+Adding debian:Microsec_e-Szigno_Root_CA_2009.pem
+Adding debian:Microsoft_ECC_Root_Certificate_Authority_2017.pem
+Adding debian:Microsoft_RSA_Root_Certificate_Authority_2017.pem
+Adding debian:NAVER_Global_Root_Certification_Authority.pem
+Adding debian:NetLock_Arany_=Class_Gold=_Főtanúsítvány.pem
+Adding debian:OISTE_Server_Root_ECC_G1.pem
+Adding debian:OISTE_Server_Root_RSA_G1.pem
+Adding debian:OISTE_WISeKey_Global_Root_GB_CA.pem
+Adding debian:OISTE_WISeKey_Global_Root_GC_CA.pem
+Adding debian:QuoVadis_Root_CA_1_G3.pem
+Adding debian:QuoVadis_Root_CA_2_G3.pem
+Adding debian:QuoVadis_Root_CA_3_G3.pem
+Adding debian:SECOM_TLS_ECC_Root_CA_2024.pem
+Adding debian:SECOM_TLS_RSA_Root_CA_2024.pem
+Adding debian:SSL.com_EV_Root_Certification_Authority_ECC.pem
+Adding debian:SSL.com_EV_Root_Certification_Authority_RSA_R2.pem
+Adding debian:SSL.com_Root_Certification_Authority_ECC.pem
+Adding debian:SSL.com_Root_Certification_Authority_RSA.pem
+Adding debian:SSL.com_TLS_ECC_Root_CA_2022.pem
+Adding debian:SSL.com_TLS_RSA_Root_CA_2022.pem
+Adding debian:SZAFIR_ROOT_CA2.pem
+Adding debian:Sectigo_Public_Server_Authentication_Root_E46.pem
+Adding debian:Sectigo_Public_Server_Authentication_Root_R46.pem
+Adding debian:SecureSign_Root_CA14.pem
+Adding debian:SecureSign_Root_CA15.pem
+Adding debian:Security_Communication_ECC_RootCA1.pem
+Adding debian:Security_Communication_RootCA2.pem
+Adding debian:Starfield_Root_Certificate_Authority_-_G2.pem
+Adding debian:Starfield_Services_Root_Certificate_Authority_-_G2.pem
+Adding debian:SwissSign_RSA_TLS_Root_CA_2022_-_1.pem
+Adding debian:T-TeleSec_GlobalRoot_Class_2.pem
+Adding debian:T-TeleSec_GlobalRoot_Class_3.pem
+Adding debian:TUBITAK_Kamu_SM_SSL_Kok_Sertifikasi_-_Surum_1.pem
+Adding debian:TWCA_CYBER_Root_CA.pem
+Adding debian:TWCA_Global_Root_CA.pem
+Adding debian:TWCA_Root_Certification_Authority.pem
+Adding debian:Telekom_Security_TLS_ECC_Root_2020.pem
+Adding debian:Telekom_Security_TLS_RSA_Root_2023.pem
+Adding debian:Telia_EC_TLS_Root_CA_v3.pem
+Adding debian:Telia_RSA_TLS_Root_CA_v3.pem
+Adding debian:Telia_Root_CA_v2.pem
+Adding debian:TrustAsia_Global_Root_CA_G3.pem
+Adding debian:TrustAsia_Global_Root_CA_G4.pem
+Adding debian:TrustAsia_TLS_ECC_Root_CA.pem
+Adding debian:TrustAsia_TLS_RSA_Root_CA.pem
+Adding debian:TunTrust_Root_CA.pem
+Adding debian:UCA_Extended_Validation_Root.pem
+Adding debian:UCA_Global_G2_Root.pem
+Adding debian:USERTrust_ECC_Certification_Authority.pem
+Adding debian:USERTrust_RSA_Certification_Authority.pem
+Adding debian:certSIGN_Root_CA_G2.pem
+Adding debian:e-Szigno_Root_CA_2017.pem
+Adding debian:e-Szigno_TLS_Root_CA_2023.pem
+Adding debian:emSign_ECC_Root_CA_-_C3.pem
+Adding debian:emSign_Root_CA_-_C1.pem
+Adding debian:emSign_Root_CA_-_G1.pem
+Adding debian:vTrus_ECC_Root_CA.pem
+Adding debian:vTrus_Root_CA.pem
+done.
+Setting up libmysqlclient-dev (8.4.13.1-0ubuntu0.26.04.1) ...
+Setting up mysql-client (8.4.13.1-0ubuntu0.26.04.1) ...
+Setting up openjdk-21-jre-headless:amd64 (21.0.13.1+2-1~26.04.1) ...
+Setting up mysql-server (8.4.13.1-0ubuntu0.26.04.1) ...
+mysql.service is a disabled or a static unit, not starting it.
+Processing triggers for man-db (2.13.1-1build1) ...
+Not building database; man-db/auto-update is not 'true'.
+Processing triggers for libc-bin (2.43-2ubuntu2.7) ...
+Processing triggers for ca-certificates-java (20260311ubuntu0.26.04.2) ...
+done.
+
+Running kernel seems to be up-to-date.
+
+Restarting services...
+
+Service restarts being deferred:
+ systemctl restart hosted-compute-agent.service
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+Synchronizing state of apache2.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+Executing: /usr/lib/systemd/systemd-sysv-install enable apache2
+Created symlink '/etc/systemd/system/multi-user.target.wants/mysql.service' → '/usr/lib/systemd/system/mysql.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/apache2.service' → '/usr/lib/systemd/system/apache2.service'.
+== 2. Base de datos makuchi y usuarios con privilegios mínimos
+mysql: [Warning] Using a password on the command line interface can be insecure.
+mysql: [Warning] Using a password on the command line interface can be insecure.
+mysql: [Warning] Using a password on the command line interface can be insecure.
+mysql: [Warning] Using a password on the command line interface can be insecure.
+== 3. API como servicio del sistema (systemd)
+Created symlink '/etc/systemd/system/multi-user.target.wants/makuchi-api.service' → '/etc/systemd/system/makuchi-api.service'.
+== 4. Sitio web en Apache
+Enabling module proxy.
+Enabling module proxy_http.
+Enabling module headers.
+Site 000-default disabled.
+Enabling site makuchi.
+Syntax OK
+== 5. Verificación
+Sitio web:          200
+API por Apache:     {"servicio":"makuchi-api","estado":"ok"}
+active
+active
+active
+MAKUCHI quedó instalado. Abra http://<dirección del servidor>/ en el navegador.
