@@ -1,6 +1,8 @@
 // Capa de servicios: todas las llamadas a la API REST de MAKUCHI pasan por aquí.
 
-const API_URL = (import.meta.env.VITE_API_URL || '') + '/api';
+// En producción VITE_API_URL trae la dirección de la API; si llega sin protocolo se usa https://
+const BASE = (import.meta.env.VITE_API_URL || '').trim();
+const API_URL = (BASE && !BASE.startsWith('http') ? 'https://' + BASE : BASE) + '/api';
 const CLAVE_SESION = 'makuchi_sesion';
 
 /** Error de la API con el código HTTP y los errores por campo devueltos por el servidor. */

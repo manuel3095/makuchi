@@ -1,0 +1,50 @@
+# Despliegue de MAKUCHI en Render (Blueprint). La base de datos MySQL está en TiDB Cloud Starter.
+services:
+  - type: web
+    name: makuchi-api
+    runtime: docker
+    plan: free
+    rootDir: makuchi-api
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/estado
+    autoDeploy: true
+    branch: main
+    envVars:
+      - key: MAKUCHI_DB_URL
+        sync: false
+      - key: MAKUCHI_DB_USUARIO
+        sync: false
+      - key: MAKUCHI_DB_CLAVE
+        sync: false
+      - key: MAKUCHI_JWT_CLAVE
+        generateValue: true
+      - key: MAKUCHI_DEMO
+        value: "true"
+      - key: MAKUCHI_DEMO_CLAVE_ADMIN
+        sync: false
+      - key: MAKUCHI_DEMO_CLAVE_VENDEDOR
+        sync: false
+      - key: MAKUCHI_CORS
+        fromService:
+          type: web
+          name: makuchi-web
+          property: host
+
+  - type: web
+    name: makuchi-web
+    runtime: static
+    rootDir: makuchi-web
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    autoDeploy: true
+    branch: main
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_API_URL
+        fromService:
+          type: web
+          name: makuchi-api
+          property: host
