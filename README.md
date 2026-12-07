@@ -44,7 +44,7 @@ Los datos sensibles se leen de variables de entorno:
 | `MAKUCHI_DB_URL` | URL JDBC (por defecto `jdbc:mysql://localhost:3306/makuchi`) |
 | `MAKUCHI_DB_USUARIO` / `MAKUCHI_DB_CLAVE` | Usuario de base de datos (`makuchi_app`) |
 | `MAKUCHI_JWT_CLAVE` | Clave para firmar los tokens (mínimo 32 caracteres) |
-| `MAKUCHI_CORS` | Origen del front-end (por defecto `http://localhost:5173`) |
+| `MAKUCHI_CORS` | Orígenes permitidos del front-end, separados por coma (por defecto `http://localhost:5173,http://localhost:4173`) |
 | `MAKUCHI_DEMO`, `MAKUCHI_DEMO_CLAVE_ADMIN`, `MAKUCHI_DEMO_CLAVE_VENDEDOR` | Solo desarrollo: asigna contraseñas a los usuarios de prueba `admin` y `vendedor1` |
 
 ```bash
