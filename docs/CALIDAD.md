@@ -15,7 +15,7 @@ Una historia de usuario está terminada cuando:
 | Pruebas de la API | Postman / Newman | 100 % de aserciones correctas |
 | Recorrido de extremo a extremo | Playwright | Todas las verificaciones cumplen |
 | Accesibilidad (WCAG 2.1 AA) | axe-core | 0 violaciones |
-| Lighthouse (escritorio) | Lighthouse | 90 o más en cada categoría |
+| Lighthouse (escritorio) | Lighthouse | 90 o más en rendimiento, accesibilidad y buenas prácticas |
 | Rendimiento | JMeter | 0 % de errores y percentil 90 menor que 2 s |
 | Vulnerabilidades de dependencias | npm audit | 0 altas o críticas |
 
@@ -25,3 +25,9 @@ Una historia de usuario está terminada cuando:
 3. Abrir una solicitud de integración con la lista de verificación de `.github/pull_request_template.md`.
 4. Integrar en `develop` cuando la integración continua pasa; publicar en `main`.
 5. Registrar en la bitácora (`docs/BITACORA.md`) los avances, obstáculos y decisiones.
+
+## Exclusiones justificadas
+- **SEO de Lighthouse:** MAKUCHI es un sistema interno de la tienda; `robots.txt` impide que los buscadores lo indexen, por eso la categoría SEO no es un criterio de calidad.
+
+## Trazabilidad
+En cada sprint se revisa la matriz entre historias de usuario y casos de prueba: toda historia implementada debe tener al menos una verificación propia en el recorrido de extremo a extremo.
