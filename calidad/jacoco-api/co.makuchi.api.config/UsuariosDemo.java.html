@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>UsuariosDemo.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">makuchi-api</a> &gt; <a href="index.source.html" class="el_package">co.makuchi.api.config</a> &gt; <span class="el_source">UsuariosDemo.java</span></div><h1>UsuariosDemo.java</h1><pre class="source lang-java linenums">package co.makuchi.api.config;
+
+import co.makuchi.api.repository.UsuarioRepository;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.CommandLineRunner;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Component;
+import org.springframework.transaction.annotation.Transactional;
+
+/**
+ * Solo para desarrollo y pruebas (makuchi.demo.activar=true): asigna contraseñas cifradas a los usuarios
+ * de demostración «admin» y «vendedor1» creados por el script 03_datos_prueba.sql.
+ */
+@Component
+@ConditionalOnProperty(name = &quot;makuchi.demo.activar&quot;, havingValue = &quot;true&quot;)
+public class UsuariosDemo implements CommandLineRunner {
+
+<span class="fc" id="L21">    private static final Logger LOG = LoggerFactory.getLogger(UsuariosDemo.class);</span>
+
+    private final UsuarioRepository usuarioRepository;
+    private final PasswordEncoder passwordEncoder;
+    private final String claveAdmin;
+    private final String claveVendedor;
+
+    public UsuariosDemo(UsuarioRepository usuarioRepository, PasswordEncoder passwordEncoder,
+<span class="fc" id="L29">            @Value(&quot;${makuchi.demo.clave-admin}&quot;) String claveAdmin, @Value(&quot;${makuchi.demo.clave-vendedor}&quot;) String claveVendedor) {</span>
+<span class="fc" id="L30">        this.usuarioRepository = usuarioRepository;</span>
+<span class="fc" id="L31">        this.passwordEncoder = passwordEncoder;</span>
+<span class="fc" id="L32">        this.claveAdmin = claveAdmin;</span>
+<span class="fc" id="L33">        this.claveVendedor = claveVendedor;</span>
+<span class="fc" id="L34">    }</span>
+
+    @Override
+    @Transactional
+    public void run(String... argumentos) {
+<span class="fc" id="L39">        asignar(&quot;admin&quot;, claveAdmin);</span>
+<span class="fc" id="L40">        asignar(&quot;vendedor1&quot;, claveVendedor);</span>
+<span class="fc" id="L41">    }</span>
+
+    private void asignar(String usuario, String clave) {
+<span class="pc bpc" id="L44" title="2 of 4 branches missed.">        if (clave == null || clave.isBlank()) {</span>
+<span class="nc" id="L45">            return;</span>
+        }
+<span class="fc" id="L47">        usuarioRepository.findByUsuario(usuario).ifPresent(u -&gt; {</span>
+<span class="fc" id="L48">            u.setContrasenaHash(passwordEncoder.encode(clave));</span>
+<span class="fc" id="L49">            LOG.info(&quot;Contraseña de demostración asignada a {}&quot;, usuario);</span>
+<span class="fc" id="L50">        });</span>
+<span class="fc" id="L51">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

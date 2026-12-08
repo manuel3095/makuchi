@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ManejadorErrores.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">makuchi-api</a> &gt; <a href="index.source.html" class="el_package">co.makuchi.api.exception</a> &gt; <span class="el_source">ManejadorErrores.java</span></div><h1>ManejadorErrores.java</h1><pre class="source lang-java linenums">package co.makuchi.api.exception;
+
+import co.makuchi.api.dto.ErrorResponse;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.method.annotation.HandlerMethodValidationException;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
+
+/**
+ * Traduce las excepciones a respuestas JSON uniformes con mensajes en español (RNF03).
+ */
+@RestControllerAdvice
+<span class="fc" id="L23">public class ManejadorErrores {</span>
+
+<span class="fc" id="L25">    private static final Logger LOG = LoggerFactory.getLogger(ManejadorErrores.class);</span>
+
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ResponseEntity&lt;ErrorResponse&gt; validacion(MethodArgumentNotValidException e) {
+<span class="fc" id="L29">        Map&lt;String, String&gt; errores = new LinkedHashMap&lt;&gt;();</span>
+<span class="fc" id="L30">        e.getBindingResult().getFieldErrors().forEach(f -&gt; errores.putIfAbsent(f.getField(), f.getDefaultMessage()));</span>
+<span class="fc" id="L31">        return respuesta(HttpStatus.BAD_REQUEST, &quot;Revise los datos enviados.&quot;, errores);</span>
+    }
+
+    @ExceptionHandler(HandlerMethodValidationException.class)
+    public ResponseEntity&lt;ErrorResponse&gt; validacionParametros(HandlerMethodValidationException e) {
+<span class="nc" id="L36">        return respuesta(HttpStatus.BAD_REQUEST, &quot;Revise los datos enviados.&quot;, Map.of());</span>
+    }
+
+    @ExceptionHandler({HttpMessageNotReadableException.class, MethodArgumentTypeMismatchException.class})
+    public ResponseEntity&lt;ErrorResponse&gt; formato(Exception e) {
+<span class="nc" id="L41">        return respuesta(HttpStatus.BAD_REQUEST, &quot;El formato de los datos no es válido (revise números, fechas y valores permitidos).&quot;, Map.of());</span>
+    }
+
+    @ExceptionHandler(ReglaNegocioException.class)
+    public ResponseEntity&lt;ErrorResponse&gt; regla(ReglaNegocioException e) {
+<span class="fc" id="L46">        return respuesta(HttpStatus.CONFLICT, e.getMessage(), Map.of());</span>
+    }
+
+    @ExceptionHandler(RecursoNoEncontradoException.class)
+    public ResponseEntity&lt;ErrorResponse&gt; noEncontrado(RecursoNoEncontradoException e) {
+<span class="nc" id="L51">        return respuesta(HttpStatus.NOT_FOUND, e.getMessage(), Map.of());</span>
+    }
+
+    @ExceptionHandler(CredencialesInvalidasException.class)
+    public ResponseEntity&lt;ErrorResponse&gt; credenciales(CredencialesInvalidasException e) {
+<span class="fc" id="L56">        return respuesta(HttpStatus.UNAUTHORIZED, e.getMessage(), Map.of());</span>
+    }
+
+    @ExceptionHandler(AccessDeniedException.class)
+    public ResponseEntity&lt;ErrorResponse&gt; sinPermiso(AccessDeniedException e) {
+<span class="fc" id="L61">        return respuesta(HttpStatus.FORBIDDEN, &quot;Esta opción solo está disponible para el administrador.&quot;, Map.of());</span>
+    }
+
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    public ResponseEntity&lt;ErrorResponse&gt; integridad(DataIntegrityViolationException e) {
+<span class="nc" id="L66">        return respuesta(HttpStatus.CONFLICT, &quot;La operación no cumple una restricción de la base de datos.&quot;, Map.of());</span>
+    }
+
+    @ExceptionHandler(Exception.class)
+    public ResponseEntity&lt;ErrorResponse&gt; general(Exception e) {
+<span class="nc" id="L71">        LOG.error(&quot;Error no controlado&quot;, e);</span>
+<span class="nc" id="L72">        return respuesta(HttpStatus.INTERNAL_SERVER_ERROR, &quot;Ocurrió un error en el servidor. Intente de nuevo.&quot;, Map.of());</span>
+    }
+
+    private ResponseEntity&lt;ErrorResponse&gt; respuesta(HttpStatus estado, String mensaje, Map&lt;String, String&gt; errores) {
+<span class="fc" id="L76">        return ResponseEntity.status(estado).body(new ErrorResponse(estado.value(), mensaje, errores));</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

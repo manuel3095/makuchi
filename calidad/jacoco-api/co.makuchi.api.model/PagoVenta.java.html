@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>PagoVenta.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">makuchi-api</a> &gt; <a href="index.source.html" class="el_package">co.makuchi.api.model</a> &gt; <span class="el_source">PagoVenta.java</span></div><h1>PagoVenta.java</h1><pre class="source lang-java linenums">package co.makuchi.api.model;
+
+import jakarta.persistence.*;
+import java.math.BigDecimal;
+
+/**
+ * Pago de una venta con un medio de pago (tabla pago_venta).
+ */
+@Entity
+@Table(name = &quot;pago_venta&quot;)
+<span class="fc" id="L11">public class PagoVenta {</span>
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = &quot;id_pago_venta&quot;)
+    private Integer idPagoVenta;
+
+    @ManyToOne
+    @JoinColumn(name = &quot;id_venta&quot;)
+    private Venta venta;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = &quot;medio_pago&quot;)
+    private MedioPago medioPago;
+
+    @Column(name = &quot;valor&quot;)
+    private BigDecimal valor;
+
+    @Column(name = &quot;valor_recibido&quot;)
+    private BigDecimal valorRecibido;
+
+    @Column(name = &quot;numero_comprobante&quot;)
+    private String numeroComprobante;
+
+    public Integer getIdPagoVenta() {
+<span class="nc" id="L36">        return idPagoVenta;</span>
+    }
+
+    public void setIdPagoVenta(Integer idPagoVenta) {
+<span class="nc" id="L40">        this.idPagoVenta = idPagoVenta;</span>
+<span class="nc" id="L41">    }</span>
+
+    public Venta getVenta() {
+<span class="nc" id="L44">        return venta;</span>
+    }
+
+    public void setVenta(Venta venta) {
+<span class="fc" id="L48">        this.venta = venta;</span>
+<span class="fc" id="L49">    }</span>
+
+    public MedioPago getMedioPago() {
+<span class="fc" id="L52">        return medioPago;</span>
+    }
+
+    public void setMedioPago(MedioPago medioPago) {
+<span class="fc" id="L56">        this.medioPago = medioPago;</span>
+<span class="fc" id="L57">    }</span>
+
+    public BigDecimal getValor() {
+<span class="fc" id="L60">        return valor;</span>
+    }
+
+    public void setValor(BigDecimal valor) {
+<span class="fc" id="L64">        this.valor = valor;</span>
+<span class="fc" id="L65">    }</span>
+
+    public BigDecimal getValorRecibido() {
+<span class="fc" id="L68">        return valorRecibido;</span>
+    }
+
+    public void setValorRecibido(BigDecimal valorRecibido) {
+<span class="fc" id="L72">        this.valorRecibido = valorRecibido;</span>
+<span class="fc" id="L73">    }</span>
+
+    public String getNumeroComprobante() {
+<span class="fc" id="L76">        return numeroComprobante;</span>
+    }
+
+    public void setNumeroComprobante(String numeroComprobante) {
+<span class="fc" id="L80">        this.numeroComprobante = numeroComprobante;</span>
+<span class="fc" id="L81">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

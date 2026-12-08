@@ -1,0 +1,74 @@
+(node:3666) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
+newman
+
+MAKUCHI API
+
+❏ 1. Autenticación
+↳ Login administrador correcto
+  POST http://localhost:8080/api/auth/login [200 OK, 779B, 212ms]
+  ✓  Código 200
+  ✓  Mensaje de autenticación satisfactoria
+  ✓  Entrega token y rol
+
+↳ Login vendedor correcto
+  POST http://localhost:8080/api/auth/login [200 OK, 770B, 70ms]
+  ✓  Código 200
+  ✓  Rol vendedor
+
+↳ Login con contraseña incorrecta
+  POST http://localhost:8080/api/auth/login [401 Unauthorized, 535B, 79ms]
+  ✓  Código 401
+  ✓  Mensaje de error en la autenticación
+
+↳ Login con usuario inexistente
+  POST http://localhost:8080/api/auth/login [401 Unauthorized, 535B, 8ms]
+  ✓  Código 401
+
+↳ Login con campos vacíos
+  POST http://localhost:8080/api/auth/login [400 Bad Request, 539B, 10ms]
+  ✓  Código 400
+  ✓  Errores por campo
+
+↳ Registrar usuario (administrador)
+  POST http://localhost:8080/api/auth/registro [201 Created, 529B, 127ms]
+  ✓  Código 201
+  ✓  No devuelve la contraseña
+  ✓  Usuario creado activo
+
+↳ Login del usuario registrado
+  POST http://localhost:8080/api/auth/login [200 OK, 786B, 68ms]
+  ✓  Código 200
+
+↳ Registrar usuario repetido
+  POST http://localhost:8080/api/auth/registro [409 Conflict, 521B, 7ms]
+  ✓  Código 409
+
+↳ Registrar usuario con datos cortos
+  POST http://localhost:8080/api/auth/registro [400 Bad Request, 593B, 5ms]
+  ✓  Código 400
+  ✓  Rechaza usuario de menos de 4 y contraseña de menos de 8 caracteres
+
+↳ Registrar usuario siendo vendedor
+  POST http://localhost:8080/api/auth/registro [403 Forbidden, 527B, 5ms]
+  ✓  Código 403
+
+┌─────────────────────────┬───────────────────┬──────────────────┐
+│                         │          executed │           failed │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              iterations │                 1 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│                requests │                10 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│            test-scripts │                10 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│      prerequest-scripts │                 1 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              assertions │                18 │                0 │
+├─────────────────────────┴───────────────────┴──────────────────┤
+│ total run duration: 729ms                                      │
+├────────────────────────────────────────────────────────────────┤
+│ total data received: 1.89kB (approx)                           │
+├────────────────────────────────────────────────────────────────┤
+│ average response time: 59ms [min: 5ms, max: 212ms, s.d.: 64ms] │
+└────────────────────────────────────────────────────────────────┘

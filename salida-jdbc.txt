@@ -1,0 +1,16 @@
+1. INSERTAR
+   Cliente insertado con id 5
+2. CONSULTAR
+   Por id: 5    Carmen Ríos            La del 20    3025550002  cupo       80.000  saldo            0
+   Lista de clientes activos:
+   5    Carmen Ríos            La del 20    3025550002  cupo       80.000  saldo            0
+   2    Luis Gómez                          3015550001  cupo      100.000  saldo            0
+   1    Rosa Pérez             La del 12    3005550000  cupo      150.000  saldo        8.500
+3. ACTUALIZAR (cupo 80.000 -> 120.000)
+   5    Carmen Ríos            La del 20    3025550002  cupo      120.000  saldo            0
+   Validación: celular inválido
+   Rechazado: Escriba un celular de 10 dígitos que empiece por 3.
+4. ELIMINAR
+   Cliente 5 eliminado: true
+   Consulta después de eliminar: no existe
+   Cliente 1: El cliente tiene fiados o abonos registrados; no se puede eliminar, solo desactivar.

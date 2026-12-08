@@ -1,0 +1,45 @@
+ [32m✓[39m src/__tests__/paginas.test.jsx [2m([22m[2m13 tests[22m[2m)[22m[33m 752[2mms[22m[39m
+   [32m✓[39m Nueva venta (HU-09) [2m(1)[22m
+     [33m[2m✓[22m[39m calcula el total y el vuelto y registra la venta con pago combinado[33m 393[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m      Tests [22m [1m[32m29 passed[39m[22m[90m (29)[39m
+[2m   Start at [22m 00:00:17
+[2m   Duration [22m 1.72s[2m (environment 42%, tests 32%, transform 8%, import 7%, setup 7%, worker 3%)[22m
+
+[34m % [39m[2mCoverage report from [22m[33mv8[39m
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   63.76 |    59.92 |    53.5 |   66.76 |                   
+ src               |       0 |        0 |       0 |       0 |                   
+  App.jsx          |       0 |        0 |       0 |       0 | 21-23             
+ src/components    |    37.5 |       48 |   41.17 |   33.33 |                   
+  Alerta.jsx       |     100 |      100 |     100 |     100 |                   
+  Cargando.jsx     |     100 |      100 |     100 |     100 |                   
+  Indicador.jsx    |     100 |      100 |     100 |     100 |                   
+  Plantilla.jsx    |       0 |        0 |       0 |       0 | 6-61              
+  ...Protegida.jsx |       0 |        0 |       0 |       0 | 9-12              
+  TablaDatos.jsx   |     100 |      100 |     100 |     100 |                   
+ src/context       |   54.54 |      100 |      75 |   54.54 |                   
+  ...onContext.jsx |   54.54 |      100 |      75 |   54.54 | 13-20             
+ src/pages         |   66.32 |    57.06 |   60.37 |   71.16 |                   
+  ...oDenegado.jsx |       0 |      100 |       0 |       0 | 5                 
+  ...izaciones.jsx |   84.21 |    66.66 |      75 |   86.66 | 22,35             
+  ...ormulario.jsx |       0 |        0 |       0 |       0 | 7-64              
+  Clientes.jsx     |   52.38 |       80 |      50 |   52.94 | 21-26,37,49       
+  EstadoCuenta.jsx |   59.09 |    56.25 |    37.5 |   68.75 | 19-22,47          
+  Login.jsx        |      92 |    83.33 |     100 |   95.65 | 26                
+  NuevaVenta.jsx   |   76.38 |    67.64 |   67.64 |   82.97 | 57-64,93,120-123  
+  NuevoFiado.jsx   |      85 |     87.5 |      80 |   93.75 | 27                
+  Panel.jsx        |     100 |      100 |     100 |     100 |                   
+  Productos.jsx    |   77.77 |      100 |      60 |   85.71 | 18                
+  ...trarAbono.jsx |   90.32 |    81.81 |   83.33 |   95.23 | 33                
+  ...egistrada.jsx |       0 |        0 |       0 |       0 | 11-28             
+  VentasDia.jsx    |   88.88 |    66.66 |   88.88 |     100 | 13,29             
+ src/services      |   67.74 |    73.68 |   34.48 |   70.66 |                   
+  api.js           |   50.87 |    59.37 |   17.39 |      56 | ...85,89-91,95,99 
+  formato.js       |   91.66 |    64.28 |     100 |     100 | 14-28             
+  reglasCliente.js |     100 |      100 |     100 |     100 |                   
+  reglasVenta.js   |   91.66 |    86.66 |     100 |     100 | 9,11              
+-------------------|---------|----------|---------|---------|-------------------

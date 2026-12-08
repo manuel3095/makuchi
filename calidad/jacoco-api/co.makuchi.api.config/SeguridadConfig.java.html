@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>SeguridadConfig.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">makuchi-api</a> &gt; <a href="index.source.html" class="el_package">co.makuchi.api.config</a> &gt; <span class="el_source">SeguridadConfig.java</span></div><h1>SeguridadConfig.java</h1><pre class="source lang-java linenums">package co.makuchi.api.config;
+
+import com.nimbusds.jose.jwk.source.ImmutableSecret;
+import java.nio.charset.StandardCharsets;
+import java.util.List;
+import javax.crypto.SecretKey;
+import javax.crypto.spec.SecretKeySpec;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
+import org.springframework.security.config.Customizer;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.http.SessionCreationPolicy;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.oauth2.jose.jws.MacAlgorithm;
+import org.springframework.security.oauth2.jwt.JwtDecoder;
+import org.springframework.security.oauth2.jwt.JwtEncoder;
+import org.springframework.security.oauth2.jwt.NimbusJwtDecoder;
+import org.springframework.security.oauth2.jwt.NimbusJwtEncoder;
+import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationConverter;
+import org.springframework.security.oauth2.server.resource.authentication.JwtGrantedAuthoritiesConverter;
+import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.web.cors.CorsConfiguration;
+import org.springframework.web.cors.CorsConfigurationSource;
+import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
+
+/**
+ * Seguridad de la API: sin sesión en el servidor, token JWT en cada petición, contraseñas con BCrypt
+ * (RNF07) y permisos por rol (RF01.6).
+ */
+@Configuration
+@EnableMethodSecurity
+public class SeguridadConfig {
+
+    private final SecretKey clave;
+    private final List&lt;String&gt; origenes;
+
+<span class="fc" id="L41">    public SeguridadConfig(@Value(&quot;${makuchi.jwt.clave}&quot;) String clave, @Value(&quot;${makuchi.cors.origenes}&quot;) List&lt;String&gt; origenes) {</span>
+<span class="pc bpc" id="L42" title="1 of 2 branches missed.">        if (clave.length() &lt; 32) {</span>
+<span class="nc" id="L43">            throw new IllegalStateException(&quot;La clave de los tokens debe tener al menos 32 caracteres.&quot;);</span>
+        }
+<span class="fc" id="L45">        this.clave = new SecretKeySpec(clave.getBytes(StandardCharsets.UTF_8), &quot;HmacSHA256&quot;);</span>
+        // Render entrega solo el nombre del host; se completa con https:// si falta el protocolo
+<span class="pc bpc" id="L47" title="1 of 2 branches missed.">        this.origenes = origenes.stream().map(String::trim).filter(o -&gt; !o.isEmpty())</span>
+<span class="pc bpc" id="L48" title="1 of 2 branches missed.">                .map(o -&gt; o.startsWith(&quot;http&quot;) ? o : &quot;https://&quot; + o).toList();</span>
+<span class="fc" id="L49">    }</span>
+
+    @Bean
+    public SecurityFilterChain filtros(HttpSecurity http) throws Exception {
+<span class="fc" id="L53">        http.csrf(csrf -&gt; csrf.disable())</span>
+<span class="fc" id="L54">                .cors(Customizer.withDefaults())</span>
+<span class="fc" id="L55">                .sessionManagement(s -&gt; s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))</span>
+<span class="fc" id="L56">                .authorizeHttpRequests(a -&gt; a</span>
+<span class="fc" id="L57">                        .requestMatchers(HttpMethod.POST, &quot;/api/auth/login&quot;).permitAll()</span>
+<span class="fc" id="L58">                        .requestMatchers(HttpMethod.GET, &quot;/api/estado&quot;).permitAll()</span>
+<span class="fc" id="L59">                        .requestMatchers(&quot;/api/**&quot;).authenticated()</span>
+<span class="fc" id="L60">                        .anyRequest().permitAll())</span>
+<span class="fc" id="L61">                .oauth2ResourceServer(o -&gt; o.jwt(j -&gt; j.jwtAuthenticationConverter(convertidorRoles())))</span>
+<span class="fc" id="L62">                .exceptionHandling(e -&gt; e</span>
+<span class="fc" id="L63">                        .authenticationEntryPoint((req, res, ex) -&gt; escribirError(res, 401, &quot;Inicie sesión para continuar.&quot;))</span>
+<span class="pc" id="L64">                        .accessDeniedHandler((req, res, ex) -&gt; escribirError(res, 403, &quot;Esta opción solo está disponible para el administrador.&quot;)));</span>
+<span class="fc" id="L65">        return http.build();</span>
+    }
+
+    /** Convierte el dato &quot;rol&quot; del token en la autoridad ROLE_ADMINISTRADOR o ROLE_VENDEDOR. */
+    private JwtAuthenticationConverter convertidorRoles() {
+<span class="fc" id="L70">        JwtGrantedAuthoritiesConverter roles = new JwtGrantedAuthoritiesConverter();</span>
+<span class="fc" id="L71">        roles.setAuthoritiesClaimName(&quot;rol&quot;);</span>
+<span class="fc" id="L72">        roles.setAuthorityPrefix(&quot;ROLE_&quot;);</span>
+<span class="fc" id="L73">        JwtAuthenticationConverter convertidor = new JwtAuthenticationConverter();</span>
+<span class="fc" id="L74">        convertidor.setJwtGrantedAuthoritiesConverter(roles);</span>
+<span class="fc" id="L75">        return convertidor;</span>
+    }
+
+    private static void escribirError(jakarta.servlet.http.HttpServletResponse res, int estado, String mensaje) throws java.io.IOException {
+<span class="fc" id="L79">        res.setStatus(estado);</span>
+<span class="fc" id="L80">        res.setContentType(&quot;application/json;charset=UTF-8&quot;);</span>
+<span class="fc" id="L81">        res.getWriter().write(&quot;{\&quot;estado\&quot;:&quot; + estado + &quot;,\&quot;mensaje\&quot;:\&quot;&quot; + mensaje + &quot;\&quot;,\&quot;errores\&quot;:{}}&quot;);</span>
+<span class="fc" id="L82">    }</span>
+
+    @Bean
+    public JwtEncoder jwtEncoder() {
+<span class="fc" id="L86">        return new NimbusJwtEncoder(new ImmutableSecret&lt;&gt;(clave));</span>
+    }
+
+    @Bean
+    public JwtDecoder jwtDecoder() {
+<span class="fc" id="L91">        return NimbusJwtDecoder.withSecretKey(clave).macAlgorithm(MacAlgorithm.HS256).build();</span>
+    }
+
+    @Bean
+    public PasswordEncoder passwordEncoder() {
+<span class="fc" id="L96">        return new BCryptPasswordEncoder();</span>
+    }
+
+    @Bean
+    public CorsConfigurationSource corsConfigurationSource() {
+<span class="fc" id="L101">        CorsConfiguration cors = new CorsConfiguration();</span>
+<span class="fc" id="L102">        cors.setAllowedOrigins(origenes);</span>
+<span class="fc" id="L103">        cors.setAllowedMethods(List.of(&quot;GET&quot;, &quot;POST&quot;, &quot;PUT&quot;, &quot;PATCH&quot;, &quot;DELETE&quot;, &quot;OPTIONS&quot;));</span>
+<span class="fc" id="L104">        cors.setAllowedHeaders(List.of(&quot;Authorization&quot;, &quot;Content-Type&quot;));</span>
+<span class="fc" id="L105">        UrlBasedCorsConfigurationSource fuente = new UrlBasedCorsConfigurationSource();</span>
+<span class="fc" id="L106">        fuente.registerCorsConfiguration(&quot;/api/**&quot;, cors);</span>
+<span class="fc" id="L107">        return fuente;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

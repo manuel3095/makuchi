@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ProductoService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">makuchi-api</a> &gt; <a href="index.source.html" class="el_package">co.makuchi.api.service</a> &gt; <span class="el_source">ProductoService.java</span></div><h1>ProductoService.java</h1><pre class="source lang-java linenums">package co.makuchi.api.service;
+
+import co.makuchi.api.dto.CategoriaResponse;
+import co.makuchi.api.dto.ProductoResponse;
+import co.makuchi.api.exception.RecursoNoEncontradoException;
+import co.makuchi.api.model.Producto;
+import co.makuchi.api.repository.CategoriaRepository;
+import co.makuchi.api.repository.ProductoRepository;
+import java.util.List;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+/** Consulta de productos y categorías (RF03.4, RF04.5). */
+@Service
+public class ProductoService {
+
+    private final ProductoRepository productoRepository;
+    private final CategoriaRepository categoriaRepository;
+
+<span class="fc" id="L20">    public ProductoService(ProductoRepository productoRepository, CategoriaRepository categoriaRepository) {</span>
+<span class="fc" id="L21">        this.productoRepository = productoRepository;</span>
+<span class="fc" id="L22">        this.categoriaRepository = categoriaRepository;</span>
+<span class="fc" id="L23">    }</span>
+
+    /** Lista los productos activos; si q tiene texto, filtra por nombre o código de barras. */
+    @Transactional(readOnly = true)
+    public List&lt;ProductoResponse&gt; buscar(String q) {
+<span class="pc bpc" id="L28" title="2 of 4 branches missed.">        String filtro = (q == null || q.isBlank()) ? null : q.trim();</span>
+<span class="fc" id="L29">        return productoRepository.buscarActivos(filtro).stream().map(ProductoResponse::de).toList();</span>
+    }
+
+    @Transactional(readOnly = true)
+    public List&lt;CategoriaResponse&gt; categorias() {
+<span class="nc" id="L34">        return categoriaRepository.findAllByOrderByNombreAsc().stream()</span>
+<span class="nc" id="L35">                .map(c -&gt; new CategoriaResponse(c.getIdCategoria(), c.getNombre())).toList();</span>
+    }
+
+    @Transactional(readOnly = true)
+    public List&lt;ProductoResponse&gt; enExistenciaMinima() {
+<span class="nc" id="L40">        return productoRepository.buscarEnMinimo().stream().map(ProductoResponse::de).toList();</span>
+    }
+
+    /** Busca un producto activo o lanza 404. */
+    Producto buscarEntidad(Integer idProducto) {
+<span class="fc" id="L45">        return productoRepository.findById(idProducto).filter(Producto::getActivo)</span>
+<span class="pc" id="L46">                .orElseThrow(() -&gt; new RecursoNoEncontradoException(&quot;El producto &quot; + idProducto + &quot; no existe o está inactivo.&quot;));</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

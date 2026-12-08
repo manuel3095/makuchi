@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ClienteRequest.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">makuchi-api</a> &gt; <a href="index.source.html" class="el_package">co.makuchi.api.dto</a> &gt; <span class="el_source">ClienteRequest.java</span></div><h1>ClienteRequest.java</h1><pre class="source lang-java linenums">package co.makuchi.api.dto;
+
+import jakarta.validation.constraints.DecimalMax;
+import jakarta.validation.constraints.DecimalMin;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
+import java.math.BigDecimal;
+
+/** Datos para registrar o actualizar un cliente (RF02.1, RF02.3). */
+<span class="fc" id="L12">public record ClienteRequest(</span>
+        @NotBlank(message = &quot;Escriba el nombre.&quot;) @Size(max = 100, message = &quot;El nombre tiene máximo 100 caracteres.&quot;)
+        @Pattern(regexp = &quot;^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ .'-]+$&quot;, message = &quot;El nombre solo puede tener letras y espacios.&quot;) String nombre,
+        @Size(max = 50, message = &quot;El apodo tiene máximo 50 caracteres.&quot;) String apodo,
+        @Pattern(regexp = &quot;^3\\d{9}$&quot;, message = &quot;Escriba un celular de 10 dígitos que empiece por 3.&quot;) String telefono,
+        @Size(max = 150, message = &quot;La dirección tiene máximo 150 caracteres.&quot;) String direccion,
+        @NotNull(message = &quot;Escriba el cupo.&quot;) @DecimalMin(value = &quot;0&quot;, message = &quot;El cupo no puede ser negativo.&quot;)
+        @DecimalMax(value = &quot;10000000&quot;, message = &quot;El cupo máximo es $ 10.000.000.&quot;) BigDecimal cupo) {
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

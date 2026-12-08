@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>TokenService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">makuchi-api</a> &gt; <a href="index.source.html" class="el_package">co.makuchi.api.security</a> &gt; <span class="el_source">TokenService.java</span></div><h1>TokenService.java</h1><pre class="source lang-java linenums">package co.makuchi.api.security;
+
+import co.makuchi.api.model.Usuario;
+import java.time.Instant;
+import java.time.temporal.ChronoUnit;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.security.oauth2.jose.jws.MacAlgorithm;
+import org.springframework.security.oauth2.jwt.JwsHeader;
+import org.springframework.security.oauth2.jwt.JwtClaimsSet;
+import org.springframework.security.oauth2.jwt.JwtEncoder;
+import org.springframework.security.oauth2.jwt.JwtEncoderParameters;
+import org.springframework.stereotype.Service;
+
+/**
+ * Genera el token JWT que el front-end envía en cada petición. Incluye el rol para el control de acceso.
+ */
+@Service
+public class TokenService {
+
+    private final JwtEncoder jwtEncoder;
+    private final long minutosVigencia;
+
+<span class="fc" id="L23">    public TokenService(JwtEncoder jwtEncoder, @Value(&quot;${makuchi.jwt.minutos}&quot;) long minutosVigencia) {</span>
+<span class="fc" id="L24">        this.jwtEncoder = jwtEncoder;</span>
+<span class="fc" id="L25">        this.minutosVigencia = minutosVigencia;</span>
+<span class="fc" id="L26">    }</span>
+
+    /**
+     * Crea un token firmado para el usuario.
+     *
+     * @param usuario usuario autenticado
+     * @return token JWT con el id, el nombre y el rol
+     */
+    public String generar(Usuario usuario) {
+<span class="fc" id="L35">        Instant ahora = Instant.now();</span>
+<span class="fc" id="L36">        JwtClaimsSet datos = JwtClaimsSet.builder()</span>
+<span class="fc" id="L37">                .issuer(&quot;makuchi-api&quot;)</span>
+<span class="fc" id="L38">                .issuedAt(ahora)</span>
+<span class="fc" id="L39">                .expiresAt(ahora.plus(minutosVigencia, ChronoUnit.MINUTES))</span>
+<span class="fc" id="L40">                .subject(usuario.getUsuario())</span>
+<span class="fc" id="L41">                .claim(&quot;idUsuario&quot;, usuario.getIdUsuario())</span>
+<span class="fc" id="L42">                .claim(&quot;nombre&quot;, usuario.getNombre())</span>
+<span class="fc" id="L43">                .claim(&quot;rol&quot;, usuario.getRol().name())</span>
+<span class="fc" id="L44">                .build();</span>
+<span class="fc" id="L45">        JwsHeader cabecera = JwsHeader.with(MacAlgorithm.HS256).build();</span>
+<span class="fc" id="L46">        return jwtEncoder.encode(JwtEncoderParameters.from(cabecera, datos)).getTokenValue();</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>RegistroUsuarioRequest.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">makuchi-api</a> &gt; <a href="index.source.html" class="el_package">co.makuchi.api.dto</a> &gt; <span class="el_source">RegistroUsuarioRequest.java</span></div><h1>RegistroUsuarioRequest.java</h1><pre class="source lang-java linenums">package co.makuchi.api.dto;
+
+import co.makuchi.api.model.Rol;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
+
+/** Datos para registrar un usuario del sistema (RF01.3). */
+<span class="nc" id="L10">public record RegistroUsuarioRequest(</span>
+        @NotBlank(message = &quot;Escriba el nombre.&quot;) @Size(max = 80, message = &quot;El nombre tiene máximo 80 caracteres.&quot;)
+        @Pattern(regexp = &quot;^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ .'-]+$&quot;, message = &quot;El nombre solo puede tener letras y espacios.&quot;) String nombre,
+        @NotBlank(message = &quot;Escriba el usuario.&quot;) @Size(min = 4, max = 30, message = &quot;El usuario debe tener entre 4 y 30 caracteres.&quot;)
+        @Pattern(regexp = &quot;^[a-zA-Z0-9._]+$&quot;, message = &quot;El usuario solo puede tener letras, números, punto y guion bajo.&quot;) String usuario,
+        @NotBlank(message = &quot;Escriba la contraseña.&quot;) @Size(min = 8, max = 72, message = &quot;La contraseña debe tener entre 8 y 72 caracteres.&quot;) String contrasena,
+        @NotNull(message = &quot;Elija el rol: ADMINISTRADOR o VENDEDOR.&quot;) Rol rol) {
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

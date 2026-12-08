@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ClienteService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">makuchi-api</a> &gt; <a href="index.source.html" class="el_package">co.makuchi.api.service</a> &gt; <span class="el_source">ClienteService.java</span></div><h1>ClienteService.java</h1><pre class="source lang-java linenums">package co.makuchi.api.service;
+
+import co.makuchi.api.dto.ClienteRequest;
+import co.makuchi.api.dto.ClienteResponse;
+import co.makuchi.api.dto.EstadoCuentaResponse;
+import co.makuchi.api.dto.FiadoResponse;
+import co.makuchi.api.exception.RecursoNoEncontradoException;
+import co.makuchi.api.exception.ReglaNegocioException;
+import co.makuchi.api.model.Cliente;
+import co.makuchi.api.model.EstadoFiado;
+import co.makuchi.api.model.EstadoRegistro;
+import co.makuchi.api.repository.AbonoRepository;
+import co.makuchi.api.repository.ClienteRepository;
+import co.makuchi.api.repository.FiadoRepository;
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+/**
+ * Gestión de clientes y estado de cuenta (RF02.1 a RF02.4, RF02.9, RF02.11).
+ */
+@Service
+public class ClienteService {
+
+    private final ClienteRepository clienteRepository;
+    private final FiadoRepository fiadoRepository;
+    private final AbonoRepository abonoRepository;
+
+<span class="fc" id="L32">    public ClienteService(ClienteRepository clienteRepository, FiadoRepository fiadoRepository, AbonoRepository abonoRepository) {</span>
+<span class="fc" id="L33">        this.clienteRepository = clienteRepository;</span>
+<span class="fc" id="L34">        this.fiadoRepository = fiadoRepository;</span>
+<span class="fc" id="L35">        this.abonoRepository = abonoRepository;</span>
+<span class="fc" id="L36">    }</span>
+
+    /** Lista los clientes activos; si q tiene texto, filtra por nombre o apodo. */
+    @Transactional(readOnly = true)
+    public List&lt;ClienteResponse&gt; buscar(String q) {
+<span class="nc bnc" id="L41" title="All 4 branches missed.">        String filtro = (q == null || q.isBlank()) ? null : q.trim();</span>
+<span class="nc" id="L42">        return clienteRepository.buscarActivos(filtro).stream().map(ClienteResponse::de).toList();</span>
+    }
+
+    @Transactional(readOnly = true)
+    public ClienteResponse obtener(Integer idCliente) {
+<span class="nc" id="L47">        return ClienteResponse.de(buscarEntidad(idCliente));</span>
+    }
+
+    /**
+     * Registra un cliente nuevo con saldo cero.
+     *
+     * @throws ReglaNegocioException si el celular ya está registrado
+     */
+    @Transactional
+    public ClienteResponse crear(ClienteRequest solicitud) {
+<span class="nc" id="L57">        String telefono = vacioANulo(solicitud.telefono());</span>
+<span class="nc bnc" id="L58" title="All 4 branches missed.">        if (telefono != null &amp;&amp; clienteRepository.existsByTelefono(telefono)) {</span>
+<span class="nc" id="L59">            throw new ReglaNegocioException(&quot;Ya existe un cliente con el celular &quot; + telefono + &quot;.&quot;);</span>
+        }
+<span class="nc" id="L61">        Cliente cliente = new Cliente();</span>
+<span class="nc" id="L62">        copiarDatos(solicitud, cliente);</span>
+<span class="nc" id="L63">        cliente.setSaldo(BigDecimal.ZERO);</span>
+<span class="nc" id="L64">        cliente.setActivo(true);</span>
+<span class="nc" id="L65">        return ClienteResponse.de(clienteRepository.save(cliente));</span>
+    }
+
+    /**
+     * Actualiza los datos y el cupo del cliente.
+     *
+     * @throws ReglaNegocioException si el celular pertenece a otro cliente o el cupo queda menor que el saldo
+     */
+    @Transactional
+    public ClienteResponse actualizar(Integer idCliente, ClienteRequest solicitud) {
+<span class="nc" id="L75">        Cliente cliente = buscarEntidad(idCliente);</span>
+<span class="nc" id="L76">        String telefono = vacioANulo(solicitud.telefono());</span>
+<span class="nc bnc" id="L77" title="All 4 branches missed.">        if (telefono != null &amp;&amp; clienteRepository.existsByTelefonoAndIdClienteNot(telefono, idCliente)) {</span>
+<span class="nc" id="L78">            throw new ReglaNegocioException(&quot;Ya existe otro cliente con el celular &quot; + telefono + &quot;.&quot;);</span>
+        }
+<span class="nc bnc" id="L80" title="All 2 branches missed.">        if (solicitud.cupo().compareTo(cliente.getSaldo()) &lt; 0) {</span>
+<span class="nc" id="L81">            throw new ReglaNegocioException(&quot;El cupo no puede ser menor que el saldo actual del cliente.&quot;);</span>
+        }
+<span class="nc" id="L83">        copiarDatos(solicitud, cliente);</span>
+<span class="nc" id="L84">        return ClienteResponse.de(cliente);</span>
+    }
+
+    /**
+     * Desactiva un cliente (no se borra para conservar el historial, RNF09).
+     *
+     * @throws ReglaNegocioException si el cliente todavía debe dinero
+     */
+    @Transactional
+    public void desactivar(Integer idCliente) {
+<span class="nc" id="L94">        Cliente cliente = buscarEntidad(idCliente);</span>
+<span class="nc bnc" id="L95" title="All 2 branches missed.">        if (cliente.getSaldo().signum() &gt; 0) {</span>
+<span class="nc" id="L96">            throw new ReglaNegocioException(&quot;No se puede desactivar un cliente con saldo pendiente.&quot;);</span>
+        }
+<span class="nc" id="L98">        cliente.setActivo(false);</span>
+<span class="nc" id="L99">    }</span>
+
+    /** Estado de cuenta con fiados y abonos vigentes en orden de fecha y el saldo acumulado. */
+    @Transactional(readOnly = true)
+    public EstadoCuentaResponse estadoCuenta(Integer idCliente) {
+<span class="fc" id="L104">        Cliente cliente = buscarEntidad(idCliente);</span>
+<span class="fc" id="L105">        List&lt;EstadoCuentaResponse.Movimiento&gt; movimientos = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L106">        fiadoRepository.findByClienteIdClienteAndEstadoOrderByFechaAsc(idCliente, EstadoFiado.VIGENTE)</span>
+<span class="fc" id="L107">                .forEach(f -&gt; movimientos.add(new EstadoCuentaResponse.Movimiento(f.getFecha(), &quot;Fiado&quot;, f.getValor(), null)));</span>
+<span class="fc" id="L108">        abonoRepository.findByClienteIdClienteAndEstadoOrderByFechaAsc(idCliente, EstadoRegistro.VIGENTE)</span>
+<span class="fc" id="L109">                .forEach(a -&gt; movimientos.add(new EstadoCuentaResponse.Movimiento(a.getFecha(),</span>
+<span class="fc" id="L110">                        &quot;Abono (&quot; + a.getMedioPago().name().toLowerCase() + &quot;)&quot;, a.getValor().negate(), null)));</span>
+<span class="fc" id="L111">        movimientos.sort(Comparator.comparing(EstadoCuentaResponse.Movimiento::fecha));</span>
+
+        // Saldo acumulado movimiento por movimiento
+<span class="fc" id="L114">        List&lt;EstadoCuentaResponse.Movimiento&gt; conSaldo = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L115">        BigDecimal saldo = BigDecimal.ZERO;</span>
+<span class="fc bfc" id="L116" title="All 2 branches covered.">        for (var m : movimientos) {</span>
+<span class="fc" id="L117">            saldo = saldo.add(m.valor());</span>
+<span class="fc" id="L118">            conSaldo.add(new EstadoCuentaResponse.Movimiento(m.fecha(), m.tipo(), m.valor(), saldo));</span>
+<span class="fc" id="L119">        }</span>
+<span class="fc" id="L120">        List&lt;FiadoResponse&gt; pendientes = fiadoRepository.findByClienteIdClienteAndEstadoOrderByFechaAsc(idCliente, EstadoFiado.PENDIENTE)</span>
+<span class="fc" id="L121">                .stream().map(FiadoResponse::de).toList();</span>
+<span class="fc" id="L122">        return new EstadoCuentaResponse(ClienteResponse.de(cliente), conSaldo, pendientes);</span>
+    }
+
+    /** Busca un cliente activo o lanza 404. */
+    Cliente buscarEntidad(Integer idCliente) {
+<span class="fc" id="L127">        return clienteRepository.findById(idCliente).filter(Cliente::getActivo)</span>
+<span class="pc" id="L128">                .orElseThrow(() -&gt; new RecursoNoEncontradoException(&quot;El cliente &quot; + idCliente + &quot; no existe o está inactivo.&quot;));</span>
+    }
+
+    private void copiarDatos(ClienteRequest solicitud, Cliente cliente) {
+<span class="nc" id="L132">        cliente.setNombre(solicitud.nombre().trim());</span>
+<span class="nc" id="L133">        cliente.setApodo(vacioANulo(solicitud.apodo()));</span>
+<span class="nc" id="L134">        cliente.setTelefono(vacioANulo(solicitud.telefono()));</span>
+<span class="nc" id="L135">        cliente.setDireccion(vacioANulo(solicitud.direccion()));</span>
+<span class="nc" id="L136">        cliente.setCupo(solicitud.cupo());</span>
+<span class="nc" id="L137">    }</span>
+
+    private static String vacioANulo(String texto) {
+<span class="nc bnc" id="L140" title="All 4 branches missed.">        return texto == null || texto.isBlank() ? null : texto.trim();</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

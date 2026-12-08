@@ -1,0 +1,16 @@
+CUMPLE | HU-01 | Con contraseña incorrecta muestra el mensaje de error en la autenticación
+CUMPLE | HU-01 y HU-21 | El administrador entra al panel principal
+CUMPLE | HU-03 | Muestra errores de validación en nombre, celular y cupo
+CUMPLE | HU-03 | El cliente registrado aparece en la lista
+CUMPLE | HU-04 | El fiado que supera el cupo queda pendiente
+CUMPLE | HU-07 | El fiado autorizado sale de la lista de pendientes
+CUMPLE | HU-05 | Rechaza un abono mayor que el saldo
+CUMPLE | HU-05 y HU-06 | El abono aparece en el estado de cuenta
+CUMPLE | HU-01 | El vendedor entra directamente a Ventas
+CUMPLE | HU-09 | Calcula total $ 11.500 y vuelto $ 3.500
+CUMPLE | HU-09 | La venta queda registrada con su número
+CUMPLE | HU-10 | La venta aparece en las ventas del día
+CUMPLE | HU-13 | La leche aparece «En el mínimo» después de la venta
+CUMPLE | HU-02 | El vendedor no puede abrir el panel del administrador
+
+Verificaciones: 14 · Fallidas: 0

@@ -1,0 +1,13 @@
+Pantalla | Reglas aprobadas | Violaciones | Detalle
+Ingreso | 13 | 0 | 
+Panel | 20 | 0 | 
+Nueva venta | 26 | 0 | 
+Ventas del día | 20 | 0 | 
+Clientes | 23 | 0 | 
+Nuevo cliente | 22 | 0 | 
+Estado de cuenta | 20 | 0 | 
+Registrar abono | 23 | 0 | 
+Registrar fiado | 22 | 0 | 
+Autorizaciones | 20 | 0 | 
+Productos | 23 | 0 | 
+Total de violaciones: 0

@@ -1,0 +1,68 @@
+[
+  {
+    "pantalla": "Ingreso",
+    "ruta": "/login",
+    "aprobadas": 13,
+    "violaciones": []
+  },
+  {
+    "pantalla": "Panel",
+    "ruta": "/panel",
+    "aprobadas": 20,
+    "violaciones": []
+  },
+  {
+    "pantalla": "Nueva venta",
+    "ruta": "/ventas/nueva",
+    "aprobadas": 26,
+    "violaciones": []
+  },
+  {
+    "pantalla": "Ventas del día",
+    "ruta": "/ventas/hoy",
+    "aprobadas": 20,
+    "violaciones": []
+  },
+  {
+    "pantalla": "Clientes",
+    "ruta": "/clientes",
+    "aprobadas": 23,
+    "violaciones": []
+  },
+  {
+    "pantalla": "Nuevo cliente",
+    "ruta": "/clientes/nuevo",
+    "aprobadas": 22,
+    "violaciones": []
+  },
+  {
+    "pantalla": "Estado de cuenta",
+    "ruta": "/clientes/1/estado-cuenta",
+    "aprobadas": 20,
+    "violaciones": []
+  },
+  {
+    "pantalla": "Registrar abono",
+    "ruta": "/clientes/1/abono",
+    "aprobadas": 23,
+    "violaciones": []
+  },
+  {
+    "pantalla": "Registrar fiado",
+    "ruta": "/clientes/2/fiado",
+    "aprobadas": 22,
+    "violaciones": []
+  },
+  {
+    "pantalla": "Autorizaciones",
+    "ruta": "/fiados/autorizaciones",
+    "aprobadas": 20,
+    "violaciones": []
+  },
+  {
+    "pantalla": "Productos",
+    "ruta": "/productos",
+    "aprobadas": 23,
+    "violaciones": []
+  }
+]

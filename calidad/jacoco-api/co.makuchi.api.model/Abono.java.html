@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Abono.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">makuchi-api</a> &gt; <a href="index.source.html" class="el_package">co.makuchi.api.model</a> &gt; <span class="el_source">Abono.java</span></div><h1>Abono.java</h1><pre class="source lang-java linenums">package co.makuchi.api.model;
+
+import jakarta.persistence.*;
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+
+/**
+ * Pago de un cliente a su deuda (tabla abono).
+ */
+@Entity
+@Table(name = &quot;abono&quot;)
+<span class="fc" id="L12">public class Abono {</span>
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = &quot;id_abono&quot;)
+    private Integer idAbono;
+
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = &quot;id_cliente&quot;)
+    private Cliente cliente;
+
+    @Column(name = &quot;fecha&quot;)
+    private LocalDateTime fecha;
+
+    @Column(name = &quot;valor&quot;)
+    private BigDecimal valor;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = &quot;medio_pago&quot;)
+    private MedioPago medioPago;
+
+    @Column(name = &quot;numero_comprobante&quot;)
+    private String numeroComprobante;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = &quot;estado&quot;)
+    private EstadoRegistro estado;
+
+    @Column(name = &quot;motivo_anulacion&quot;)
+    private String motivoAnulacion;
+
+    @Column(name = &quot;id_usuario&quot;)
+    private Integer idUsuario;
+
+    public Integer getIdAbono() {
+<span class="fc" id="L47">        return idAbono;</span>
+    }
+
+    public void setIdAbono(Integer idAbono) {
+<span class="nc" id="L51">        this.idAbono = idAbono;</span>
+<span class="nc" id="L52">    }</span>
+
+    public Cliente getCliente() {
+<span class="fc" id="L55">        return cliente;</span>
+    }
+
+    public void setCliente(Cliente cliente) {
+<span class="fc" id="L59">        this.cliente = cliente;</span>
+<span class="fc" id="L60">    }</span>
+
+    public LocalDateTime getFecha() {
+<span class="fc" id="L63">        return fecha;</span>
+    }
+
+    public void setFecha(LocalDateTime fecha) {
+<span class="fc" id="L67">        this.fecha = fecha;</span>
+<span class="fc" id="L68">    }</span>
+
+    public BigDecimal getValor() {
+<span class="fc" id="L71">        return valor;</span>
+    }
+
+    public void setValor(BigDecimal valor) {
+<span class="fc" id="L75">        this.valor = valor;</span>
+<span class="fc" id="L76">    }</span>
+
+    public MedioPago getMedioPago() {
+<span class="fc" id="L79">        return medioPago;</span>
+    }
+
+    public void setMedioPago(MedioPago medioPago) {
+<span class="fc" id="L83">        this.medioPago = medioPago;</span>
+<span class="fc" id="L84">    }</span>
+
+    public String getNumeroComprobante() {
+<span class="fc" id="L87">        return numeroComprobante;</span>
+    }
+
+    public void setNumeroComprobante(String numeroComprobante) {
+<span class="fc" id="L91">        this.numeroComprobante = numeroComprobante;</span>
+<span class="fc" id="L92">    }</span>
+
+    public EstadoRegistro getEstado() {
+<span class="nc" id="L95">        return estado;</span>
+    }
+
+    public void setEstado(EstadoRegistro estado) {
+<span class="fc" id="L99">        this.estado = estado;</span>
+<span class="fc" id="L100">    }</span>
+
+    public String getMotivoAnulacion() {
+<span class="nc" id="L103">        return motivoAnulacion;</span>
+    }
+
+    public void setMotivoAnulacion(String motivoAnulacion) {
+<span class="nc" id="L107">        this.motivoAnulacion = motivoAnulacion;</span>
+<span class="nc" id="L108">    }</span>
+
+    public Integer getIdUsuario() {
+<span class="nc" id="L111">        return idUsuario;</span>
+    }
+
+    public void setIdUsuario(Integer idUsuario) {
+<span class="fc" id="L115">        this.idUsuario = idUsuario;</span>
+<span class="fc" id="L116">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>AutenticacionService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">makuchi-api</a> &gt; <a href="index.source.html" class="el_package">co.makuchi.api.service</a> &gt; <span class="el_source">AutenticacionService.java</span></div><h1>AutenticacionService.java</h1><pre class="source lang-java linenums">package co.makuchi.api.service;
+
+import co.makuchi.api.dto.LoginRequest;
+import co.makuchi.api.dto.LoginResponse;
+import co.makuchi.api.dto.RegistroUsuarioRequest;
+import co.makuchi.api.dto.UsuarioResponse;
+import co.makuchi.api.exception.CredencialesInvalidasException;
+import co.makuchi.api.exception.ReglaNegocioException;
+import co.makuchi.api.model.Usuario;
+import co.makuchi.api.repository.UsuarioRepository;
+import co.makuchi.api.security.TokenService;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+/**
+ * Registro de usuarios e inicio de sesión (RF01.1, RF01.3).
+ */
+@Service
+public class AutenticacionService {
+
+    private final UsuarioRepository usuarioRepository;
+    private final PasswordEncoder passwordEncoder;
+    private final TokenService tokenService;
+
+<span class="fc" id="L26">    public AutenticacionService(UsuarioRepository usuarioRepository, PasswordEncoder passwordEncoder, TokenService tokenService) {</span>
+<span class="fc" id="L27">        this.usuarioRepository = usuarioRepository;</span>
+<span class="fc" id="L28">        this.passwordEncoder = passwordEncoder;</span>
+<span class="fc" id="L29">        this.tokenService = tokenService;</span>
+<span class="fc" id="L30">    }</span>
+
+    /**
+     * Verifica el usuario y la contraseña y entrega un token.
+     *
+     * @param solicitud usuario y contraseña
+     * @return mensaje de autenticación satisfactoria, token y datos del usuario
+     * @throws CredencialesInvalidasException si el usuario no existe, está inactivo o la contraseña no coincide
+     */
+    @Transactional(readOnly = true)
+    public LoginResponse iniciarSesion(LoginRequest solicitud) {
+<span class="fc" id="L41">        Usuario usuario = usuarioRepository.findByUsuario(solicitud.usuario().trim())</span>
+<span class="fc" id="L42">                .filter(Usuario::getActivo)</span>
+<span class="fc" id="L43">                .orElseThrow(CredencialesInvalidasException::new);</span>
+<span class="fc bfc" id="L44" title="All 2 branches covered.">        if (!passwordEncoder.matches(solicitud.contrasena(), usuario.getContrasenaHash())) {</span>
+<span class="fc" id="L45">            throw new CredencialesInvalidasException();</span>
+        }
+<span class="fc" id="L47">        return new LoginResponse(&quot;Autenticación satisfactoria.&quot;, tokenService.generar(usuario), usuario.getIdUsuario(),</span>
+<span class="fc" id="L48">                usuario.getNombre(), usuario.getRol().name());</span>
+    }
+
+    /**
+     * Registra un usuario con la contraseña cifrada (RNF07).
+     *
+     * @param solicitud datos del nuevo usuario
+     * @return usuario creado, sin la contraseña
+     * @throws ReglaNegocioException si el nombre de usuario ya existe
+     */
+    @Transactional
+    public UsuarioResponse registrar(RegistroUsuarioRequest solicitud) {
+<span class="nc" id="L60">        String nombreUsuario = solicitud.usuario().trim().toLowerCase();</span>
+<span class="nc bnc" id="L61" title="All 2 branches missed.">        if (usuarioRepository.existsByUsuario(nombreUsuario)) {</span>
+<span class="nc" id="L62">            throw new ReglaNegocioException(&quot;Ya existe un usuario con el nombre «&quot; + nombreUsuario + &quot;».&quot;);</span>
+        }
+<span class="nc" id="L64">        Usuario usuario = new Usuario();</span>
+<span class="nc" id="L65">        usuario.setNombre(solicitud.nombre().trim());</span>
+<span class="nc" id="L66">        usuario.setUsuario(nombreUsuario);</span>
+<span class="nc" id="L67">        usuario.setContrasenaHash(passwordEncoder.encode(solicitud.contrasena()));</span>
+<span class="nc" id="L68">        usuario.setRol(solicitud.rol());</span>
+<span class="nc" id="L69">        usuario.setActivo(true);</span>
+<span class="nc" id="L70">        return UsuarioResponse.de(usuarioRepository.save(usuario));</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

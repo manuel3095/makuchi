@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Venta.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">makuchi-api</a> &gt; <a href="index.source.html" class="el_package">co.makuchi.api.model</a> &gt; <span class="el_source">Venta.java</span></div><h1>Venta.java</h1><pre class="source lang-java linenums">package co.makuchi.api.model;
+
+import jakarta.persistence.*;
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Venta registrada en el mostrador (tabla venta).
+ */
+@Entity
+@Table(name = &quot;venta&quot;)
+<span class="fc" id="L14">public class Venta {</span>
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = &quot;id_venta&quot;)
+    private Integer idVenta;
+
+    @Column(name = &quot;fecha&quot;)
+    private LocalDateTime fecha;
+
+    @Column(name = &quot;total&quot;)
+    private BigDecimal total;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = &quot;estado&quot;)
+    private EstadoRegistro estado;
+
+    @Column(name = &quot;motivo_anulacion&quot;)
+    private String motivoAnulacion;
+
+    @Column(name = &quot;id_usuario&quot;)
+    private Integer idUsuario;
+
+    @Column(name = &quot;id_cierre&quot;)
+    private Integer idCierre;
+
+<span class="fc" id="L40">    @OneToMany(mappedBy = &quot;venta&quot;, cascade = CascadeType.ALL, fetch = FetchType.EAGER)</span>
+    private List&lt;DetalleVenta&gt; detalles = new ArrayList&lt;&gt;();
+
+<span class="fc" id="L43">    @OneToMany(mappedBy = &quot;venta&quot;, cascade = CascadeType.ALL)</span>
+    private List&lt;PagoVenta&gt; pagos = new ArrayList&lt;&gt;();
+
+    public Integer getIdVenta() {
+<span class="fc" id="L47">        return idVenta;</span>
+    }
+
+    public void setIdVenta(Integer idVenta) {
+<span class="nc" id="L51">        this.idVenta = idVenta;</span>
+<span class="nc" id="L52">    }</span>
+
+    public LocalDateTime getFecha() {
+<span class="fc" id="L55">        return fecha;</span>
+    }
+
+    public void setFecha(LocalDateTime fecha) {
+<span class="fc" id="L59">        this.fecha = fecha;</span>
+<span class="fc" id="L60">    }</span>
+
+    public BigDecimal getTotal() {
+<span class="fc" id="L63">        return total;</span>
+    }
+
+    public void setTotal(BigDecimal total) {
+<span class="fc" id="L67">        this.total = total;</span>
+<span class="fc" id="L68">    }</span>
+
+    public EstadoRegistro getEstado() {
+<span class="fc" id="L71">        return estado;</span>
+    }
+
+    public void setEstado(EstadoRegistro estado) {
+<span class="fc" id="L75">        this.estado = estado;</span>
+<span class="fc" id="L76">    }</span>
+
+    public String getMotivoAnulacion() {
+<span class="nc" id="L79">        return motivoAnulacion;</span>
+    }
+
+    public void setMotivoAnulacion(String motivoAnulacion) {
+<span class="nc" id="L83">        this.motivoAnulacion = motivoAnulacion;</span>
+<span class="nc" id="L84">    }</span>
+
+    public Integer getIdUsuario() {
+<span class="nc" id="L87">        return idUsuario;</span>
+    }
+
+    public void setIdUsuario(Integer idUsuario) {
+<span class="fc" id="L91">        this.idUsuario = idUsuario;</span>
+<span class="fc" id="L92">    }</span>
+
+    public Integer getIdCierre() {
+<span class="nc" id="L95">        return idCierre;</span>
+    }
+
+    public void setIdCierre(Integer idCierre) {
+<span class="nc" id="L99">        this.idCierre = idCierre;</span>
+<span class="nc" id="L100">    }</span>
+
+    public List&lt;DetalleVenta&gt; getDetalles() {
+<span class="fc" id="L103">        return detalles;</span>
+    }
+
+    public void setDetalles(List&lt;DetalleVenta&gt; detalles) {
+<span class="nc" id="L107">        this.detalles = detalles;</span>
+<span class="nc" id="L108">    }</span>
+
+    public List&lt;PagoVenta&gt; getPagos() {
+<span class="fc" id="L111">        return pagos;</span>
+    }
+
+    public void setPagos(List&lt;PagoVenta&gt; pagos) {
+<span class="nc" id="L115">        this.pagos = pagos;</span>
+<span class="nc" id="L116">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

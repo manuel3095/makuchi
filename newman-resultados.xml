@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="MAKUCHI API" tests="44" time="0.731">
+  <testsuite name="1. Autenticación / Login administrador correcto" id="f6d1ce58-1214-47fc-9664-26d270f28df2" timestamp="2026-12-07T23:55:55.021Z" tests="3" failures="0" errors="0" time="0.086">
+    <testcase name="Código 200" time="0.086" classname="1AutenticacionLoginAdministradorCorrecto"/>
+    <testcase name="Mensaje de autenticación satisfactoria" time="0.086" classname="1AutenticacionLoginAdministradorCorrecto"/>
+    <testcase name="Entrega token y rol" time="0.086" classname="1AutenticacionLoginAdministradorCorrecto"/>
+  </testsuite>
+  <testsuite name="1. Autenticación / Login vendedor correcto" id="675b5838-abe7-4d1b-9c2f-0164e5006275" timestamp="2026-12-07T23:55:55.021Z" tests="2" failures="0" errors="0" time="0.069">
+    <testcase name="Código 200" time="0.069" classname="1AutenticacionLoginVendedorCorrecto"/>
+    <testcase name="Rol vendedor" time="0.069" classname="1AutenticacionLoginVendedorCorrecto"/>
+  </testsuite>
+  <testsuite name="1. Autenticación / Login con contraseña incorrecta" id="66bbbff3-4631-41e8-b490-b7ce74464838" timestamp="2026-12-07T23:55:55.021Z" tests="2" failures="0" errors="0" time="0.068">
+    <testcase name="Código 401" time="0.068" classname="1AutenticacionLoginConContrasenaIncorrecta"/>
+    <testcase name="Mensaje de error en la autenticación" time="0.068" classname="1AutenticacionLoginConContrasenaIncorrecta"/>
+  </testsuite>
+  <testsuite name="1. Autenticación / Login con usuario inexistente" id="7ce5e2d0-4a55-4cc6-bf20-e10100db02d5" timestamp="2026-12-07T23:55:55.021Z" tests="1" failures="0" errors="0" time="0.007">
+    <testcase name="Código 401" time="0.007" classname="1AutenticacionLoginConUsuarioInexistente"/>
+  </testsuite>
+  <testsuite name="1. Autenticación / Login con campos vacíos" id="50d19c12-a7f2-4a6b-9a72-7879af3bca9b" timestamp="2026-12-07T23:55:55.021Z" tests="2" failures="0" errors="0" time="0.004">
+    <testcase name="Código 400" time="0.004" classname="1AutenticacionLoginConCamposVacios"/>
+    <testcase name="Errores por campo" time="0.004" classname="1AutenticacionLoginConCamposVacios"/>
+  </testsuite>
+  <testsuite name="1. Autenticación / Registrar usuario (administrador)" id="015e81a7-e0e9-4806-8d7d-134d61e7bd93" timestamp="2026-12-07T23:55:55.021Z" tests="3" failures="0" errors="0" time="0.070">
+    <testcase name="Código 201" time="0.070" classname="1AutenticacionRegistrarUsuarioAdministrador"/>
+    <testcase name="No devuelve la contraseña" time="0.070" classname="1AutenticacionRegistrarUsuarioAdministrador"/>
+    <testcase name="Usuario creado activo" time="0.070" classname="1AutenticacionRegistrarUsuarioAdministrador"/>
+  </testsuite>
+  <testsuite name="1. Autenticación / Login del usuario registrado" id="a48f6390-2662-440b-8af3-02b63b8a5cac" timestamp="2026-12-07T23:55:55.021Z" tests="1" failures="0" errors="0" time="0.066">
+    <testcase name="Código 200" time="0.066" classname="1AutenticacionLoginDelUsuarioRegistrado"/>
+  </testsuite>
+  <testsuite name="1. Autenticación / Registrar usuario repetido" id="c3281d07-febf-403c-a326-bcc67c5d4e26" timestamp="2026-12-07T23:55:55.021Z" tests="1" failures="0" errors="0" time="0.006">
+    <testcase name="Código 409" time="0.006" classname="1AutenticacionRegistrarUsuarioRepetido"/>
+  </testsuite>
+  <testsuite name="1. Autenticación / Registrar usuario con datos cortos" id="3bdc67c2-e4cb-4608-96ec-34d19205f5a8" timestamp="2026-12-07T23:55:55.021Z" tests="2" failures="0" errors="0" time="0.003">
+    <testcase name="Código 400" time="0.003" classname="1AutenticacionRegistrarUsuarioConDatosCortos"/>
+    <testcase name="Rechaza usuario de menos de 4 y contraseña de menos de 8 caracteres" time="0.003" classname="1AutenticacionRegistrarUsuarioConDatosCortos"/>
+  </testsuite>
+  <testsuite name="1. Autenticación / Registrar usuario siendo vendedor" id="7fee3e09-1cac-4d1c-a5ad-21196c9902b1" timestamp="2026-12-07T23:55:55.021Z" tests="1" failures="0" errors="0" time="0.006">
+    <testcase name="Código 403" time="0.006" classname="1AutenticacionRegistrarUsuarioSiendoVendedor"/>
+  </testsuite>
+  <testsuite name="2. Productos / Sin token" id="e9add0b1-502a-494b-af25-530518f6694b" timestamp="2026-12-07T23:55:55.021Z" tests="1" failures="0" errors="0" time="0.001">
+    <testcase name="Código 401" time="0.001" classname="2ProductosSinToken"/>
+  </testsuite>
+  <testsuite name="2. Productos / Listar productos" id="c21b1125-2e86-4aed-a911-545b1b27aaeb" timestamp="2026-12-07T23:55:55.021Z" tests="3" failures="0" errors="0" time="0.032">
+    <testcase name="Código 200" time="0.032" classname="2ProductosListarProductos"/>
+    <testcase name="Lista con productos" time="0.032" classname="2ProductosListarProductos"/>
+    <testcase name="No muestra el costo" time="0.032" classname="2ProductosListarProductos"/>
+  </testsuite>
+  <testsuite name="2. Productos / Buscar por nombre" id="b2af8ddb-ae0a-4453-ade5-b7460e64dd53" timestamp="2026-12-07T23:55:55.021Z" tests="2" failures="0" errors="0" time="0.010">
+    <testcase name="Código 200" time="0.010" classname="2ProductosBuscarPorNombre"/>
+    <testcase name="Encuentra el arroz" time="0.010" classname="2ProductosBuscarPorNombre"/>
+  </testsuite>
+  <testsuite name="2. Productos / Listar categorías" id="7012aec3-4301-4358-8764-741a49ab1b16" timestamp="2026-12-07T23:55:55.021Z" tests="1" failures="0" errors="0" time="0.006">
+    <testcase name="Código 200" time="0.006" classname="2ProductosListarCategorias"/>
+  </testsuite>
+  <testsuite name="3. Clientes / Registrar cliente" id="9223a3cd-a3b5-4c72-8201-7d1111aac845" timestamp="2026-12-07T23:55:55.021Z" tests="2" failures="0" errors="0" time="0.023">
+    <testcase name="Código 201" time="0.023" classname="3ClientesRegistrarCliente"/>
+    <testcase name="Saldo inicial cero" time="0.023" classname="3ClientesRegistrarCliente"/>
+  </testsuite>
+  <testsuite name="3. Clientes / Registrar cliente con datos inválidos" id="d1a8c2d2-0374-4325-a08c-732904904f1b" timestamp="2026-12-07T23:55:55.021Z" tests="2" failures="0" errors="0" time="0.004">
+    <testcase name="Código 400" time="0.004" classname="3ClientesRegistrarClienteConDatosInvalidos"/>
+    <testcase name="Indica los tres campos" time="0.004" classname="3ClientesRegistrarClienteConDatosInvalidos"/>
+  </testsuite>
+  <testsuite name="3. Clientes / Registrar cliente con celular repetido" id="7a401f30-399a-4a2d-be33-48234841caa2" timestamp="2026-12-07T23:55:55.021Z" tests="1" failures="0" errors="0" time="0.006">
+    <testcase name="Código 409" time="0.006" classname="3ClientesRegistrarClienteConCelularRepetido"/>
+  </testsuite>
+  <testsuite name="3. Clientes / Registrar cliente siendo vendedor" id="c7bf51a7-0895-467a-ba91-1e892fca9d71" timestamp="2026-12-07T23:55:55.021Z" tests="1" failures="0" errors="0" time="0.003">
+    <testcase name="Código 403" time="0.003" classname="3ClientesRegistrarClienteSiendoVendedor"/>
+  </testsuite>
+  <testsuite name="3. Clientes / Consultar cliente" id="79529cb7-bff8-4ffe-b4be-b00edc87fb80" timestamp="2026-12-07T23:55:55.021Z" tests="2" failures="0" errors="0" time="0.009">
+    <testcase name="Código 200" time="0.009" classname="3ClientesConsultarCliente"/>
+    <testcase name="Disponible = cupo − saldo" time="0.009" classname="3ClientesConsultarCliente"/>
+  </testsuite>
+  <testsuite name="3. Clientes / Buscar clientes" id="191a7a79-501e-4775-8009-05de95a9e6e9" timestamp="2026-12-07T23:55:55.021Z" tests="2" failures="0" errors="0" time="0.007">
+    <testcase name="Código 200" time="0.007" classname="3ClientesBuscarClientes"/>
+    <testcase name="Encuentra el cliente" time="0.007" classname="3ClientesBuscarClientes"/>
+  </testsuite>
+  <testsuite name="3. Clientes / Actualizar cupo" id="ddb30367-a7c7-442d-ab06-0e33332553f7" timestamp="2026-12-07T23:55:55.021Z" tests="2" failures="0" errors="0" time="0.008">
+    <testcase name="Código 200" time="0.008" classname="3ClientesActualizarCupo"/>
+    <testcase name="Cupo actualizado" time="0.008" classname="3ClientesActualizarCupo"/>
+  </testsuite>
+  <testsuite name="3. Clientes / Consultar cliente inexistente" id="9dfb0371-a470-4869-acf9-e26b154565e5" timestamp="2026-12-07T23:55:55.021Z" tests="1" failures="0" errors="0" time="0.005">
+    <testcase name="Código 404" time="0.005" classname="3ClientesConsultarClienteInexistente"/>
+  </testsuite>
+  <testsuite name="4. Ventas / Venta con efectivo y Nequi" id="a67a8e39-570c-4d72-b4a2-64eb66294ba2" timestamp="2026-12-07T23:55:55.021Z" tests="3" failures="0" errors="0" time="0.057">
+    <testcase name="Código 201" time="0.057" classname="4VentasVentaConEfectivoYNequi"/>
+    <testcase name="Total 11.500" time="0.057" classname="4VentasVentaConEfectivoYNequi"/>
+    <testcase name="Vuelto 3.500" time="0.057" classname="4VentasVentaConEfectivoYNequi"/>
+  </testsuite>
+  <testsuite name="4. Ventas / Pagos que no suman el total" id="6eb0ae09-8302-48f6-88b9-a6c0d88e1124" timestamp="2026-12-07T23:55:55.021Z" tests="1" failures="0" errors="0" time="0.007">
+    <testcase name="Código 409" time="0.007" classname="4VentasPagosQueNoSumanElTotal"/>
+  </testsuite>
+  <testsuite name="4. Ventas / Nequi sin comprobante" id="c1a3e972-b1e2-4b8b-8450-1bc74d534934" timestamp="2026-12-07T23:55:55.021Z" tests="1" failures="0" errors="0" time="0.007">
+    <testcase name="Código 409" time="0.007" classname="4VentasNequiSinComprobante"/>
+  </testsuite>
+  <testsuite name="4. Ventas / Cantidad mayor que la existencia" id="c568d528-58c5-49eb-87bb-9c48da55df26" timestamp="2026-12-07T23:55:55.021Z" tests="2" failures="0" errors="0" time="0.005">
+    <testcase name="Código 409" time="0.005" classname="4VentasCantidadMayorQueLaExistencia"/>
+    <testcase name="Mensaje de existencia" time="0.005" classname="4VentasCantidadMayorQueLaExistencia"/>
+  </testsuite>
+  <testsuite name="4. Ventas / Cantidad decimal de un producto por unidad" id="3819f0d1-98b3-4dac-97ec-4e6a5fc329d7" timestamp="2026-12-07T23:55:55.021Z" tests="2" failures="0" errors="0" time="0.005">
+    <testcase name="Código 409" time="0.005" classname="4VentasCantidadDecimalDeUnProductoPorUnidad"/>
+    <testcase name="Exige unidades enteras" time="0.005" classname="4VentasCantidadDecimalDeUnProductoPorUnidad"/>
+  </testsuite>
+  <testsuite name="4. Ventas / Venta sin productos" id="cc914ce5-5f9b-41c4-bf11-d49277aa3d82" timestamp="2026-12-07T23:55:55.021Z" tests="1" failures="0" errors="0" time="0.003">
+    <testcase name="Código 400" time="0.003" classname="4VentasVentaSinProductos"/>
+  </testsuite>
+  <testsuite name="4. Ventas / Consultar venta" id="290216ab-5c1f-4f33-b102-510aaf13648a" timestamp="2026-12-07T23:55:55.021Z" tests="1" failures="0" errors="0" time="0.012">
+    <testcase name="Código 200" time="0.012" classname="4VentasConsultarVenta"/>
+  </testsuite>
+  <testsuite name="4. Ventas / Ventas del día" id="edc8c564-02cc-4c1e-a02d-ad6e27edba44" timestamp="2026-12-07T23:55:55.021Z" tests="2" failures="0" errors="0" time="0.010">
+    <testcase name="Código 200" time="0.010" classname="4VentasVentasDelDia"/>
+    <testcase name="Incluye la venta registrada" time="0.010" classname="4VentasVentasDelDia"/>
+  </testsuite>
+  <testsuite name="5. Fiados y abonos / Fiado dentro del cupo" id="38e78b07-bb2d-4358-bda4-e104b3da4ec8" timestamp="2026-12-07T23:55:55.021Z" tests="2" failures="0" errors="0" time="0.015">
+    <testcase name="Código 201" time="0.015" classname="5FiadosYAbonosFiadoDentroDelCupo"/>
+    <testcase name="Queda vigente" time="0.015" classname="5FiadosYAbonosFiadoDentroDelCupo"/>
+  </testsuite>
+  <testsuite name="5. Fiados y abonos / Fiado con productos" id="5696d9bd-b3fa-49ba-be74-45b57dbe6679" timestamp="2026-12-07T23:55:55.021Z" tests="3" failures="0" errors="0" time="0.012">
+    <testcase name="Código 201" time="0.012" classname="5FiadosYAbonosFiadoConProductos"/>
+    <testcase name="Valor según el precio" time="0.012" classname="5FiadosYAbonosFiadoConProductos"/>
+    <testcase name="Tiene venta asociada" time="0.012" classname="5FiadosYAbonosFiadoConProductos"/>
+  </testsuite>
+  <testsuite name="5. Fiados y abonos / Fiado que supera el cupo" id="5c1ebdff-f5f1-4d4b-917b-4949db1cea5a" timestamp="2026-12-07T23:55:55.021Z" tests="2" failures="0" errors="0" time="0.005">
+    <testcase name="Código 201" time="0.005" classname="5FiadosYAbonosFiadoQueSuperaElCupo"/>
+    <testcase name="Queda pendiente" time="0.005" classname="5FiadosYAbonosFiadoQueSuperaElCupo"/>
+  </testsuite>
+  <testsuite name="5. Fiados y abonos / Fiados pendientes (vendedor)" id="9ed679db-dbd6-4f1d-bf56-550816124365" timestamp="2026-12-07T23:55:55.021Z" tests="1" failures="0" errors="0" time="0.003">
+    <testcase name="Código 403" time="0.003" classname="5FiadosYAbonosFiadosPendientesVendedor"/>
+  </testsuite>
+  <testsuite name="5. Fiados y abonos / Fiados pendientes (administrador)" id="73b56dab-f277-4a12-9167-c68aaf4d87dd" timestamp="2026-12-07T23:55:55.021Z" tests="2" failures="0" errors="0" time="0.009">
+    <testcase name="Código 200" time="0.009" classname="5FiadosYAbonosFiadosPendientesAdministrador"/>
+    <testcase name="Incluye el fiado pendiente" time="0.009" classname="5FiadosYAbonosFiadosPendientesAdministrador"/>
+  </testsuite>
+  <testsuite name="5. Fiados y abonos / Aprobar fiado sobre el cupo" id="e90cb560-743d-4c9d-bcab-6550804f2184" timestamp="2026-12-07T23:55:55.021Z" tests="2" failures="0" errors="0" time="0.010">
+    <testcase name="Código 200" time="0.010" classname="5FiadosYAbonosAprobarFiadoSobreElCupo"/>
+    <testcase name="Queda vigente" time="0.010" classname="5FiadosYAbonosAprobarFiadoSobreElCupo"/>
+  </testsuite>
+  <testsuite name="5. Fiados y abonos / Resolver dos veces" id="f8ec297a-f063-4a99-95e6-c34c6b577a90" timestamp="2026-12-07T23:55:55.021Z" tests="1" failures="0" errors="0" time="0.005">
+    <testcase name="Código 409" time="0.005" classname="5FiadosYAbonosResolverDosVeces"/>
+  </testsuite>
+  <testsuite name="5. Fiados y abonos / Abono mayor que el saldo" id="c9326bbf-3527-4418-bc58-7c02aebf0b36" timestamp="2026-12-07T23:55:55.021Z" tests="1" failures="0" errors="0" time="0.010">
+    <testcase name="Código 409" time="0.010" classname="5FiadosYAbonosAbonoMayorQueElSaldo"/>
+  </testsuite>
+  <testsuite name="5. Fiados y abonos / Abono Daviplata sin comprobante" id="e8be540b-858e-4bb3-a883-65c92188deed" timestamp="2026-12-07T23:55:55.021Z" tests="1" failures="0" errors="0" time="0.005">
+    <testcase name="Código 409" time="0.005" classname="5FiadosYAbonosAbonoDaviplataSinComprobante"/>
+  </testsuite>
+  <testsuite name="5. Fiados y abonos / Abono en efectivo" id="5ef0e370-5088-40df-a4e6-1f839366014e" timestamp="2026-12-07T23:55:55.021Z" tests="2" failures="0" errors="0" time="0.008">
+    <testcase name="Código 201" time="0.008" classname="5FiadosYAbonosAbonoEnEfectivo"/>
+    <testcase name="Saldo resultante 63.200" time="0.008" classname="5FiadosYAbonosAbonoEnEfectivo"/>
+  </testsuite>
+  <testsuite name="5. Fiados y abonos / Estado de cuenta" id="3f9bd355-23b7-47e7-adb2-ca3519e1b65b" timestamp="2026-12-07T23:55:55.021Z" tests="3" failures="0" errors="0" time="0.016">
+    <testcase name="Código 200" time="0.016" classname="5FiadosYAbonosEstadoDeCuenta"/>
+    <testcase name="Cuatro movimientos" time="0.016" classname="5FiadosYAbonosEstadoDeCuenta"/>
+    <testcase name="Último saldo igual al saldo del cliente" time="0.016" classname="5FiadosYAbonosEstadoDeCuenta"/>
+  </testsuite>
+  <testsuite name="5. Fiados y abonos / Desactivar cliente con saldo" id="91c562ba-3da6-4f10-a36a-c0ed7cc02155" timestamp="2026-12-07T23:55:55.021Z" tests="1" failures="0" errors="0" time="0.005">
+    <testcase name="Código 409" time="0.005" classname="5FiadosYAbonosDesactivarClienteConSaldo"/>
+  </testsuite>
+  <testsuite name="6. Panel / Panel (vendedor)" id="0b8e6f9d-0708-4970-b0ec-57c3dd66b9cb" timestamp="2026-12-07T23:55:55.021Z" tests="1" failures="0" errors="0" time="0.003">
+    <testcase name="Código 403" time="0.003" classname="6PanelPanelVendedor"/>
+  </testsuite>
+  <testsuite name="6. Panel / Panel (administrador)" id="8167c1dc-8d20-4bb8-bfc6-0252535c9255" timestamp="2026-12-07T23:55:55.021Z" tests="2" failures="0" errors="0" time="0.020">
+    <testcase name="Código 200" time="0.020" classname="6PanelPanelAdministrador"/>
+    <testcase name="Tiene los indicadores" time="0.020" classname="6PanelPanelAdministrador"/>
+  </testsuite>
+</testsuites>

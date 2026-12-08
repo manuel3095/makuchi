@@ -1,0 +1,9 @@
+Muestra | Peticiones | Errores | Promedio ms | Mediana ms | P90 ms | Máximo ms
+Iniciar sesión (admin) | 55 | 0 | 96 | 98 | 114 | 142
+Iniciar sesión (vendedor1) | 25 | 0 | 88 | 68 | 122 | 191
+Buscar productos | 500 | 0 | 7 | 3 | 16 | 30
+Listar clientes | 500 | 0 | 5 | 2 | 12 | 33
+Panel del día | 100 | 0 | 26 | 26 | 36 | 50
+Estado de cuenta del cliente 1 | 500 | 0 | 9 | 5 | 20 | 37
+Ventas del día | 500 | 0 | 14 | 7 | 32 | 51
+TOTAL | 2180 | 0 | 13 | 5 | 28 | 191

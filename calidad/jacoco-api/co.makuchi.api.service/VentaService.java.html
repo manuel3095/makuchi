@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>VentaService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">makuchi-api</a> &gt; <a href="index.source.html" class="el_package">co.makuchi.api.service</a> &gt; <span class="el_source">VentaService.java</span></div><h1>VentaService.java</h1><pre class="source lang-java linenums">package co.makuchi.api.service;
+
+import co.makuchi.api.dto.ItemVentaRequest;
+import co.makuchi.api.dto.PagoRequest;
+import co.makuchi.api.dto.VentaRequest;
+import co.makuchi.api.dto.VentaResponse;
+import co.makuchi.api.exception.RecursoNoEncontradoException;
+import co.makuchi.api.exception.ReglaNegocioException;
+import co.makuchi.api.model.DetalleVenta;
+import co.makuchi.api.model.EstadoRegistro;
+import co.makuchi.api.model.MedioPago;
+import co.makuchi.api.model.PagoVenta;
+import co.makuchi.api.model.Producto;
+import co.makuchi.api.model.UnidadVenta;
+import co.makuchi.api.model.Venta;
+import co.makuchi.api.repository.VentaRepository;
+import co.makuchi.api.security.UsuarioActual;
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+/**
+ * Registro de ventas de contado con pagos combinados (RF05.1 a RF05.4) y descuento de existencias (RF04.3).
+ */
+@Service
+public class VentaService {
+
+    private final VentaRepository ventaRepository;
+    private final ProductoService productoService;
+
+<span class="fc" id="L35">    public VentaService(VentaRepository ventaRepository, ProductoService productoService) {</span>
+<span class="fc" id="L36">        this.ventaRepository = ventaRepository;</span>
+<span class="fc" id="L37">        this.productoService = productoService;</span>
+<span class="fc" id="L38">    }</span>
+
+    /**
+     * Registra una venta de contado: valida existencias y pagos, descuenta el inventario y calcula el vuelto.
+     *
+     * @throws ReglaNegocioException si no alcanza la existencia o los pagos no cuadran con el total
+     */
+    @Transactional
+    public VentaResponse registrar(VentaRequest solicitud) {
+<span class="fc" id="L47">        Venta venta = crearVentaConDetalle(solicitud.items());</span>
+<span class="fc" id="L48">        validarPagos(venta.getTotal(), solicitud.pagos());</span>
+<span class="fc bfc" id="L49" title="All 2 branches covered.">        for (PagoRequest p : solicitud.pagos()) {</span>
+<span class="fc" id="L50">            PagoVenta pago = new PagoVenta();</span>
+<span class="fc" id="L51">            pago.setVenta(venta);</span>
+<span class="fc" id="L52">            pago.setMedioPago(p.medioPago());</span>
+<span class="fc" id="L53">            pago.setValor(p.valor());</span>
+<span class="fc bfc" id="L54" title="All 2 branches covered.">            pago.setValorRecibido(p.medioPago() == MedioPago.EFECTIVO ? p.valorRecibido() : null);</span>
+<span class="fc bfc" id="L55" title="All 2 branches covered.">            pago.setNumeroComprobante(p.medioPago() == MedioPago.EFECTIVO ? null : p.numeroComprobante().trim());</span>
+<span class="fc" id="L56">            venta.getPagos().add(pago);</span>
+<span class="fc" id="L57">        }</span>
+<span class="fc" id="L58">        return aRespuesta(ventaRepository.save(venta));</span>
+    }
+
+    /**
+     * Crea la venta con sus productos y descuenta la existencia. La usa también el fiado de una venta.
+     *
+     * @param items productos y cantidades
+     * @return venta sin guardar, con el total calculado
+     */
+    Venta crearVentaConDetalle(List&lt;ItemVentaRequest&gt; items) {
+<span class="fc" id="L68">        Venta venta = new Venta();</span>
+<span class="fc" id="L69">        venta.setFecha(Reloj.ahora());</span>
+<span class="fc" id="L70">        venta.setEstado(EstadoRegistro.VIGENTE);</span>
+<span class="fc" id="L71">        venta.setIdUsuario(UsuarioActual.id());</span>
+<span class="fc" id="L72">        BigDecimal total = BigDecimal.ZERO;</span>
+<span class="fc" id="L73">        Set&lt;Integer&gt; vistos = new HashSet&lt;&gt;();</span>
+<span class="fc bfc" id="L74" title="All 2 branches covered.">        for (ItemVentaRequest item : items) {</span>
+<span class="pc bpc" id="L75" title="1 of 2 branches missed.">            if (!vistos.add(item.idProducto())) {</span>
+<span class="nc" id="L76">                throw new ReglaNegocioException(&quot;El producto &quot; + item.idProducto() + &quot; está repetido; sume las cantidades en un solo renglón.&quot;);</span>
+            }
+<span class="fc" id="L78">            Producto producto = productoService.buscarEntidad(item.idProducto());</span>
+<span class="pc bpc" id="L79" title="2 of 4 branches missed.">            if (producto.getUnidadVenta() == UnidadVenta.UNIDAD &amp;&amp; item.cantidad().stripTrailingZeros().scale() &gt; 0) {</span>
+<span class="nc" id="L80">                throw new ReglaNegocioException(&quot;«&quot; + producto.getNombre() + &quot;» se vende por unidades enteras.&quot;);</span>
+            }
+<span class="fc bfc" id="L82" title="All 2 branches covered.">            if (producto.getExistencia().compareTo(item.cantidad()) &lt; 0) {</span>
+<span class="fc" id="L83">                throw new ReglaNegocioException(&quot;No hay existencia suficiente de «&quot; + producto.getNombre() + &quot;». Disponible: &quot;</span>
+<span class="fc" id="L84">                        + producto.getExistencia().stripTrailingZeros().toPlainString() + &quot;.&quot;);</span>
+            }
+<span class="fc" id="L86">            producto.setExistencia(producto.getExistencia().subtract(item.cantidad()));</span>
+<span class="fc" id="L87">            DetalleVenta detalle = new DetalleVenta();</span>
+<span class="fc" id="L88">            detalle.setVenta(venta);</span>
+<span class="fc" id="L89">            detalle.setProducto(producto);</span>
+<span class="fc" id="L90">            detalle.setCantidad(item.cantidad());</span>
+<span class="fc" id="L91">            detalle.setPrecioUnitario(producto.getPrecioVenta());</span>
+<span class="fc" id="L92">            venta.getDetalles().add(detalle);</span>
+<span class="fc" id="L93">            total = total.add(subtotal(detalle));</span>
+<span class="fc" id="L94">        }</span>
+<span class="fc" id="L95">        venta.setTotal(total);</span>
+<span class="fc" id="L96">        return venta;</span>
+    }
+
+    /** Anula una venta y devuelve las cantidades al inventario (se usa al rechazar un fiado). */
+    void anularYDevolver(Integer idVenta, String motivo) {
+<span class="nc" id="L101">        ventaRepository.findById(idVenta).ifPresent(v -&gt; {</span>
+<span class="nc" id="L102">            v.setEstado(EstadoRegistro.ANULADO);</span>
+<span class="nc" id="L103">            v.setMotivoAnulacion(motivo);</span>
+<span class="nc" id="L104">            v.getDetalles().forEach(d -&gt; d.getProducto().setExistencia(d.getProducto().getExistencia().add(d.getCantidad())));</span>
+<span class="nc" id="L105">        });</span>
+<span class="nc" id="L106">    }</span>
+
+    Venta guardar(Venta venta) {
+<span class="nc" id="L109">        return ventaRepository.save(venta);</span>
+    }
+
+    /**
+     * Reglas de los pagos: la suma debe ser igual al total, el efectivo recibido no puede ser menor que el valor
+     * y Nequi o Daviplata requieren número de comprobante.
+     */
+    static void validarPagos(BigDecimal total, List&lt;PagoRequest&gt; pagos) {
+<span class="fc" id="L117">        BigDecimal suma = BigDecimal.ZERO;</span>
+<span class="fc bfc" id="L118" title="All 2 branches covered.">        for (PagoRequest p : pagos) {</span>
+<span class="fc bfc" id="L119" title="All 2 branches covered.">            if (p.medioPago() == MedioPago.EFECTIVO) {</span>
+<span class="pc bpc" id="L120" title="1 of 4 branches missed.">                if (p.valorRecibido() != null &amp;&amp; p.valorRecibido().compareTo(p.valor()) &lt; 0) {</span>
+<span class="fc" id="L121">                    throw new ReglaNegocioException(&quot;El efectivo recibido no puede ser menor que el valor en efectivo.&quot;);</span>
+                }
+<span class="pc bpc" id="L123" title="1 of 4 branches missed.">            } else if (p.numeroComprobante() == null || p.numeroComprobante().isBlank()) {</span>
+<span class="fc" id="L124">                throw new ReglaNegocioException(&quot;Escriba el número de comprobante de &quot; + nombreMedio(p.medioPago()) + &quot;.&quot;);</span>
+            }
+<span class="fc" id="L126">            suma = suma.add(p.valor());</span>
+<span class="fc" id="L127">        }</span>
+<span class="fc bfc" id="L128" title="All 2 branches covered.">        if (suma.compareTo(total) != 0) {</span>
+<span class="fc" id="L129">            throw new ReglaNegocioException(&quot;La suma de los pagos ($ &quot; + suma.setScale(0, RoundingMode.HALF_UP).toPlainString()</span>
+<span class="fc" id="L130">                    + &quot;) debe ser igual al total de la venta ($ &quot; + total.setScale(0, RoundingMode.HALF_UP).toPlainString() + &quot;).&quot;);</span>
+        }
+<span class="fc" id="L132">    }</span>
+
+    @Transactional(readOnly = true)
+    public VentaResponse obtener(Integer idVenta) {
+<span class="nc" id="L136">        return aRespuesta(ventaRepository.findById(idVenta)</span>
+<span class="nc" id="L137">                .orElseThrow(() -&gt; new RecursoNoEncontradoException(&quot;La venta &quot; + idVenta + &quot; no existe.&quot;)));</span>
+    }
+
+    /** Ventas registradas hoy, de la más reciente a la más antigua (RF05.6). */
+    @Transactional(readOnly = true)
+    public List&lt;VentaResponse&gt; delDia() {
+<span class="nc" id="L143">        return ventaRepository.findByFechaBetweenOrderByFechaDesc(Reloj.inicioDeHoy(), Reloj.finDeHoy()).stream()</span>
+<span class="nc" id="L144">                .map(this::aRespuesta).toList();</span>
+    }
+
+    VentaResponse aRespuesta(Venta v) {
+<span class="fc" id="L148">        var detalle = v.getDetalles().stream().map(d -&gt; new VentaResponse.Detalle(d.getProducto().getIdProducto(),</span>
+<span class="fc" id="L149">                d.getProducto().getNombre(), d.getProducto().getUnidadVenta().name(), d.getCantidad(), d.getPrecioUnitario(),</span>
+<span class="fc" id="L150">                subtotal(d))).toList();</span>
+<span class="fc" id="L151">        var pagos = v.getPagos().stream().map(p -&gt; new VentaResponse.Pago(p.getMedioPago().name(), p.getValor(),</span>
+<span class="fc" id="L152">                p.getValorRecibido(), p.getNumeroComprobante())).toList();</span>
+<span class="fc" id="L153">        BigDecimal vuelto = v.getPagos().stream()</span>
+<span class="pc bpc" id="L154" title="1 of 4 branches missed.">                .filter(p -&gt; p.getMedioPago() == MedioPago.EFECTIVO &amp;&amp; p.getValorRecibido() != null)</span>
+<span class="fc" id="L155">                .map(p -&gt; p.getValorRecibido().subtract(p.getValor()))</span>
+<span class="fc" id="L156">                .reduce(BigDecimal.ZERO, BigDecimal::add);</span>
+<span class="fc" id="L157">        return new VentaResponse(v.getIdVenta(), v.getFecha(), v.getTotal(), v.getEstado().name(), vuelto, detalle, pagos);</span>
+    }
+
+    private static BigDecimal subtotal(DetalleVenta d) {
+<span class="fc" id="L161">        return d.getPrecioUnitario().multiply(d.getCantidad()).setScale(0, RoundingMode.HALF_UP);</span>
+    }
+
+    private static String nombreMedio(MedioPago medio) {
+<span class="pc bpc" id="L165" title="1 of 2 branches missed.">        return medio == MedioPago.NEQUI ? &quot;Nequi&quot; : &quot;Daviplata&quot;;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

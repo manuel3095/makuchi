@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>FiadoRequest.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">makuchi-api</a> &gt; <a href="index.source.html" class="el_package">co.makuchi.api.dto</a> &gt; <span class="el_source">FiadoRequest.java</span></div><h1>FiadoRequest.java</h1><pre class="source lang-java linenums">package co.makuchi.api.dto;
+
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.DecimalMin;
+import jakarta.validation.constraints.NotNull;
+import java.math.BigDecimal;
+import java.util.List;
+
+/**
+ * Fiado directo (solo valor) o venta pasada a fiado (con productos). Si llegan productos, el valor
+ * se calcula con los precios vigentes.
+ */
+<span class="fc" id="L13">public record FiadoRequest(</span>
+        @NotNull(message = &quot;Seleccione el cliente.&quot;) Integer idCliente,
+        @DecimalMin(value = &quot;1&quot;, message = &quot;El valor del fiado debe ser mayor que cero.&quot;) BigDecimal valor,
+        List&lt;@Valid ItemVentaRequest&gt; items) {
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

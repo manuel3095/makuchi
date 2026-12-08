@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>AbonoService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">makuchi-api</a> &gt; <a href="index.source.html" class="el_package">co.makuchi.api.service</a> &gt; <span class="el_source">AbonoService.java</span></div><h1>AbonoService.java</h1><pre class="source lang-java linenums">package co.makuchi.api.service;
+
+import co.makuchi.api.dto.AbonoRequest;
+import co.makuchi.api.dto.AbonoResponse;
+import co.makuchi.api.exception.ReglaNegocioException;
+import co.makuchi.api.model.Abono;
+import co.makuchi.api.model.Cliente;
+import co.makuchi.api.model.EstadoRegistro;
+import co.makuchi.api.model.MedioPago;
+import co.makuchi.api.repository.AbonoRepository;
+import co.makuchi.api.security.UsuarioActual;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+/** Abonos de los clientes a su deuda (RF02.7, RF02.8). */
+@Service
+public class AbonoService {
+
+    private final AbonoRepository abonoRepository;
+    private final ClienteService clienteService;
+
+<span class="fc" id="L22">    public AbonoService(AbonoRepository abonoRepository, ClienteService clienteService) {</span>
+<span class="fc" id="L23">        this.abonoRepository = abonoRepository;</span>
+<span class="fc" id="L24">        this.clienteService = clienteService;</span>
+<span class="fc" id="L25">    }</span>
+
+    /**
+     * Registra el abono y descuenta el saldo del cliente.
+     *
+     * @throws ReglaNegocioException si el abono supera el saldo o falta el comprobante de Nequi o Daviplata
+     */
+    @Transactional
+    public AbonoResponse registrar(AbonoRequest solicitud) {
+<span class="fc" id="L34">        Cliente cliente = clienteService.buscarEntidad(solicitud.idCliente());</span>
+<span class="fc bfc" id="L35" title="All 2 branches covered.">        if (cliente.getSaldo().signum() == 0) {</span>
+<span class="fc" id="L36">            throw new ReglaNegocioException(&quot;El cliente no tiene saldo pendiente.&quot;);</span>
+        }
+<span class="fc bfc" id="L38" title="All 2 branches covered.">        if (solicitud.valor().compareTo(cliente.getSaldo()) &gt; 0) {</span>
+<span class="fc" id="L39">            throw new ReglaNegocioException(&quot;El abono no puede ser mayor que el saldo del cliente.&quot;);</span>
+        }
+<span class="fc bfc" id="L41" title="All 2 branches covered.">        boolean electronico = solicitud.medioPago() != MedioPago.EFECTIVO;</span>
+<span class="pc bpc" id="L42" title="1 of 6 branches missed.">        if (electronico &amp;&amp; (solicitud.numeroComprobante() == null || solicitud.numeroComprobante().isBlank())) {</span>
+<span class="fc" id="L43">            throw new ReglaNegocioException(&quot;Escriba el número de comprobante del pago electrónico.&quot;);</span>
+        }
+<span class="fc" id="L45">        Abono abono = new Abono();</span>
+<span class="fc" id="L46">        abono.setCliente(cliente);</span>
+<span class="fc" id="L47">        abono.setFecha(Reloj.ahora());</span>
+<span class="fc" id="L48">        abono.setValor(solicitud.valor());</span>
+<span class="fc" id="L49">        abono.setMedioPago(solicitud.medioPago());</span>
+<span class="fc bfc" id="L50" title="All 2 branches covered.">        abono.setNumeroComprobante(electronico ? solicitud.numeroComprobante().trim() : null);</span>
+<span class="fc" id="L51">        abono.setEstado(EstadoRegistro.VIGENTE);</span>
+<span class="fc" id="L52">        abono.setIdUsuario(UsuarioActual.id());</span>
+<span class="fc" id="L53">        cliente.setSaldo(cliente.getSaldo().subtract(solicitud.valor()));</span>
+<span class="fc" id="L54">        return AbonoResponse.de(abonoRepository.save(abono));</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>
